@@ -79,6 +79,8 @@ const submitUrl = "https://vgckpcktsfuithqggknd.supabase.co/functions/v1/oj-solu
               <option value="AI receptionist">AI receptionist</option>
               <option value="Websites">Websites</option>
               <option value="Commercials">Video ads</option>
+              <option value="Packages">A package (Get Found, Never Miss a Call, Full Growth)</option>
+              <option value="Free missed-call audit">Free missed-call audit</option>
               <option value="Automation">Automation / follow-up systems</option>
               <option value="General consultation">Something else</option>
             </select>
@@ -180,7 +182,7 @@ const submitUrl = "https://vgckpcktsfuithqggknd.supabase.co/functions/v1/oj-solu
     }
     if (select) {
       const requested = new URLSearchParams(location.search).get("service");
-      const mapping: Record<string, string> = { receptionist: "AI receptionist", website: "Websites", commercial: "Commercials", solutions: "General consultation" };
+      const mapping: Record<string, string> = { receptionist: "AI receptionist", website: "Websites", commercial: "Commercials", solutions: "General consultation", packages: "Packages", audit: "Free missed-call audit" };
       if (requested && mapping[requested]) select.value = mapping[requested];
       const syncOffer = () => { if (receptionistOffer) receptionistOffer.hidden = select.value !== "AI receptionist"; };
       select.addEventListener("change", syncOffer);

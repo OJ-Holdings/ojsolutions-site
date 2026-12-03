@@ -8,7 +8,8 @@ Pricing is settled with Oscar. This block matches the live site and overrides an
   - AI receptionist: $497/month plus a one-time $497 setup.
   - Websites: $1,497 one-time (optional $49/month Care plan), or $197/month with $0 down and a 12-month minimum.
   - Video ads: $297 per ad, or $497/month for 8 videos.
-- No guarantee, discount or cancellation promise is approved.
+- Approved 2026-12-03 by Oscar (replaces the old "no guarantee, discount or cancellation promise" line): month to month with 30 days' notice on everything except the $197/month website plan (12-month minimum); founding offer of setup fee waived for the first 3 clients in exchange for a written testimonial and permission to share results; seasonal pause up to 3 months a year at $49/month. Still no results guarantee.
+- /packages (approved 2026-12-03): Get Found ($1,497 or $197/month), Never Miss a Call ($497/month + $497 setup), Full Growth System ($797/month + $497 setup), plus add-ons, trade packs and a free missed-call audit. All in `src/data/pricing.ts`.
 - Every page's main conversion is Request a call (/book). The live AI line, tel:+12624010826 shown as (262) 401-0826, sits in the header and leads the AI receptionist pages. The demo animation is fictional sample data, not an actual recording.
 - The AI must introduce itself as AI in example dialogue. Lead details: name, address, service, timeframe. Schedule on-site estimates instead of quoting unverified prices.
 - Video ads: we don't film. The client sends the idea and their own clips, and we edit them into finished ads in every format.
