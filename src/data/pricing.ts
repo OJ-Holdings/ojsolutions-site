@@ -153,6 +153,7 @@ export const PACKAGES: {
     unit: "/month",
     priceNote: `Plus ${money(r.setup)} one-time setup`,
     term: "Month to month, 30 days' notice",
+    // TODO(Jacob): who owns the website if a Full Growth client cancels in the first 12 months? See PLACEHOLDERS.md.
     items: [
       "Everything in Never Miss a Call",
       "Website, hosted and edited while you're on the plan",
@@ -176,14 +177,16 @@ export const ADDONS: { name: string; price: string; what: string }[] = [
 
 export const PACKS: { name: string; trades: string; tier: PackageKey; pitch: string; tradeSlugs: string[] }[] = [
   { name: "Winter Emergency Line", trades: "HVAC and plumbing", tier: "calls", pitch: "No-heat and burst-pipe calls get flagged for your on-call tech. Routine jobs get booked.", tradeSlugs: ["ai-receptionist-for-hvac", "ai-receptionist-for-plumbing"] },
-  { name: "January Rush", trades: "Gyms and fitness studios", tier: "calls", pitch: "Every trial inquiry gets answered and booked into an intro session.", tradeSlugs: [] },
+  { name: "January Rush", trades: "Gyms and fitness studios", tier: "calls", pitch: "Trial inquiries get answered and booked into an intro session.", tradeSlugs: [] },
   { name: "Rebook", trades: "Salons and barbers", tier: "calls", pitch: "Missed calls get a text back and past clients get a rebooking reminder.", tradeSlugs: [] },
-  { name: "Spring Launch Kit", trades: "Exterior cleaning and landscaping", tier: "found", pitch: "Website and video ads built over winter, ready when the season starts.", tradeSlugs: ["ai-receptionist-for-pressure-washing", "ai-receptionist-for-landscaping"] },
-  { name: "Storm-Day Line", trades: "Roofing and snow removal", tier: "calls", pitch: "When a storm hits, every caller's address and problem gets taken down.", tradeSlugs: ["ai-receptionist-for-roofing"] },
+  { name: "Spring Launch Kit", trades: "Exterior cleaning and landscaping", tier: "found", pitch: "A website built over winter, ready when the season starts. Add video ads if you want them.", tradeSlugs: [] },
+  { name: "Storm-Day Line", trades: "Roofing and snow removal", tier: "calls", pitch: "When a storm hits, callers' addresses and problems get taken down.", tradeSlugs: ["ai-receptionist-for-roofing"] },
 ];
 
 export const FOUNDING = {
   spots: 3,
+  /** Founding spots still open. Lower this by hand after each founding sale. */
+  open: 3,
   offer: "Setup fee waived for our first 3 clients",
   ask: "In return: a written testimonial and permission to share your results.",
 };
@@ -192,5 +195,4 @@ export const TERMS: string[] = [
   "Month to month with 30 days' notice, except the website monthly plan.",
   `Website monthly plan: ${w.monthlyPlan.minimumMonths}-month minimum, then month to month.`,
   `Seasonal business? Pause up to 3 months a year for ${money(49)}/month. Your number and setup stay ready.`,
-  "Setup fees cover our build work and are paid up front.",
 ];

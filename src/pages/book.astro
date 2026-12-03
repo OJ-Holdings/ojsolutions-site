@@ -233,7 +233,7 @@ const submitUrl = "https://vgckpcktsfuithqggknd.supabase.co/functions/v1/oj-solu
         const result = await response.json().catch(() => ({})) as { message?: string; error?: string; ok?: boolean };
         if (!response.ok || !result.ok) throw new Error(result.error || "We couldn't save your request.");
         const w = window as typeof window & { ojTrack?: (event: string, details?: Record<string, string>) => void };
-        const selectedService = payload.service === "AI receptionist" ? "receptionist" : payload.service === "Websites" ? "website" : payload.service === "Commercials" ? "commercial" : "other";
+        const selectedService = payload.service === "AI receptionist" ? "receptionist" : payload.service === "Websites" ? "website" : payload.service === "Commercials" ? "commercial" : payload.service === "Packages" ? "packages" : payload.service === "Free missed-call audit" ? "audit" : "other";
         w.ojTrack?.("book_request_submit", { service: selectedService });
         setFeedback("Request received for " + dateInput.value + " at " + shortTime(time) + " Central. This is not yet confirmed; OJ Solutions will contact you.", false);
         form.reset();

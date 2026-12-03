@@ -3,6 +3,7 @@
 // terms come from src/data/pricing.ts (approved by Oscar, 2026-12-03).
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
+import BookButton from "../components/BookButton.astro";
 import { ADDONS, FOUNDING, PACKAGES, PACKS, TERMS } from "../data/pricing";
 
 const tierName = Object.fromEntries(PACKAGES.map((p) => [p.key, p.name]));
@@ -12,24 +13,24 @@ const auditHref = "/book?service=audit";
 
 <BaseLayout
   title="Packages and Pricing | OJ Solutions"
-  description="Three packages with prices on the page: a website that gets you found, an AI receptionist so you stop missing calls, or both with reviews and video ads. Month to month."
+  description="Three packages with prices on the page: a website that gets you found, an AI receptionist so you stop missing calls, or both with reviews and video ads. Month to month, except the website monthly plan."
 >
   <section class="on-navy" aria-labelledby="packages-title">
     <div class="container-page py-14 sm:py-20">
       <h1 id="packages-title" class="display-1 max-w-3xl">Pick a package. The prices are right here.</h1>
       <p class="text-soft mt-6 max-w-2xl text-xl">
-        Three packages that work for any business that books by phone. Month to month, and you can add what you need.
+        Three packages that work for any business that books by phone. Month to month except the website monthly plan, and you can add what you need.
       </p>
 
       <div class="rule-soft mt-10 grid gap-5 rounded-lg border p-5 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-8 sm:p-6">
-        <div class="flex gap-2" role="img" aria-label={`${FOUNDING.spots} of ${FOUNDING.spots} founding spots open`}>
-          {Array.from({ length: FOUNDING.spots }).map(() => (
-            <span class="block size-10 rounded-md border-2 border-gold bg-gold sm:size-12"></span>
+        <div class="flex gap-2" role="img" aria-label={`${FOUNDING.open} of ${FOUNDING.spots} founding spots open`}>
+          {Array.from({ length: FOUNDING.spots }).map((_, i) => (
+            <span class:list={["block size-10 rounded-md border-2 border-gold sm:size-12", i < FOUNDING.open && "bg-gold"]}></span>
           ))}
         </div>
         <div>
           <p class="font-heading text-xl font-bold">{FOUNDING.offer}</p>
-          <p class="text-soft mt-1">{FOUNDING.ask} {FOUNDING.spots} spots open right now.</p>
+          <p class="text-soft mt-1">{FOUNDING.ask} {FOUNDING.open} of {FOUNDING.spots} spots open.</p>
         </div>
       </div>
     </div>
@@ -109,7 +110,7 @@ const auditHref = "/book?service=audit";
       </p>
       <Button href={auditHref} size="lg" class="mt-8" data-book>Request a free audit</Button>
     </div>
-    <div class="rounded-lg border border-line p-6 sm:p-8" aria-labelledby="terms-title">
+    <aside class="rounded-lg border border-line p-6 sm:p-8" aria-labelledby="terms-title">
       <h2 id="terms-title" class="font-heading text-2xl font-bold">The terms</h2>
       <ul role="list" class="mt-5 space-y-3">
         {TERMS.map((t) => (
@@ -119,6 +120,16 @@ const auditHref = "/book?service=audit";
       <p class="mt-6 text-sm text-muted">
         Want one service only? See the <a class="link" href="/ai-receptionist">AI receptionist</a>, <a class="link" href="/websites">websites</a> or <a class="link" href="/commercials">video ads</a>.
       </p>
+    </aside>
+  </section>
+
+  <section class="on-navy" aria-labelledby="final-title">
+    <div class="container-page grid gap-6 py-14 sm:grid-cols-[1fr_auto] sm:items-center">
+      <div>
+        <h2 id="final-title" class="display-2">Tell us what's slowing you down.</h2>
+        <p class="text-soft mt-3 text-lg">A 15-minute call. We'll point you to the package that fits, or tell you if none does.</p>
+      </div>
+      <BookButton variant="gold" size="lg" label="Request a 15-minute call" />
     </div>
   </section>
 </BaseLayout>
