@@ -32,3 +32,8 @@ Most go away on their own once you fill in the matching value in `src/config.ts`
 ## Still hidden, not placeholders
 
 These questions stay hidden until answered: "Do I own the site?" and "How long does it take?" (Websites), "Do you come to us?" and "How long until it's ready?" (Commercials). They're in `FAQ_ANSWERS` in `src/config.ts`.
+
+
+## Founders to decide (packages)
+
+- Full Growth System: who owns the website if a client cancels in the first 12 months? The page only says "hosted and edited while you're on the plan." Decide before the first Full Growth sale.

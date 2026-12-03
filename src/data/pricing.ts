@@ -95,3 +95,104 @@ export const PRICE_LINES = {
 /** The "What does it cost?" answer that covers all three services. */
 export const COST_ANSWER_ALL =
   `AI Receptionist: ${PRICE_LINES.receptionist} Websites: ${PRICE_LINES.website} Video ads: ${PRICE_LINES.video}`;
+
+// ---- Packages (/packages). Approved by Oscar on 2026-12-03. ----------------
+
+export type PackageKey = "found" | "calls" | "growth";
+
+/** Monthly price of the Full Growth System. */
+export const GROWTH_MONTHLY = 797;
+
+export const PACKAGES: {
+  key: PackageKey;
+  name: string;
+  for: string;
+  price: string;
+  unit: string;
+  priceNote: string;
+  term: string;
+  items: string[];
+  featured?: boolean;
+}[] = [
+  {
+    key: "found",
+    name: "Get Found",
+    for: "You have no website, or one that loses people.",
+    price: money(w.build.price),
+    unit: "one-time",
+    priceNote: `Or ${money(w.monthlyPlan.monthly)}/month with ${money(w.monthlyPlan.down)} down`,
+    term: `Monthly plan has a ${w.monthlyPlan.minimumMonths}-month minimum, then month to month`,
+    items: [
+      `Website, up to ${w.build.pages} pages, built for phones first`,
+      "Click-to-call and booking built in",
+      "Google Business Profile cleanup",
+      "A review link you can text to customers",
+    ],
+  },
+  {
+    key: "calls",
+    name: "Never Miss a Call",
+    for: "You lose jobs to voicemail while you work.",
+    price: money(r.monthly),
+    unit: "/month",
+    priceNote: `Plus ${money(r.setup)} one-time setup`,
+    term: "Month to month, 30 days' notice",
+    items: [
+      "AI receptionist on your number, day and night",
+      "Books estimates on your calendar",
+      "Missed-call text-back",
+      "Sends the calls it can't handle to you",
+    ],
+    featured: true,
+  },
+  {
+    key: "growth",
+    name: "Full Growth System",
+    for: "You want the whole front office handled.",
+    price: money(GROWTH_MONTHLY),
+    unit: "/month",
+    priceNote: `Plus ${money(r.setup)} one-time setup`,
+    term: "Month to month, 30 days' notice",
+    // TODO(Jacob): who owns the website if a Full Growth client cancels in the first 12 months? See PLACEHOLDERS.md.
+    items: [
+      "Everything in Never Miss a Call",
+      "Website, hosted and edited while you're on the plan",
+      "Review engine: every customer gets asked",
+      "2 video ads a month, cut from your own clips",
+    ],
+  },
+];
+
+export const ADDONS: { name: string; price: string; what: string }[] = [
+  { name: "Google profile tune-up", price: `${money(297)} once`, what: "Photos, services, hours, Q&A and a review link." },
+  { name: "Review engine", price: `${money(97)}/mo`, what: "Asks every customer for a review. Unhappy ones reach you first." },
+  { name: "Quote follow-up", price: `${money(97)}/mo`, what: "Chases unbooked estimates on day 2, day 5 and day 14." },
+  { name: "Website chat", price: `${money(97)}/mo`, what: "Answers questions on your site from your own FAQ and books visits." },
+  { name: "Spanish-language line", price: `+${money(97)}/mo`, what: "Your AI receptionist answers in Spanish or English." },
+  { name: "Instant quote calculator", price: `From ${money(497)} once`, what: "Customers get a price range from your own pricing, then book." },
+  { name: "Past-customer campaign", price: `From ${money(497)}`, what: "One seasonal email or text push to the customers you already have." },
+  { name: "Job-photo content", price: `From ${money(297)}/mo`, what: "Your before and afters turned into posts and Google updates." },
+  { name: "Video ads", price: `${money(v.single)} per ad, or ${money(v.contentPlan.monthly)}/mo for ${v.contentPlan.videos}`, what: "Finished ads cut from the clips you send." },
+];
+
+export const PACKS: { name: string; trades: string; tier: PackageKey; pitch: string; tradeSlugs: string[] }[] = [
+  { name: "Winter Emergency Line", trades: "HVAC and plumbing", tier: "calls", pitch: "No-heat and burst-pipe calls get flagged for your on-call tech. Routine jobs get booked.", tradeSlugs: ["ai-receptionist-for-hvac", "ai-receptionist-for-plumbing"] },
+  { name: "January Rush", trades: "Gyms and fitness studios", tier: "calls", pitch: "Trial inquiries get answered and booked into an intro session.", tradeSlugs: [] },
+  { name: "Rebook", trades: "Salons and barbers", tier: "calls", pitch: "Missed calls get a text back and past clients get a rebooking reminder.", tradeSlugs: [] },
+  { name: "Spring Launch Kit", trades: "Exterior cleaning and landscaping", tier: "found", pitch: "A website built over winter, ready when the season starts. Add video ads if you want them.", tradeSlugs: [] },
+  { name: "Storm-Day Line", trades: "Roofing and snow removal", tier: "calls", pitch: "When a storm hits, callers' addresses and problems get taken down.", tradeSlugs: ["ai-receptionist-for-roofing"] },
+];
+
+export const FOUNDING = {
+  spots: 3,
+  /** Founding spots still open. Lower this by hand after each founding sale. */
+  open: 3,
+  offer: "Setup fee waived for our first 3 clients",
+  ask: "In return: a written testimonial and permission to share your results.",
+};
+
+export const TERMS: string[] = [
+  "Month to month with 30 days' notice, except the website monthly plan.",
+  `Website monthly plan: ${w.monthlyPlan.minimumMonths}-month minimum, then month to month.`,
+  `Seasonal business? Pause up to 3 months a year for ${money(49)}/month. Your number and setup stay ready.`,
+];
