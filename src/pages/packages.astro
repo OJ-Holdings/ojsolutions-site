@@ -1,0 +1,124 @@
+---
+// /packages: every package, add-on and term in one place. All prices and
+// terms come from src/data/pricing.ts (approved by Oscar, 2026-12-03).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import { ADDONS, FOUNDING, PACKAGES, PACKS, TERMS } from "../data/pricing";
+
+const tierName = Object.fromEntries(PACKAGES.map((p) => [p.key, p.name]));
+const packagesHref = "/book?service=packages";
+const auditHref = "/book?service=audit";
+---
+
+<BaseLayout
+  title="Packages and Pricing | OJ Solutions"
+  description="Three packages with prices on the page: a website that gets you found, an AI receptionist so you stop missing calls, or both with reviews and video ads. Month to month."
+>
+  <section class="on-navy" aria-labelledby="packages-title">
+    <div class="container-page py-14 sm:py-20">
+      <h1 id="packages-title" class="display-1 max-w-3xl">Pick a package. The prices are right here.</h1>
+      <p class="text-soft mt-6 max-w-2xl text-xl">
+        Three packages that work for any business that books by phone. Month to month, and you can add what you need.
+      </p>
+
+      <div class="rule-soft mt-10 grid gap-5 rounded-lg border p-5 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-8 sm:p-6">
+        <div class="flex gap-2" role="img" aria-label={`${FOUNDING.spots} of ${FOUNDING.spots} founding spots open`}>
+          {Array.from({ length: FOUNDING.spots }).map(() => (
+            <span class="block size-10 rounded-md border-2 border-gold bg-gold sm:size-12"></span>
+          ))}
+        </div>
+        <div>
+          <p class="font-heading text-xl font-bold">{FOUNDING.offer}</p>
+          <p class="text-soft mt-1">{FOUNDING.ask} {FOUNDING.spots} spots open right now.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page py-16 sm:py-20" aria-labelledby="tiers-title">
+    <h2 id="tiers-title" class="display-2">The packages</h2>
+    <ul role="list" class="mt-10 grid gap-5 lg:grid-cols-3">
+      {PACKAGES.map((p) => (
+        <li class:list={["flex flex-col rounded-lg border p-6 sm:p-7", p.featured ? "on-navy border-navy" : "border-line"]}>
+          <h3 class="font-heading text-2xl font-bold">{p.name}</h3>
+          <p class:list={["mt-2", p.featured ? "text-soft" : "text-muted"]}>{p.for}</p>
+          <p class="mt-6 font-heading text-5xl font-bold tracking-tight">
+            {p.price}
+            <span class:list={["ml-1 font-sans text-base font-normal tracking-normal", p.featured ? "text-soft" : "text-muted"]}>{p.unit}</span>
+          </p>
+          <p class:list={["mt-2 font-semibold", p.featured ? "text-gold" : "text-navy"]}>{p.priceNote}</p>
+          <ul role="list" class:list={["mt-6 flex-1 space-y-3 border-t pt-5", p.featured ? "rule-soft" : "border-line"]}>
+            {p.items.map((item) => (
+              <li class="flex gap-3">
+                <span class:list={["shrink-0 font-bold", p.featured ? "text-gold" : "text-navy"]} aria-hidden="true">✓</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p class:list={["mt-6 text-sm", p.featured ? "text-soft" : "text-muted"]}>{p.term}</p>
+          <Button href={packagesHref} variant={p.featured ? "gold" : "navy"} class="mt-5 w-full" data-book>
+            Ask about {p.name}
+          </Button>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="border-t border-line py-16 sm:py-20" aria-labelledby="addons-title">
+    <div class="container-page grid gap-10 lg:grid-cols-[1fr_2fr]">
+      <div>
+        <h2 id="addons-title" class="display-2">Add what you need</h2>
+        <p class="mt-4 text-lg text-muted">Add any of these to a package, or buy one on its own.</p>
+      </div>
+      <dl class="divide-y divide-line border-y border-line">
+        {ADDONS.map((a) => (
+          <div class="grid gap-1 py-4 sm:grid-cols-[1fr_auto] sm:gap-6">
+            <dt class="font-heading text-lg font-bold">{a.name}</dt>
+            <dd class="font-semibold sm:row-span-2 sm:text-right">{a.price}</dd>
+            <dd class="text-muted">{a.what}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="on-navy py-16 sm:py-20" aria-labelledby="packs-title">
+    <div class="container-page">
+      <h2 id="packs-title" class="display-2">Set up for your trade</h2>
+      <p class="text-soft mt-4 max-w-2xl text-lg">Same packages, set up around the calls your business gets. Same prices.</p>
+      <ul role="list" class="rule-soft mt-10 divide-y border-y">
+        {PACKS.map((pack) => (
+          <li class="grid gap-2 py-5 md:grid-cols-[14rem_1fr_auto] md:items-baseline md:gap-8">
+            <p class="text-soft">{pack.trades}</p>
+            <div>
+              <h3 class="font-heading text-xl font-bold">{pack.name}</h3>
+              <p class="text-soft mt-1">{pack.pitch}</p>
+            </div>
+            <p class="font-semibold text-gold">{tierName[pack.tier]}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="container-page grid gap-8 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16" aria-labelledby="audit-title">
+    <div>
+      <h2 id="audit-title" class="display-2">Not sure? Start with a free missed-call audit.</h2>
+      <p class="mt-4 text-lg text-muted">
+        We call your business three times, once after hours, and look at your website and Google profile. You get a one-page report of what a customer runs into. Free, no strings.
+      </p>
+      <Button href={auditHref} size="lg" class="mt-8" data-book>Request a free audit</Button>
+    </div>
+    <div class="rounded-lg border border-line p-6 sm:p-8" aria-labelledby="terms-title">
+      <h2 id="terms-title" class="font-heading text-2xl font-bold">The terms</h2>
+      <ul role="list" class="mt-5 space-y-3">
+        {TERMS.map((t) => (
+          <li class="flex gap-3"><span class="shrink-0 font-bold text-navy" aria-hidden="true">✓</span><span>{t}</span></li>
+        ))}
+      </ul>
+      <p class="mt-6 text-sm text-muted">
+        Want one service only? See the <a class="link" href="/ai-receptionist">AI receptionist</a>, <a class="link" href="/websites">websites</a> or <a class="link" href="/commercials">video ads</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
