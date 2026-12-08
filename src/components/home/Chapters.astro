@@ -1,0 +1,502 @@
+---
+// Homepage, below the hero: "Three ways we get you more customers" as three
+// full-height chapters in the order a customer meets a business: they find
+// you, they pick you, they call. Each chapter is a split screen with a huge
+// headline on one side and a real visual on the other.
+//
+// Motion is CSS scroll-driven only (no JavaScript), and only in two places:
+// chapter 2's "after" photo rises over the "before" photo as you scroll, and
+// chapter 3's lead card fills in line by line. Without scroll-driven
+// animation support, or with reduced motion, both show their finished state
+// (before and after side by side, the card filled in).
+//
+// Photos are our own company's work (OJ Exterior Care) and are captioned so.
+// Nothing here claims OJ Exterior Care's phone is answered by the AI.
+import { Image } from "astro:assets";
+import { ADDONS, PRICING } from "../../data/pricing";
+import { STATS_SOURCE_URL } from "../../config";
+import houseAfter from "../../assets/photos/exterior-house-wash-after.jpg";
+import sidingBefore from "../../assets/photos/exterior-siding-before.jpg";
+import sidingAfter from "../../assets/photos/exterior-siding-after.jpg";
+import sitePhone from "../../assets/work/ojexteriorcare-phone.jpg";
+
+const addon = (name: string) => ADDONS.find((a) => a.name === name)?.price ?? "";
+const statsSource = /^https?:\/\//i.test(STATS_SOURCE_URL.trim()) ? STATS_SOURCE_URL.trim() : "";
+
+const lead = [
+  ["Service", "Driveway and house wash"],
+  ["Name", "Dana"],
+  ["Address", "Maple Street"],
+  ["When", "Thu 8:00 AM estimate"],
+];
+---
+
+<section id="services" class="border-t border-line" aria-labelledby="services-title">
+  <div class="container-page py-16 sm:py-24">
+    <h2 id="services-title" class="display-2 max-w-3xl">Three ways we get you more customers</h2>
+    <p class="mt-5 max-w-2xl text-lg text-muted sm:text-xl">
+      People find you, pick you, then call. We handle all three, or just the one you need.
+    </p>
+  </div>
+
+  <!-- 1. Get found -->
+  <article class="ch ch-1" aria-labelledby="ch1-title">
+    <div class="ch-text">
+      <p class="ch-num" aria-hidden="true">1</p>
+      <h3 id="ch1-title" class="ch-title">Look as good online as your work does.</h3>
+      <p class="ch-body text-muted">
+        Most people look you up before they call. We build a fast site made for phones and fill out your Google profile
+        with real photos, so what they find matches the work you do.
+      </p>
+      <ul role="list" class="ch-list">
+        <li><a href="/websites"><span>Websites</span><span>{PRICING.website.from}</span></a></li>
+        <li><a href="/google-business-profile"><span>Google profile tune-up</span><span>{addon("Google profile tune-up")}</span></a></li>
+      </ul>
+    </div>
+    <figure class="ch-visual">
+      <Image
+        src={houseAfter}
+        alt="A two-story house after a wash by our crew at OJ Exterior Care"
+        widths={[480, 720, 928]}
+        sizes="(min-width: 64rem) 50vw, 100vw"
+        class="ch-photo"
+        loading="lazy"
+        decoding="async"
+      />
+      <div class="ch1-phone">
+        <Image
+          src={sitePhone}
+          alt="The OJ Exterior Care website on a phone. We built it for our own company."
+          widths={[200, 400]}
+          sizes="200px"
+          class="block h-auto w-full"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <figcaption class="ch-cap">Our own company's site and work: OJ Exterior Care.</figcaption>
+    </figure>
+  </article>
+
+  <!-- 2. Get chosen: the after photo rises over the before photo -->
+  <article class="ch ch-2 on-navy" aria-labelledby="ch2-title">
+    <div class="ch-pin">
+      <div class="ch-text">
+        <p class="ch-num" aria-hidden="true">2</p>
+        <h3 id="ch2-title" class="ch-title">Let the work do the talking.</h3>
+        <p class="ch-body text-soft">
+          A clean wall sells the next one. We cut short video ads from clips you already shoot on your phone, and give
+          you a review link happy customers will actually use.
+        </p>
+        <ul role="list" class="ch-list">
+          <li><a href="/commercials"><span>Video ads</span><span>{PRICING.video.from}</span></a></li>
+          <li><a href="/reviews"><span>Review emails</span><span>{addon("Review engine")}</span></a></li>
+        </ul>
+      </div>
+      <figure class="ch-visual ch2-wipe">
+        <div class="ba ba-before">
+          <Image src={sidingBefore} alt="Vinyl siding streaked with green algae, before washing" widths={[400, 596]} sizes="(min-width: 64rem) 50vw, 100vw" class="ch-photo" loading="lazy" decoding="async" />
+          <span class="ba-tag">Before</span>
+        </div>
+        <div class="ba ba-after">
+          <Image src={sidingAfter} alt="The same wall after our crew washed it, clean and even" widths={[400, 596]} sizes="(min-width: 64rem) 50vw, 100vw" class="ch-photo" loading="lazy" decoding="async" />
+          <span class="ba-tag">After</span>
+        </div>
+        <span class="ba-edge" aria-hidden="true"></span>
+        <figcaption class="ch-cap">A wall our crew washed at OJ Exterior Care.</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- 3. Get booked: a made-up call becomes a booked estimate -->
+  <article class="ch ch-3" aria-labelledby="ch3-title">
+    <div class="ch-text">
+      <p class="ch-num" aria-hidden="true">3</p>
+      <h3 id="ch3-title" class="ch-title">Every call gets answered.</h3>
+      <p class="ch-body text-muted">
+        The AI picks up day and night, says it's an AI, takes down the job and the address, and books the estimate on
+        your calendar. You get every caller's details right away.
+      </p>
+      {statsSource && (
+        <p class="ch-stat text-muted">
+          78% of people surveyed said they took their business elsewhere after they couldn't reach a company by phone.{" "}
+          <a href={statsSource} target="_blank" rel="noopener noreferrer" class="underline decoration-gold underline-offset-4 hover:text-navy">CallRail, Sept. 2025<span class="sr-only"> (opens in a new tab)</span></a>
+        </p>
+      )}
+      <ul role="list" class="ch-list">
+        <li><a href="/ai-receptionist"><span>AI receptionist</span><span>{PRICING.receptionist.from}</span></a></li>
+      </ul>
+      <a href="tel:+12624010826" data-demo-call class="ch-call">Call our AI: (262) 401-0826</a>
+    </div>
+    <div class="ch-visual ch3-panel on-navy">
+      <div class="lead" role="img" aria-label="Example: an AI call turns into a booked driveway and house wash estimate for Thursday at 8 AM. Made-up caller.">
+        <p class="lead-head" aria-hidden="true"><span class="lead-dot"></span>New lead, 11:40 AM</p>
+        <dl aria-hidden="true">
+          {lead.map(([k, v], i) => (
+            <div class="lead-row" style={`--i:${i}`}><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+        <p class="lead-booked" aria-hidden="true" style="--i:4">Booked on your calendar</p>
+      </div>
+      <p class="ch-cap">Example call. Made-up caller.</p>
+    </div>
+  </article>
+</section>
+
+<style>
+  /* ---- Shared chapter layout: text and visual, stacked on phones ---- */
+  .ch {
+    display: grid;
+    container-type: inline-size;
+  }
+  .ch-text {
+    padding: 3rem 1rem 3.5rem;
+  }
+  @media (min-width: 40rem) {
+    .ch-text {
+      padding-inline: 1.5rem;
+    }
+  }
+  .ch-num {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 5rem;
+    line-height: 0.8;
+    color: var(--color-gold);
+  }
+  .ch-title {
+    margin-top: 1.25rem;
+    max-width: 12ch;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(2.5rem, 1.2rem + 5.2vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .ch-body {
+    margin-top: 1.5rem;
+    max-width: 44ch;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  .ch-stat {
+    margin-top: 1rem;
+    max-width: 44ch;
+    font-size: 0.9375rem;
+  }
+  .ch-list {
+    margin-top: 2rem;
+    max-width: 30rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .ch-list a {
+    display: flex;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--color-line);
+    font-weight: 600;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .ch-list a span:last-child {
+    color: var(--color-muted);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .ch-list a:hover span:first-child {
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .on-navy .ch-list,
+  .on-navy .ch-list a {
+    border-color: color-mix(in srgb, var(--color-white) 18%, var(--color-navy));
+  }
+  .on-navy .ch-list a span:last-child {
+    color: color-mix(in srgb, var(--color-white) 78%, var(--color-navy));
+  }
+  .ch-call {
+    margin-top: 2rem;
+    display: inline-flex;
+    min-height: 3.5rem;
+    align-items: center;
+    border-radius: 8px;
+    background: var(--color-gold);
+    padding: 0 1.5rem;
+    font-weight: 700;
+    color: var(--color-navy);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .ch-call:hover {
+    text-decoration-color: var(--color-navy);
+  }
+
+  .ch-visual {
+    position: relative;
+    margin: 0;
+    min-height: 26rem;
+    overflow: hidden;
+  }
+  .ch-visual :global(.ch-photo) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ch-cap {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--color-navy) 82%, transparent);
+    padding: 0.375rem 0.625rem;
+    font-size: 0.8125rem;
+    color: var(--color-white);
+  }
+
+  /* Chapter 1: the photo, with our real site on a phone in front of it */
+  .ch1-phone {
+    position: absolute;
+    right: 1rem;
+    bottom: 3.5rem;
+    width: 9rem;
+    overflow: hidden;
+    border: 6px solid var(--color-navy);
+    border-radius: 22px;
+    background: var(--color-navy);
+  }
+
+  /* Chapter 2: before and after side by side unless the curtain runs */
+  .ch2-wipe {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .ba {
+    position: relative;
+    overflow: hidden;
+  }
+  .ba-tag {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    border-radius: 6px;
+    background: var(--color-white);
+    padding: 0.25rem 0.625rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-navy);
+  }
+  .ba-after .ba-tag {
+    background: var(--color-gold);
+  }
+  .ba-edge {
+    display: none;
+  }
+
+  /* Chapter 3: the lead card */
+  .ch3-panel {
+    display: grid;
+    place-items: center;
+    padding: 3rem 1rem 4rem;
+  }
+  .lead {
+    width: min(24rem, 100%);
+    border: 1px solid color-mix(in srgb, var(--color-white) 18%, var(--color-navy));
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--color-white) 6%, var(--color-navy));
+    padding: 1.5rem;
+  }
+  .lead-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--color-white) 78%, var(--color-navy));
+  }
+  .lead-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-gold);
+  }
+  .lead dl {
+    margin-top: 1rem;
+  }
+  .lead-row {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 1rem;
+    border-top: 1px solid color-mix(in srgb, var(--color-white) 14%, var(--color-navy));
+    padding: 0.75rem 0;
+  }
+  .lead-row dt {
+    font-size: 0.875rem;
+    color: color-mix(in srgb, var(--color-white) 70%, var(--color-navy));
+  }
+  .lead-row dd {
+    font-weight: 600;
+  }
+  .lead-booked {
+    margin-top: 0.5rem;
+    border-radius: 6px;
+    background: var(--color-gold);
+    padding: 0.75rem 1rem;
+    text-align: center;
+    font-weight: 700;
+    color: var(--color-navy);
+  }
+  .ch3-panel .ch-cap {
+    background: transparent;
+    color: color-mix(in srgb, var(--color-white) 70%, var(--color-navy));
+  }
+
+  /* ---- Wide screens: true split screens, photos to the window edge ---- */
+  @media (min-width: 64rem) {
+    .ch-1,
+    .ch-3,
+    .ch-pin {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100svh - 4rem - 1px);
+    }
+    .ch-text {
+      align-self: center;
+      padding: 4.5rem 4rem 4.5rem max(2rem, calc((100cqi - 72rem) / 2 + 2rem));
+    }
+    .ch-num {
+      font-size: 7rem;
+    }
+    .ch-visual {
+      min-height: 100%;
+    }
+    /* Chapter 2 mirrors: photo on the left, text on the right */
+    .ch-2 .ch-text {
+      order: 2;
+      padding: 4.5rem max(2rem, calc((100cqi - 72rem) / 2 + 2rem)) 4.5rem 4rem;
+    }
+    .ch1-phone {
+      right: auto;
+      left: -4.5rem;
+      bottom: 12%;
+      width: 13rem;
+      border-width: 8px;
+      border-radius: 30px;
+    }
+    .ch-1 .ch-visual {
+      overflow: visible;
+    }
+    /* room for the phone that overhangs the seam */
+    .ch-1 .ch-text {
+      padding-right: 7.5rem;
+    }
+    .ch-cap {
+      left: auto;
+      right: 1.25rem;
+      bottom: 1.25rem;
+    }
+    .ch-2 .ch-cap {
+      right: auto;
+      left: 1.25rem;
+    }
+    .ch3-panel .ch-cap {
+      right: auto;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    .lead {
+      width: 26rem;
+      padding: 2rem;
+    }
+    .lead-row dd {
+      font-size: 1.0625rem;
+    }
+  }
+
+  /* ---- Scroll-driven motion, only where supported and wanted ---- */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      /* Chapter 2: one photo, the after shot rising over the before shot */
+      .ch2-wipe {
+        display: block;
+      }
+      .ba {
+        position: absolute;
+        inset: 0;
+      }
+      .ba-after {
+        animation-name: ch-curtain;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: cover 30% cover 62%;
+      }
+      /* a gold line riding the curtain's top edge */
+      .ba-edge {
+        display: block;
+        position: absolute;
+        inset: 0;
+        border-top: 4px solid var(--color-gold);
+        pointer-events: none;
+        animation-name: ch-edge;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: cover 30% cover 62%;
+      }
+      @keyframes ch-edge {
+        from { transform: translateY(100%); }
+        to { transform: translateY(0); }
+      }
+      @keyframes ch-curtain {
+        from { clip-path: inset(100% 0 0 0); }
+        to { clip-path: inset(0 0 0 0); }
+      }
+
+      /* Chapter 3: the lead card fills in, one line at a time */
+      .lead-row,
+      .lead-booked {
+        animation-name: ch-fill;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: cover calc(22% + var(--i) * 6%) cover calc(27% + var(--i) * 6%);
+      }
+      @keyframes ch-fill {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: none; }
+      }
+
+      @media (min-width: 64rem) {
+        /* Pin chapter 2 for an extra screen while the curtain rises. */
+        .ch-2 {
+          display: block;
+          height: calc(200svh - 4rem - 1px);
+          view-timeline-name: --ch2;
+        }
+        .ch-pin {
+          position: sticky;
+          top: calc(4rem + 1px);
+          height: calc(100svh - 4rem - 1px);
+          min-height: 0;
+        }
+        .ba-after,
+        .ba-edge {
+          animation-timeline: --ch2;
+          animation-range: contain 8% contain 78%;
+        }
+      }
+    }
+  }
+</style>
