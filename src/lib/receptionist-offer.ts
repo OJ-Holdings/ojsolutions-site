@@ -9,8 +9,8 @@ export const RECEPTIONIST_CORE: { icon: IconName; title: string; body: string }[
   { icon: "calendar", title: "Estimate booking", body: "Books estimates straight onto your calendar." },
   { icon: "bell", title: "Instant owner alerts", body: "You hear about every new lead the moment the call ends." },
   { icon: "mic", title: "Recordings and transcripts", body: "Listen back or skim the transcript of any call." },
-  { icon: "message", title: "Missed-call text-back", body: "Texts back any caller who doesn't get through." },
-  { icon: "star", title: "Review requests and follow-ups", body: "Asks happy customers for reviews and follows up on open estimates." },
+  { icon: "phone", title: "Hands off the hard calls", body: "Sends the calls it can't handle to your phone or your staff." },
+  { icon: "star", title: "Review link and QR card", body: "A short review link and a printable card to hand happy customers." },
   { icon: "chart", title: "Call and lead reporting", body: "See who called, what they needed and what got booked." },
 ];
 

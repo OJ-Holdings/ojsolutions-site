@@ -19,9 +19,8 @@ export const PRICING = {
       "Books estimates on your calendar",
       "Instant owner alerts",
       "Call recordings and transcripts",
-      "Missed-call text-back",
-      "Review requests",
-      "Follow-up automation",
+      "Sends the calls it can't handle to you",
+      "A review link and QR card for happy customers",
       "Call and lead reporting",
       "Keep your existing number",
     ],
@@ -140,7 +139,7 @@ export const PACKAGES: {
     items: [
       "AI receptionist on your number, day and night",
       "Books estimates on your calendar",
-      "Missed-call text-back",
+      "Instant alerts with every caller's details",
       "Sends the calls it can't handle to you",
     ],
     featured: true,
@@ -165,12 +164,12 @@ export const PACKAGES: {
 
 export const ADDONS: { name: string; price: string; what: string }[] = [
   { name: "Google profile tune-up", price: `${money(297)} once`, what: "Photos, services, hours, Q&A and a review link." },
-  { name: "Review engine", price: `${money(97)}/mo`, what: "Asks every customer for a review. Unhappy ones reach you first." },
-  { name: "Quote follow-up", price: `${money(97)}/mo`, what: "Chases unbooked estimates on day 2, day 5 and day 14." },
+  { name: "Review engine", price: `${money(97)}/mo`, what: "Emails every finished job the same review request, with a direct way to reach you if something went wrong." },
+  { name: "Quote follow-up", price: `${money(97)}/mo`, what: "Emails unbooked estimates on day 2, day 5 and day 14." },
   { name: "Website chat", price: `${money(97)}/mo`, what: "Answers questions on your site from your own FAQ and books visits." },
   { name: "Spanish-language line", price: `+${money(97)}/mo`, what: "Your AI receptionist answers in Spanish or English." },
   { name: "Instant quote calculator", price: `From ${money(497)} once`, what: "Customers get a price range from your own pricing, then book." },
-  { name: "Past-customer campaign", price: `From ${money(497)}`, what: "One seasonal email or text push to the customers you already have." },
+  { name: "Past-customer campaign", price: `From ${money(497)}`, what: "One seasonal email to the customers you already have." },
   { name: "Job-photo content", price: `From ${money(297)}/mo`, what: "Your before and afters turned into posts and Google updates." },
   { name: "Video ads", price: `${money(v.single)} per ad, or ${money(v.contentPlan.monthly)}/mo for ${v.contentPlan.videos}`, what: "Finished ads cut from the clips you send." },
 ];
@@ -178,7 +177,7 @@ export const ADDONS: { name: string; price: string; what: string }[] = [
 export const PACKS: { name: string; trades: string; tier: PackageKey; pitch: string; tradeSlugs: string[] }[] = [
   { name: "Winter Emergency Line", trades: "HVAC and plumbing", tier: "calls", pitch: "No-heat and burst-pipe calls get flagged for your on-call tech. Routine jobs get booked.", tradeSlugs: ["ai-receptionist-for-hvac", "ai-receptionist-for-plumbing"] },
   { name: "January Rush", trades: "Gyms and fitness studios", tier: "calls", pitch: "Trial inquiries get answered and booked into an intro session.", tradeSlugs: [] },
-  { name: "Rebook", trades: "Salons and barbers", tier: "calls", pitch: "Missed calls get a text back and past clients get a rebooking reminder.", tradeSlugs: [] },
+  { name: "Rebook", trades: "Salons and barbers", tier: "calls", pitch: "Calls get answered and booked, and past clients get a rebooking email.", tradeSlugs: [] },
   { name: "Spring Launch Kit", trades: "Exterior cleaning and landscaping", tier: "found", pitch: "A website built over winter, ready when the season starts. Add video ads if you want them.", tradeSlugs: [] },
   { name: "Storm-Day Line", trades: "Roofing and snow removal", tier: "calls", pitch: "When a storm hits, callers' addresses and problems get taken down.", tradeSlugs: ["ai-receptionist-for-roofing"] },
 ];
