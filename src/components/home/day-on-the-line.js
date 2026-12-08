@@ -46,7 +46,32 @@ const TRADES={
 ["Interior detail","Thu 8:00 AM","Booked: Thu 8:00 AM detail",1,["Do you do interior detailing for minivans?","We do. I'm the AI receptionist, and I can book you in. Your name and street?","Dana, on Maple Street.","Thanks, Dana. Thursday at 8 AM?","Perfect."]],
 ["Ceramic coating","Fri 10:00 AM","Booked: Fri 10:00 AM inspection",1,["How much for ceramic coating on a pickup?","It depends on the paint, so the owner confirms after a look. I'm the AI receptionist. Your name and street?","Marcus, on Oak Lane.","Thanks, Marcus. Friday at 10 AM?","Yes."]],
 ["Sale-ready detail","Sat 9:30 AM","Booked: Sat 9:30 AM detail",1,["Can you clean up a car I'm selling this weekend?","We can. I'm the AI receptionist. What's your name and street?","Priya, on Birch Court.","Thanks, Priya. Saturday at 9:30 AM?","Saturday works."]],
-["Storm cleanup","Fri 4:00 PM","Booked: Fri 4:00 PM rush detail",1,["The storm covered my car in sap and leaves, and I have a wedding Saturday.","We can fix that. I'm the AI receptionist. Your name and street?","Tom, on Hillside Drive.","Thanks, Tom. I've marked it as a rush. Friday at 4 PM?","Yes, please."]]]}
+["Storm cleanup","Fri 4:00 PM","Booked: Fri 4:00 PM rush detail",1,["The storm covered my car in sap and leaves, and I have a wedding Saturday.","We can fix that. I'm the AI receptionist. Your name and street?","Tom, on Hillside Drive.","Thanks, Tom. I've marked it as a rush. Friday at 4 PM?","Yes, please."]]]},
+"snow-removal":{name:"Snow removal",who:"a plow driver's",c2:"Clearing a parking lot, blade down.",calls:[
+["Seasonal plowing","Thu 8:00 AM","Booked: Thu 8:00 AM walkthrough",1,["Do you do seasonal driveway plowing?","We do. I'm the AI receptionist, and I can book a walkthrough. What's your name and street?","Dana, on Maple Street.","Thanks, Dana. Does Thursday at 8 AM work?","Perfect."]],
+["Commercial lot","Fri 10:00 AM","Booked: Fri 10:00 AM estimate",1,["We need our office lot plowed and salted this winter.","We can quote that. I'm the AI receptionist. What's your name and street?","Marcus, on Oak Lane.","Thanks, Marcus. Can someone see the lot Friday at 10 AM?","Yes, that works."]],
+["Roof snow removal","Sat 9:30 AM","Booked: Sat 9:30 AM estimate",1,["Snow is piling up on our roof. Do you clear that?","We do, and the estimate is free. I'm the AI receptionist. Your name and street?","Priya, on Birch Court.","Thanks, Priya. Saturday at 9:30 AM?","Saturday works."]],
+["Snowed in","Urgent","Owner alerted at 11:21 PM",0,["The storm buried our driveway, and I have to leave for a 5 AM shift.","I'm the AI receptionist. I can flag it for the morning. What's your name and street?","Tom, on Hillside Drive.","Okay, Tom. I've sent this to the owner as urgent, with your 5 AM time."]]]},
+"electrical":{name:"Electrical",who:"an electrician's",c2:"Up a ladder, hands full of wire.",calls:[
+["Panel upgrade","Thu 8:00 AM","Booked: Thu 8:00 AM estimate",1,["We need a bigger panel for an EV charger.","We can quote that. I'm the AI receptionist. What's your name and street?","Dana, on Maple Street.","Thanks, Dana. Thursday at 8 AM?","Perfect."]],
+["Dead outlets","Fri 10:00 AM","Booked: Fri 10:00 AM service call",1,["Half the outlets in our kitchen stopped working.","Sorry about that. I'm the AI receptionist. Do you smell burning or see scorch marks?","No, they're just dead. I'm Marcus, on Oak Lane.","Got it, Marcus. Can an electrician come Friday at 10 AM?","Yes, I'll be home."]],
+["Lighting install","Sat 9:30 AM","Booked: Sat 9:30 AM estimate",1,["How much to put recessed lights in a living room?","It depends on the room, so the estimate is free. I'm the AI receptionist. Your name and street?","Priya, on Birch Court.","Thanks, Priya. Saturday at 9:30 AM?","Saturday works."]],
+["Power out","Urgent","Owner alerted at 11:21 PM",0,["The storm knocked out half our power, and the breaker won't reset.","I'm the AI receptionist. Do you see sparks, smoke or a downed line? If you do, get out and call 911.","No, nothing like that. This is Tom, on Hillside Drive.","Okay, Tom. Leave the breaker off. I've sent this to the owner as urgent."]]]},
+"garage-doors":{name:"Garage door",who:"a garage door tech's",c2:"Under a door, mid-install.",calls:[
+["New opener","Thu 8:00 AM","Booked: Thu 8:00 AM install",1,["Can you put in a quieter garage door opener?","We can. I'm the AI receptionist, and I can book it now. Your name and street?","Dana, on Maple Street.","Thanks, Dana. Thursday at 8 AM?","Perfect."]],
+["Broken spring","Fri 10:00 AM","Booked: Fri 10:00 AM repair",1,["Our garage door won't open, and there was a loud bang.","That sounds like a spring. Please don't try to lift it. I'm the AI receptionist. Your name and street?","Marcus, on Oak Lane.","Thanks, Marcus. Friday at 10 AM?","Yes, that works."]],
+["New garage door","Sat 9:30 AM","Booked: Sat 9:30 AM estimate",1,["How much for a new insulated two-car door?","It depends on the style, so the estimate is free. I'm the AI receptionist. Your name and street?","Priya, on Birch Court.","Thanks, Priya. Saturday at 9:30 AM?","Saturday works."]],
+["Door off its track","Urgent","Owner alerted at 11:21 PM",0,["The storm knocked our garage door off its track, and it's stuck open.","I'm the AI receptionist. Please stay clear of the door. Is anyone hurt?","No, but the house is wide open. This is Tom, on Hillside Drive.","Okay, Tom. I've sent this to the owner as urgent. Expect a call first thing."]]]},
+"tree-service":{name:"Tree service",who:"a tree crew's",c2:"Up in the bucket, saw running.",calls:[
+["Tree trimming","Thu 8:00 AM","Booked: Thu 8:00 AM estimate",1,["Our maple hangs over the roof. Can you trim it back?","We can, and the estimate is free. I'm the AI receptionist. Your name and street?","Dana, on Maple Street.","Thanks, Dana. Thursday at 8 AM?","Perfect."]],
+["Tree removal","Fri 10:00 AM","Booked: Fri 10:00 AM estimate",1,["How much to take down a dead oak in the backyard?","It depends on the size and access, so someone looks first. I'm the AI receptionist. Your name and street?","Marcus, on Oak Lane.","Thanks, Marcus. Friday at 10 AM?","Yes."]],
+["Stump grinding","Sat 9:30 AM","Booked: Sat 9:30 AM estimate",1,["Do you grind stumps? We have three.","We do. I'm the AI receptionist. What's your name and street?","Priya, on Birch Court.","Thanks, Priya. Saturday at 9:30 AM?","Saturday works."]],
+["Tree on the garage","Urgent","Owner alerted at 11:21 PM",0,["A tree just came down on our garage in the storm.","I'm the AI receptionist. Is anyone hurt, and is it touching power lines? If it is, stay away and call the power company.","No lines, nobody hurt. This is Tom, on Hillside Drive.","Okay, Tom. Stay out of the garage. I've sent this to the owner as urgent."]]]},
+"water-damage":{name:"Water damage",who:"a restoration crew's",c2:"Pulling wet carpet in a basement.",calls:[
+["Musty basement","Thu 8:00 AM","Booked: Thu 8:00 AM inspection",1,["Our basement smells musty since the last big rain.","That's worth checking. I'm the AI receptionist. What's your name and street?","Dana, on Maple Street.","Thanks, Dana. Thursday at 8 AM?","Perfect."]],
+["Ceiling stain","Fri 10:00 AM","Booked: Fri 10:00 AM inspection",1,["A brown stain is spreading on the ceiling under our bathroom.","Sorry to hear it. I'm the AI receptionist. Is it dripping right now?","No, just the stain. I'm Marcus, on Oak Lane.","Got it, Marcus. Friday at 10 AM?","Yes, I'll be home."]],
+["Insurance question","Sat 9:30 AM","Booked: Sat 9:30 AM inspection",1,["Do you work with insurance on water damage?","The owner can go over that at the inspection. I'm the AI receptionist. Your name and street?","Priya, on Birch Court.","Thanks, Priya. Saturday at 9:30 AM?","Saturday works."]],
+["Flooded basement","Urgent","Owner alerted at 11:21 PM",0,["Our basement is flooding from the storm. There's water everywhere.","I'm the AI receptionist. Is the water near outlets or the furnace? If it is, stay out of it.","We're upstairs. This is Tom, on Hillside Drive.","Okay, Tom. Stay upstairs. I've sent this to the owner as urgent."]]]}
 };
 const WORDS=["Zero","One","Two","Three","Four"];
 let CALLS=[],OUTRO='';
@@ -213,18 +238,14 @@ function loop(){
 const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
 addEventListener('scroll',kick,{passive:true});
 addEventListener('resize',()=>{measure();lastCap='';kick()});
-/* trade picker: chips, remembered, and reachable by #roofing style links */
-const chips=$('#dl-chips');
-chips.innerHTML=Object.entries(TRADES).map(([k,v])=>'<button class="chip" type="button" data-k="'+k+'" aria-pressed="false">'+esc(v.name)+'</button>').join('');
+/* trade picker: one inline dropdown (A to Z), remembered, and reachable by #roofing style links */
 const tsel=$('#dl-tsel');
-tsel.innerHTML=Object.entries(TRADES).map(([k,v])=>'<option value="'+k+'">'+esc(v.name)+'</option>').join('');
+tsel.innerHTML=Object.entries(TRADES).sort((a,b)=>a[1].name.localeCompare(b[1].name)).map(([k,v])=>'<option value="'+k+'">'+esc(v.name)+'</option>').join('');
 function pick(k,save){
  if(!TRADES[k])return;build(k);pkey='';lastCap='';$('#dl-who').textContent=TRADES[k].who;tsel.value=k;
- chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k==k));
  if(save){try{localStorage.setItem('ojTrade',k)}catch(e){}try{history.replaceState(null,'','#'+k)}catch(e){}}
  if(cu>=0)render(cu);
 }
-chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)pick(c.dataset.k,true)});
 tsel.addEventListener('change',()=>pick(tsel.value,true));
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(TRADES[k])pick(k,false)});
 let start='roofing';try{start=localStorage.getItem('ojTrade')||start}catch(e){}

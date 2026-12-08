@@ -37,12 +37,3 @@ These questions stay hidden until answered: "Do I own the site?" and "How long d
 ## Founders to decide (packages)
 
 - Full Growth System: who owns the website if a client cancels in the first 12 months? The page only says "hosted and edited while you're on the plan." Decide before the first Full Growth sale.
-
-## Prices the founders still owe (smaller services)
-
-Not placeholders on the page: the page says something true until a price is set.
-
-| Page | Missing | Where to add it | What the page says today |
-|---|---|---|---|
-| /brand-kit | A price for the brand and print kit | Add an entry to `ADDONS` in `src/data/pricing.ts` and use it in `src/data/more-services.ts` | "We price it on the call once we see what you need." |
-| /google-business-profile | A monthly price for keeping the profile fresh (posts from job photos, review replies) | Same as above | Shows the $297 tune-up only, and says to ask on the call about monthly care. |

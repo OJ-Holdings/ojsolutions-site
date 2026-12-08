@@ -59,8 +59,7 @@ export const MORE: Record<MoreServiceKey, MoreService> = {
       { title: "We fix and fill in everything", body: "Services, categories, photos, description, questions and your review link." },
       { title: "We walk you through it", body: "You see what changed and get the review link and card to use." },
     ],
-    prices: [addon("Google profile tune-up", "Profile tune-up")],
-    priceNote: "Want it kept fresh every month with new job photos and review replies? Ask on the call.",
+    prices: [addon("Google profile tune-up", "Profile tune-up"), addon("Google profile care", "Monthly care")],
     faq: [
       { q: "Do I need a Google Business Profile already?", a: "No. If you don't have one, we help you create it. Google may ask you to verify the business by phone, email or video, and that step has to be you." },
       { q: "Can you get me to the top of Google Maps?", a: "Nobody can promise a ranking. A complete, active profile with real photos and reviews gives you a fair shot, and that's the part we handle." },
@@ -223,7 +222,8 @@ export const MORE: Record<MoreServiceKey, MoreService> = {
       { title: "Pick a direction", body: "We show you options and you choose." },
       { title: "Get your files", body: "Print-ready files for any print shop, plus the originals." },
     ],
-    prices: [],
+    prices: [addon("Brand and print kit", "Brand kit")],
+    priceNote: "Printing is not included. Any print shop can use the files.",
     faq: [
       { q: "Do you print them?", a: "No. You get print-ready files, so you can use any print shop you like." },
       { q: "Do I own the files?", a: "Yes. The logo and every file are yours." },
