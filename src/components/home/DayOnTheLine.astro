@@ -153,7 +153,6 @@ const bookClass =
             <span class="dl-long">An AI receptionist that answers your calls, captures the lead and books the estimate while you're doing the work.</span>
             <span class="dl-only dl-inl">{" "}Scroll through an example day on <span class="dl-tsel"><span id="dl-who">a roofer's</span><select id="dl-tsel" aria-label="Pick your trade"></select></span> phone.</span>
           </p>
-                    <div class="dl-only dl-chips" id="dl-chips" role="group" aria-label="Pick your trade"></div>
           <div class="dl-ctas mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a href="tel:+12624010826" data-demo-call class={callClass}>Call our AI: (262) 401-0826</a>
             <a href={bookingHref()} data-book class={bookClass}>Request a 15-min call</a>
@@ -296,24 +295,11 @@ const bookClass =
   .dl-cap { font: 700 clamp(22px, 2.5vw, 34px) / 1.12 var(--font-heading); letter-spacing: -0.025em; margin: 18px 0 8px; text-wrap: balance; }
   .dl-capp { font-size: 17px; max-width: 46ch; margin: 0; }
   .dl-tsel { position: relative; display: inline-flex; align-items: center; gap: 5px; font-weight: 600; white-space: nowrap; box-shadow: inset 0 -2px var(--color-gold); line-height: 1.3; }
-  .dl-tsel::after { content: none; width: 11px; height: 11px; background: var(--color-gold); -webkit-mask: var(--chev) center / contain no-repeat; mask: var(--chev) center / contain no-repeat; }
-  :root.dl-on .dl .dl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .dl .chip {
-    min-height: 40px;
-    padding: 0 12px;
-    border-radius: 8px;
-    border: 1px solid color-mix(in srgb, var(--tx) 45%, transparent);
-    background: transparent;
-    color: var(--tx);
-    font: 600 14px var(--font-sans);
-    cursor: pointer;
-    touch-action: manipulation;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.16s var(--ease);
-  }
-  .dl .chip:active { transform: scale(0.97); }
-  .dl .chip[aria-pressed="true"] { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-navy); }
+  .dl-tsel::after { content: ""; width: 11px; height: 11px; background: var(--color-gold); -webkit-mask: var(--chev) center / contain no-repeat; mask: var(--chev) center / contain no-repeat; }
+  /* the trade picker: an invisible native select over "a roofer's", so 11 trades take one line */
+  :root.dl-on .dl .dl-tsel select { display: block; position: absolute; inset: -8px -4px; width: calc(100% + 8px); opacity: 0; font-size: 16px; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  .dl-tsel:focus-within { outline: 3px solid var(--color-gold); outline-offset: 4px; border-radius: 2px; }
   @media (hover: hover) and (pointer: fine) {
-    .dl .chip:hover { border-color: var(--color-gold); }
     .dl .tick:hover { transform: scale(1.15); }
   }
   .dl-skip { margin-top: 12px; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; width: max-content; }
@@ -425,14 +411,10 @@ const bookClass =
     :root.dl-on .dl h1 { font-size: 27px; margin: 6px 0 8px; }
     :root.dl-on .dl .dl-sub { font-size: 15px; }
     :root.dl-on .dl .dl-long,
-    :root.dl-on .dl .dl-chips,
     :root.dl-on .dl .dl-tally,
     :root.dl-on .dl .dl-capcta .dl-sec { display: none; }
     .dl-cap { font-size: 21px; margin: 8px 0 4px; }
     .dl-capp { font-size: 15px; }
-    .dl-tsel::after { content: ""; }
-    :root.dl-on .dl .dl-tsel select { display: block; position: absolute; inset: -8px -4px; width: calc(100% + 8px); opacity: 0; font-size: 16px; cursor: pointer; -webkit-appearance: none; appearance: none; }
-    .dl-tsel:focus-within { outline: 3px solid var(--color-gold); outline-offset: 4px; border-radius: 2px; }
     :root.dl-on .dl .dl-ctas { margin-top: 16px; gap: 8px; }
     :root.dl-on .dl .dl-ctas a { min-height: 48px; padding: 0 16px; font-size: 15px; }
     :root.dl-on .dl .dl-sec { background: color-mix(in srgb, var(--s1) 78%, transparent); }

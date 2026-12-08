@@ -9,10 +9,10 @@ export function money(amount: number): string {
 export const PRICING = {
   receptionist: {
     name: "AI Receptionist",
-    monthly: 497,
-    setup: 497,
+    monthly: 297,
+    setup: 297,
     /** Short starting price for cards. */
-    from: "$497/mo",
+    from: "$297/mo",
     includes: [
       "Answers 24/7 and identifies itself as AI",
       "Captures name, service, address and timeframe",
@@ -28,7 +28,7 @@ export const PRICING = {
   website: {
     name: "Websites",
     build: {
-      price: 1497,
+      price: 997,
       pages: 5,
       features: [
         "Up to 5 pages",
@@ -45,7 +45,7 @@ export const PRICING = {
       includes: "Hosting, security and small edits",
     },
     monthlyPlan: {
-      monthly: 197,
+      monthly: 149,
       down: 0,
       minimumMonths: 12,
       includes: "Hosting, security and edits included",
@@ -57,11 +57,11 @@ export const PRICING = {
         "The site is yours after 12 months",
       ],
     },
-    from: "$1,497 or $197/mo",
+    from: "$997 or $149/mo",
   },
   video: {
     name: "Video Ads",
-    single: 297,
+    single: 197,
     singleFeatures: [
       "One finished ad in every format",
       "Captions and music",
@@ -78,7 +78,7 @@ export const PRICING = {
         "Month to month",
       ],
     },
-    from: "From $297 per ad",
+    from: "From $197 per ad",
   },
 } as const;
 
@@ -95,12 +95,13 @@ export const PRICE_LINES = {
 export const COST_ANSWER_ALL =
   `AI Receptionist: ${PRICE_LINES.receptionist} Websites: ${PRICE_LINES.website} Video ads: ${PRICE_LINES.video}`;
 
-// ---- Packages (/packages). Approved by Oscar on 2026-12-03. ----------------
+// ---- Packages (/packages). Approved by Oscar on 2026-12-03; every price
+// lowered to market rates on 2026-12-08 at his request. ---------------------
 
 export type PackageKey = "found" | "calls" | "growth";
 
 /** Monthly price of the Full Growth System. */
-export const GROWTH_MONTHLY = 797;
+export const GROWTH_MONTHLY = 547;
 
 export const PACKAGES: {
   key: PackageKey;
@@ -163,14 +164,16 @@ export const PACKAGES: {
 ];
 
 export const ADDONS: { name: string; price: string; what: string }[] = [
-  { name: "Google profile tune-up", price: `${money(297)} once`, what: "Photos, services, hours, Q&A and a review link." },
-  { name: "Review engine", price: `${money(97)}/mo`, what: "Emails every finished job the same review request, with a direct way to reach you if something went wrong." },
-  { name: "Quote follow-up", price: `${money(97)}/mo`, what: "Emails unbooked estimates on day 2, day 5 and day 14." },
-  { name: "Website chat", price: `${money(97)}/mo`, what: "Answers questions on your site from your own FAQ and books visits." },
-  { name: "Spanish-language line", price: `+${money(97)}/mo`, what: "Your AI receptionist answers in Spanish or English." },
-  { name: "Instant quote calculator", price: `From ${money(497)} once`, what: "Customers get a price range from your own pricing, then book." },
-  { name: "Past-customer campaign", price: `From ${money(497)}`, what: "One seasonal email to the customers you already have." },
-  { name: "Job-photo content", price: `From ${money(297)}/mo`, what: "Your before and afters turned into posts and Google updates." },
+  { name: "Google profile tune-up", price: `${money(197)} once`, what: "Photos, services, hours, Q&A and a review link." },
+  { name: "Google profile care", price: `${money(97)}/mo`, what: "New job photos, posts and review replies every month." },
+  { name: "Review engine", price: `${money(49)}/mo`, what: "Emails every finished job the same review request, with a direct way to reach you if something went wrong." },
+  { name: "Quote follow-up", price: `${money(49)}/mo`, what: "Emails unbooked estimates on day 2, day 5 and day 14." },
+  { name: "Website chat", price: `${money(49)}/mo`, what: "Answers questions on your site from your own FAQ and books visits." },
+  { name: "Spanish-language line", price: `+${money(49)}/mo`, what: "Your AI receptionist answers in Spanish or English." },
+  { name: "Instant quote calculator", price: `From ${money(297)} once`, what: "Customers get a price range from your own pricing, then book." },
+  { name: "Past-customer campaign", price: `From ${money(197)}`, what: "One seasonal email to the customers you already have." },
+  { name: "Job-photo content", price: `From ${money(197)}/mo`, what: "Your before and afters turned into posts and Google updates." },
+  { name: "Brand and print kit", price: `${money(397)} once`, what: "Logo, yard sign, door hanger, truck magnet and business card designs, print-ready." },
   { name: "Video ads", price: `${money(v.single)} per ad, or ${money(v.contentPlan.monthly)}/mo for ${v.contentPlan.videos}`, what: "Finished ads cut from the clips you send." },
 ];
 
