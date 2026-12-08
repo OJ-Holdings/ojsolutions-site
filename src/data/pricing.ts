@@ -180,7 +180,7 @@ export const PACKS: { name: string; trades: string; tier: PackageKey; pitch: str
   { name: "January Rush", trades: "Gyms and fitness studios", tier: "calls", pitch: "Trial inquiries get answered and booked into an intro session.", tradeSlugs: [] },
   { name: "Rebook", trades: "Salons and barbers", tier: "calls", pitch: "Missed calls get a text back and past clients get a rebooking reminder.", tradeSlugs: [] },
   { name: "Spring Launch Kit", trades: "Exterior cleaning and landscaping", tier: "found", pitch: "A website built over winter, ready when the season starts. Add video ads if you want them.", tradeSlugs: [] },
-  { name: "Storm-Day Line", trades: "Roofing and snow removal", tier: "calls", pitch: "When a storm hits, callers' addresses and problems get taken down.", tradeSlugs: ["ai-receptionist-for-roofing"] },
+  { name: "Storm-Day Line", trades: "Roofing and snow removal", tier: "calls", pitch: "When a storm hits, callers' addresses and problems get taken down.", tradeSlugs: ["ai-receptionist-for-roofing", "ai-receptionist-for-snow-removal"] },
 ];
 
 export const FOUNDING = {
