@@ -1,0 +1,95 @@
+---
+// One of the smaller service pages, on the shared ServiceLayout: hero, the
+// problem with the page's own example panel (the "aside" slot), what you
+// get, how it works, the price, the other services, FAQ and the close.
+// Words live in src/data/more-services.ts.
+import ServiceLayout from "../../layouts/ServiceLayout.astro";
+import Section from "../Section.astro";
+import SectionHeading from "../SectionHeading.astro";
+import IconGrid from "../IconGrid.astro";
+import Steps from "../Steps.astro";
+import BookButton from "../BookButton.astro";
+import Icon from "../Icon.astro";
+import { MORE_SERVICES, SERVICES } from "../../lib/site";
+import type { MoreService } from "../../data/more-services";
+
+interface Props {
+  s: MoreService;
+}
+
+const { s } = Astro.props;
+const related = [
+  ...SERVICES.map((x) => ({ name: x.name, href: x.href, line: x.problem })),
+  ...MORE_SERVICES.filter((x) => x.key !== s.key).map((x) => ({ name: x.name, href: x.href, line: x.line })),
+];
+---
+
+<ServiceLayout
+  service={s.key}
+  title={s.title}
+  description={s.description}
+  eyebrow={s.eyebrow}
+  heading={s.heading}
+  highlight={s.highlight}
+  subhead={s.subhead}
+  problemHeading={s.problemHeading}
+  faq={s.faq}
+  ctaHeading={s.ctaHeading}
+  ctaLine={s.ctaLine}
+>
+  <p slot="problem" class="mt-6 max-w-2xl text-lg text-muted">{s.problem}</p>
+  <div slot="problem-aside"><slot name="aside" /></div>
+
+  <Section id="included" labelledby="included-title">
+    <SectionHeading id="included-title" title="What you get" />
+    <IconGrid items={s.included} />
+  </Section>
+
+  <Section id="how-it-works" labelledby="how-title" tone="navy">
+    <SectionHeading id="how-title" title="How it works" tone="navy" />
+    <Steps steps={s.steps} tone="navy" />
+  </Section>
+
+  <Section id="price" labelledby="price-title" border={false}>
+    <SectionHeading id="price-title" title="What it costs" />
+    {
+      s.prices.length > 0 ? (
+        <ul role="list" class:list={["mt-10 grid gap-5", s.prices.length > 1 && "md:grid-cols-2"]}>
+          {s.prices.map((p) => (
+            <li class="flex flex-col rounded-lg border border-line p-6 sm:p-8">
+              <p class="font-heading text-xl font-bold">{p.name}</p>
+              <p class="font-heading mt-3 text-4xl font-bold tracking-tight">{p.price}</p>
+              <p class="mt-3 text-muted">{p.what}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-6 max-w-2xl text-lg text-muted">Every kit is different, so we price it on the call once we see what you need.</p>
+      )
+    }
+    {s.priceNote && <p class="mt-6 max-w-2xl text-muted">{s.priceNote}</p>}
+    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <BookButton service={s.key} size="lg" label="Request a 15-min call" />
+      <a href="/packages" class="link">See packages and every price</a>
+    </div>
+  </Section>
+
+  <Section id="more-services" labelledby="more-title">
+    <SectionHeading id="more-title" title="Works well with" />
+    <ul role="list" class="mt-10 grid border-t border-line sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
+      {
+        related.map((r) => (
+          <li class="border-b border-line">
+            <a href={r.href} class="group flex min-h-16 items-start justify-between gap-4 py-4">
+              <span>
+                <span class="font-heading block font-bold group-hover:underline group-hover:decoration-gold group-hover:decoration-2 group-hover:underline-offset-4">{r.name}</span>
+                <span class="mt-1 block text-[0.9375rem] text-muted">{r.line}</span>
+              </span>
+              <Icon name="arrow-right" class="mt-1 size-4 shrink-0 text-navy" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+</ServiceLayout>

@@ -1,0 +1,24 @@
+---
+import MoreServicePage from "../components/more/MoreServicePage.astro";
+import { MORE } from "../data/more-services";
+
+// A decorative QR-style pattern for the example card. Not a real code.
+const cells = Array.from({ length: 81 }, (_, i) => {
+  const r = Math.floor(i / 9), c = i % 9;
+  const corner = (r < 3 && c < 3) || (r < 3 && c > 5) || (r > 5 && c < 3);
+  return corner ? !(r % 3 === 1 && c % 3 === 1) : (r * 7 + c * 3 + r * c) % 5 < 2;
+});
+---
+
+<MoreServicePage s={MORE.reviews}>
+  <figure slot="aside" class="mx-auto max-w-sm rounded-lg border border-line p-6 text-center sm:p-8">
+    <p class="text-sm font-bold tracking-widest text-muted uppercase">Example card</p>
+    <p class="font-heading mt-4 text-2xl font-bold">Thanks for choosing Your Business</p>
+    <p class="mt-2 text-muted">Happy with the job? Scan to leave us a quick review.</p>
+    <div class="mx-auto mt-6 grid size-36 grid-cols-9 gap-0.5 rounded-md border border-line p-2" aria-hidden="true">
+      {cells.map((on) => <span class:list={["block aspect-square", on && "bg-navy"]} />)}
+    </div>
+    <p class="mt-5 text-sm font-semibold">Something not right? Call us first and we'll fix it.</p>
+    <figcaption class="mt-4 text-sm text-muted">Made-up example design. The pattern is decoration, not a working code.</figcaption>
+  </figure>
+</MoreServicePage>

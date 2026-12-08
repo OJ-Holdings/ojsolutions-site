@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BookButton from "../components/BookButton.astro";
-import { SERVICES } from "../lib/site";
+import { MORE_SERVICES, SERVICES } from "../lib/site";
 import { PRICING, money } from "../data/pricing";
 import { trades } from "../data/industries";
 
@@ -47,6 +47,17 @@ const details = {
         </article>
       ))}
     </div>
+  </section>
+  <section class="container-page pb-14 sm:pb-20" aria-labelledby="more-service-title">
+    <h2 class="display-2" id="more-service-title">More ways we help</h2>
+    <p class="mt-4 max-w-2xl text-lg text-muted">Smaller jobs that make the main three work harder.</p>
+    <ul class="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {MORE_SERVICES.map((m) => (
+        <li><a href={m.href} class="flex min-h-20 items-center justify-between gap-3 rounded-lg border border-line p-4 hover:border-gold">
+          <span><span class="block font-bold">{m.name}</span><span class="mt-1 block text-[0.9375rem] text-muted">{m.line}</span></span><span aria-hidden="true">↗</span>
+        </a></li>
+      ))}
+    </ul>
   </section>
   <section class="container-page pb-14 sm:pb-20" aria-labelledby="industry-title">
     <p class="text-sm font-bold tracking-widest uppercase text-muted">AI for trades</p>

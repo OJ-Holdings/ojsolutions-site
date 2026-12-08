@@ -2,10 +2,10 @@
 // The one conversion on every page. It always goes to /book
 // (bookingHref in src/lib/site.ts), tagged with the service on service pages.
 import Button from "./Button.astro";
-import { bookingHref, type ServiceKey } from "../lib/site";
+import { bookingHref, type BookingKey } from "../lib/site";
 
 interface Props {
-  service?: ServiceKey;
+  service?: BookingKey;
   variant?: "navy" | "gold" | "outline" | "outline-navy";
   size?: "header" | "sm" | "md" | "lg";
   label?: string;
