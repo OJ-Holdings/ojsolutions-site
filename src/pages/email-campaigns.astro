@@ -1,0 +1,21 @@
+---
+import MoreServicePage from "../components/more/MoreServicePage.astro";
+import { MORE } from "../data/more-services";
+---
+
+<MoreServicePage s={MORE["email-campaigns"]}>
+  <figure slot="aside" class="rounded-lg border border-line">
+    <dl class="divide-y divide-line border-b border-line text-[0.9375rem]">
+      <div class="flex gap-3 px-5 py-2.5"><dt class="w-16 text-muted">From</dt><dd class="font-semibold">Your Business</dd></div>
+      <div class="flex gap-3 px-5 py-2.5"><dt class="w-16 text-muted">Subject</dt><dd class="font-semibold">Time for your spring house wash?</dd></div>
+    </dl>
+    <div class="space-y-3 px-5 py-5">
+      <p>Hi Sam,</p>
+      <p>It's been about a year since we washed your house. Spring is our busiest season, so we're booking now.</p>
+      <p>Want the same week as last year? Reply to this email or pick a time below.</p>
+      <p><span class="inline-flex min-h-11 items-center rounded-lg bg-navy px-5 font-semibold text-white">Pick a time</span></p>
+      <p class="pt-2 text-sm text-muted">Your Business. Unsubscribe anytime.</p>
+    </div>
+    <figcaption class="border-t border-line px-5 py-3 text-sm text-muted">Made-up example email.</figcaption>
+  </figure>
+</MoreServicePage>

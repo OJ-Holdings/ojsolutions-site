@@ -1,0 +1,86 @@
+---
+import MoreServicePage from "../components/more/MoreServicePage.astro";
+import { MORE } from "../data/more-services";
+
+// Made-up prices for the example only. A client's calculator uses theirs.
+const sizes = [
+  { label: "Under 1,500 sq ft", base: 250 },
+  { label: "1,500 to 2,500 sq ft", base: 325 },
+  { label: "2,500 to 3,500 sq ft", base: 400 },
+  { label: "Over 3,500 sq ft", base: 500 },
+];
+const stories = [1, 1.15, 1.35];
+const extras = [
+  { id: "driveway", label: "Driveway", add: 125 },
+  { id: "deck", label: "Deck or patio", add: 100 },
+];
+const five = (n: number) => Math.round(n / 5) * 5;
+const range = (base: number, story: number, add: number) => {
+  const total = base * story + add;
+  return `$${five(total * 0.9)} to $${five(total * 1.1)}`;
+};
+const start = range(sizes[1].base, stories[1], 0);
+---
+
+<MoreServicePage s={MORE["quote-calculator"]}>
+  <figure slot="aside" class="rounded-lg border border-line p-6 sm:p-8">
+    <p class="text-sm font-bold tracking-widest text-muted uppercase">Try an example</p>
+    <p class="font-heading mt-3 text-2xl font-bold">House wash estimate</p>
+    <form id="qc" class="mt-5 space-y-5" data-sizes={JSON.stringify(sizes.map((s) => s.base))} data-stories={JSON.stringify(stories)}>
+      <div>
+        <label for="qc-size" class="block font-semibold">Home size</label>
+        <select id="qc-size" name="size" class="mt-2 min-h-12 w-full rounded-lg border border-line bg-white px-3 text-base">
+          {sizes.map((s, i) => <option value={i} selected={i === 1}>{s.label}</option>)}
+        </select>
+      </div>
+      <fieldset>
+        <legend class="font-semibold">Stories</legend>
+        <div class="mt-2 grid grid-cols-3 gap-2">
+          {stories.map((_, i) => (
+            <label class="flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg border border-line has-[:checked]:border-navy has-[:checked]:bg-navy has-[:checked]:text-white">
+              <input type="radio" name="stories" value={i} checked={i === 1} class="size-4 accent-gold" />
+              {i + 1}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="font-semibold">Add on</legend>
+        <div class="mt-2 grid gap-2 sm:grid-cols-2">
+          {extras.map((x) => (
+            <label class="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-line px-3">
+              <input type="checkbox" name="extra" value={x.add} class="size-5 accent-navy" />
+              {x.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="rounded-lg bg-navy p-5 text-white">
+        <p class="text-sm text-gold">Estimated range</p>
+        <output id="qc-out" for="qc-size" aria-live="polite" class="font-heading mt-1 block text-3xl font-bold">{start}</output>
+        <p class="mt-2 text-sm text-white/80">On your site, the next step books the estimate. Final price confirmed on site.</p>
+      </div>
+    </form>
+    <figcaption class="mt-4 text-sm text-muted">Example prices for a made-up house washing company. Yours uses your own prices.</figcaption>
+  </figure>
+</MoreServicePage>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#qc");
+  const out = document.querySelector<HTMLOutputElement>("#qc-out");
+  if (form && out) {
+    const sizes: number[] = JSON.parse(form.dataset.sizes || "[]");
+    const stories: number[] = JSON.parse(form.dataset.stories || "[]");
+    const five = (n: number) => Math.round(n / 5) * 5;
+    const update = () => {
+      const data = new FormData(form);
+      const base = sizes[Number(data.get("size"))] ?? 0;
+      const story = stories[Number(data.get("stories"))] ?? 1;
+      const add = data.getAll("extra").reduce((sum, v) => sum + Number(v), 0);
+      const total = base * story + add;
+      out.value = `$${five(total * 0.9)} to $${five(total * 1.1)}`;
+    };
+    form.addEventListener("input", update);
+    form.addEventListener("submit", (e) => e.preventDefault());
+  }
+</script>

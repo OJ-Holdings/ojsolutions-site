@@ -1,0 +1,26 @@
+---
+import MoreServicePage from "../components/more/MoreServicePage.astro";
+import { MORE } from "../data/more-services";
+
+const lines: { ai: boolean; text: string }[] = [
+  { ai: true, text: "Hi, I'm the AI assistant for Your Business. What can I help with?" },
+  { ai: false, text: "Do you clean gutters too?" },
+  { ai: true, text: "Yes, we do gutter cleaning. Is it a one or two story house?" },
+  { ai: false, text: "Two story. Can someone come out next week?" },
+  { ai: true, text: "I can help with that. What's the address? Then I'll send you a link to pick a time." },
+];
+---
+
+<MoreServicePage s={MORE["website-chat"]}>
+  <figure slot="aside" class="rounded-lg border border-line">
+    <p class="rounded-t-lg bg-navy px-5 py-3 font-semibold text-white">Chat with Your Business <span class="font-normal text-gold">AI assistant</span></p>
+    <ol role="list" class="space-y-3 p-5">
+      {lines.map((l) => (
+        <li class:list={["max-w-[85%] rounded-lg px-4 py-2.5 text-[0.9375rem]", l.ai ? "border border-line" : "ml-auto bg-navy text-white"]}>
+          <span class="sr-only">{l.ai ? "AI: " : "Visitor: "}</span>{l.text}
+        </li>
+      ))}
+    </ol>
+    <figcaption class="border-t border-line px-5 py-3 text-sm text-muted">Made-up example conversation.</figcaption>
+  </figure>
+</MoreServicePage>

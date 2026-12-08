@@ -2,12 +2,12 @@
 // Full-width navy close at the bottom of each main page.
 import BookButton from "./BookButton.astro";
 import CallButton from "./CallButton.astro";
-import type { ServiceKey } from "../lib/site";
+import type { BookingKey } from "../lib/site";
 
 interface Props {
   heading: string;
   line?: string;
-  service?: ServiceKey;
+  service?: BookingKey;
   /** Lead with the live AI demo line; Book a call becomes the outlined secondary. */
   callFirst?: boolean;
 }

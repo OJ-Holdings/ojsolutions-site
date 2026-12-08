@@ -5,8 +5,8 @@
 // right under the button on phones.
 import BookButton from "./BookButton.astro";
 import CallButton from "./CallButton.astro";
-import Icon from "./Icon.astro";
-import type { ServiceKey } from "../lib/site";
+import Icon, { type IconName } from "./Icon.astro";
+import type { BookingKey } from "../lib/site";
 
 interface Props {
   title: string;
@@ -15,7 +15,7 @@ interface Props {
   subhead: string;
   /** The service name, shown with its icon above the headline. */
   eyebrow?: string;
-  service?: ServiceKey;
+  service?: BookingKey;
   /** Lead with the live AI demo line; Book a call becomes the outlined secondary. */
   callFirst?: boolean;
 }
@@ -25,7 +25,12 @@ const at = highlight ? title.lastIndexOf(highlight) : -1;
 const before = at >= 0 ? title.slice(0, at) : title;
 const marked = at >= 0 ? highlight : "";
 const after = at >= 0 ? title.slice(at + (highlight?.length ?? 0)) : "";
-const icon = ({ receptionist: "phone", website: "browser", commercial: "camera" } as const)[service ?? "receptionist"];
+const icons: Record<BookingKey, IconName> = {
+  receptionist: "phone", website: "browser", commercial: "camera",
+  "google-profile": "search", reviews: "star", "quote-calculator": "chart",
+  "website-chat": "message", "email-campaigns": "mail", "brand-kit": "palette",
+};
+const icon = icons[service ?? "receptionist"];
 const hasAside = Astro.slots.has("aside");
 ---
 

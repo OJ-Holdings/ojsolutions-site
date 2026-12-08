@@ -1,0 +1,36 @@
+---
+import MoreServicePage from "../components/more/MoreServicePage.astro";
+import Icon from "../components/Icon.astro";
+import { MORE } from "../data/more-services";
+
+const rows = [
+  ["Services", "House washing, driveways, decks"],
+  ["Hours", "Mon to Sat, 7 AM to 7 PM"],
+  ["Questions", "12 answered"],
+  ["Review link", "Ready to share"],
+];
+---
+
+<MoreServicePage s={MORE["google-profile"]}>
+  <figure slot="aside" class="rounded-lg border border-line p-6 sm:p-8">
+    <p class="text-sm font-bold tracking-widest text-muted uppercase">Example profile</p>
+    <p class="font-heading mt-3 text-2xl font-bold">Your Business Name</p>
+    <p class="mt-1 text-muted">Pressure washing service. Open now.</p>
+    <div class="mt-5 grid grid-cols-3 gap-2" aria-hidden="true">
+      {[0, 1, 2].map(() => (
+        <span class="flex aspect-square items-center justify-center rounded-md bg-navy text-gold">
+          <Icon name="camera" class="size-6" />
+        </span>
+      ))}
+    </div>
+    <dl class="mt-5 divide-y divide-line border-y border-line text-[0.9375rem]">
+      {rows.map(([k, v]) => (
+        <div class="flex justify-between gap-4 py-2.5">
+          <dt class="text-muted">{k}</dt>
+          <dd class="text-right font-semibold">{v}</dd>
+        </div>
+      ))}
+    </dl>
+    <figcaption class="mt-4 text-sm text-muted">Made-up example. Your profile uses your own details and photos.</figcaption>
+  </figure>
+</MoreServicePage>

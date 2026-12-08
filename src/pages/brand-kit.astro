@@ -1,0 +1,31 @@
+---
+import MoreServicePage from "../components/more/MoreServicePage.astro";
+import { MORE } from "../data/more-services";
+---
+
+<MoreServicePage s={MORE["brand-kit"]}>
+  <figure slot="aside">
+    <div class="grid grid-cols-[1.4fr_1fr] items-end gap-4">
+      <div>
+        <div class="rounded-lg bg-navy p-5 text-center text-white sm:p-7">
+          <p class="font-heading text-2xl font-bold text-gold sm:text-3xl">YOUR BUSINESS</p>
+          <p class="mt-2 font-semibold">House washing. Driveways. Decks.</p>
+          <p class="mt-3 rounded-md bg-gold px-3 py-2 font-bold text-navy">Your number here</p>
+        </div>
+        <div class="mx-auto h-16 w-1.5 bg-line" aria-hidden="true"></div>
+        <p class="text-center text-sm font-semibold">Yard sign</p>
+      </div>
+      <div>
+        <div class="rounded-lg border border-line p-4 text-center">
+          <span class="mx-auto block size-8 rounded-full border-2 border-line" aria-hidden="true"></span>
+          <p class="font-heading mt-3 text-lg leading-tight font-bold">Sorry we missed you</p>
+          <p class="mt-2 text-sm text-muted">Scan for a free quote</p>
+          <span class="mx-auto mt-3 block size-16 rounded-md border-4 border-navy" aria-hidden="true"></span>
+          <p class="mt-3 text-sm font-semibold">YOUR BUSINESS</p>
+        </div>
+        <p class="mt-3 text-center text-sm font-semibold">Door hanger</p>
+      </div>
+    </div>
+    <figcaption class="mt-5 text-sm text-muted">Made-up example designs.</figcaption>
+  </figure>
+</MoreServicePage>

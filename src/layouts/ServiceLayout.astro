@@ -17,10 +17,10 @@ import Section from "../components/Section.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import FaqSection, { type FaqItem } from "../components/FaqSection.astro";
 import FinalCta from "../components/FinalCta.astro";
-import type { ServiceKey } from "../lib/site";
+import type { BookingKey } from "../lib/site";
 
 interface Props {
-  service: ServiceKey;
+  service: BookingKey;
   /** Browser tab and search result title */
   title: string;
   /** Search result and link preview description */

@@ -4,6 +4,22 @@ import { GHL_CALENDAR_EMBED } from "../config";
 
 export type ServiceKey = "receptionist" | "website" | "commercial";
 
+/** Smaller services with their own pages. They sit under the three main ones. */
+export type MoreServiceKey = "google-profile" | "quote-calculator" | "website-chat" | "reviews" | "brand-kit" | "email-campaigns";
+
+/** Anything a Book a call button can be tagged with. */
+export type BookingKey = ServiceKey | MoreServiceKey;
+
+/** The smaller services. Header, footer and /services read from this; page content is in src/data/more-services.ts. */
+export const MORE_SERVICES: { key: MoreServiceKey; name: string; href: string; line: string }[] = [
+  { key: "google-profile", name: "Google profile", href: "/google-business-profile", line: "A complete, active profile people trust." },
+  { key: "reviews", name: "Reviews", href: "/reviews", line: "Ask every customer, the easy way." },
+  { key: "quote-calculator", name: "Quote calculator", href: "/quote-calculator", line: "A price range on your site, then a booking." },
+  { key: "website-chat", name: "Website chat", href: "/website-chat", line: "Answers visitors' questions at any hour." },
+  { key: "email-campaigns", name: "Email campaigns", href: "/email-campaigns", line: "Bring past customers and open estimates back." },
+  { key: "brand-kit", name: "Brand and print kit", href: "/brand-kit", line: "Logo, yard signs, door hangers, truck magnets." },
+];
+
 /** The three services. Header, footer, and home page cards read from this. */
 export const SERVICES: {
   key: ServiceKey;
@@ -79,7 +95,7 @@ export function calendarEmbed(): { src: string; id: string } | null {
  * e.g. /book?service=website. /book shows the GHL calendar when
  * GHL_CALENDAR_EMBED is set, and the email address under it.
  */
-export function bookingHref(service?: ServiceKey): string {
+export function bookingHref(service?: BookingKey): string {
   return service ? `/book?service=${service}` : "/book";
 }
 
