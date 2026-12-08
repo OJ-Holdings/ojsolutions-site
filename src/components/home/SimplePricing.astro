@@ -12,7 +12,7 @@ const plans: Record<ServiceKey, { price: string; unit: string; note: string; ite
     price: money(r.monthly),
     unit: "/month",
     note: `Plus ${money(r.setup)} one-time setup`,
-    items: ["Answers 24/7 and identifies itself as AI", "Books estimates on your calendar", "Missed-call text-back"],
+    items: ["Answers 24/7 and identifies itself as AI", "Books estimates on your calendar", "Sends the calls it can't handle to you"],
   },
   website: {
     price: money(w.build.price),

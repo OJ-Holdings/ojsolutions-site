@@ -28,7 +28,7 @@ Rules for every Claude Code session working on this repo (Jacob's or Oscar's). `
 
 OJ Solutions fixes what's slowing businesses down. We sell three done-for-you services:
 
-1. AI Receptionist: answers your calls 24/7, answers questions, quotes from the owner's pricing, books the appointment onto their calendar, creates the contact in a CRM, and texts back missed calls. It handles most calls on its own and transfers anything it can't handle to the owner's phone or staff. Runs on GoHighLevel. We set it up and manage it.
+1. AI Receptionist: answers your calls 24/7, answers questions, quotes from the owner's pricing, books the appointment onto their calendar, and creates the contact in a CRM. Missed-call text-back and review or follow-up texts are off the site until a texting platform with A2P 10DLC registration is live (the GoHighLevel plan has lapsed); do not promise them. It handles most calls on its own and transfers anything it can't handle to the owner's phone or staff. Runs on GoHighLevel. We set it up and manage it.
 2. Websites: new sites or rebuilds, built for phones first, with click-to-call and booking built in.
 3. Video ads (the page lives at /commercials; the nav calls it "Video Ads"): we don't film. The client tells us the idea and sends their own clips (phone footage is fine), and we edit them into finished ads with a hook, cuts, captions, music and motion graphics, in every format for social media, websites and paid ads. Never write copy that implies we shoot on location ("we film", "shot list", "on camera").
 
