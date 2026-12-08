@@ -164,7 +164,7 @@ export const PACKAGES: {
 
 export const ADDONS: { name: string; price: string; what: string }[] = [
   { name: "Google profile tune-up", price: `${money(297)} once`, what: "Photos, services, hours, Q&A and a review link." },
-  { name: "Review engine", price: `${money(97)}/mo`, what: "Emails each finished job a review request. Unhappy ones reach you first." },
+  { name: "Review engine", price: `${money(97)}/mo`, what: "Emails every finished job the same review request, with a direct way to reach you if something went wrong." },
   { name: "Quote follow-up", price: `${money(97)}/mo`, what: "Emails unbooked estimates on day 2, day 5 and day 14." },
   { name: "Website chat", price: `${money(97)}/mo`, what: "Answers questions on your site from your own FAQ and books visits." },
   { name: "Spanish-language line", price: `+${money(97)}/mo`, what: "Your AI receptionist answers in Spanish or English." },
