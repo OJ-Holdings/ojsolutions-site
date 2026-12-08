@@ -1,8 +1,17 @@
 ---
+// Site header. Desktop: Services and Industries open full-width panels,
+// then Pricing and About. Phones and tablets: a Menu button opens a
+// full-screen sheet with everything plus the two buttons. All menus are
+// <details>, so they work without JavaScript; the script below only closes
+// them (outside click, Escape, focus leaving, another menu opening).
+// Keep the height at h-16 plus the 1px border: the homepage story pins
+// under it (--hh in src/components/home/DayOnTheLine.astro).
 import Logo from "./Logo.astro";
 import BookButton from "./BookButton.astro";
 import Icon from "./Icon.astro";
 import { MORE_SERVICES, SERVICES, type BookingKey } from "../lib/site";
+import { PRICING } from "../data/pricing";
+import { trades } from "../data/industries";
 
 interface Props {
   /** Hide the header button (used on /book, where it would link to itself). */
@@ -13,83 +22,174 @@ interface Props {
 
 const { hideBookButton = false, service } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+const from = { receptionist: PRICING.receptionist.from, website: PRICING.website.from, commercial: PRICING.video.from };
+const current = (href: string) => (path === href ? "page" : undefined);
+
+const topLink =
+  "flex min-h-11 items-center gap-1 rounded-lg px-3 text-[0.9375rem] font-semibold whitespace-nowrap text-white hover:underline hover:decoration-gold hover:decoration-2 hover:underline-offset-4 aria-[current=page]:underline aria-[current=page]:decoration-gold aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-4";
+const panel = "rule-soft absolute inset-x-0 top-full mt-px rounded-b-lg border border-t-0 bg-navy p-6 xl:p-8";
+const eyebrow = "text-soft text-xs font-bold tracking-widest uppercase";
+const panelLink =
+  "group flex min-h-11 flex-col justify-center rounded-md py-1.5 hover:underline hover:decoration-gold hover:decoration-2 hover:underline-offset-4";
 ---
 
 <header class="on-navy rule-soft sticky top-0 z-40 border-b">
-  <div class="container-page relative flex h-16 items-center justify-between gap-1 min-[340px]:gap-2 md:static">
+  <div class="container-page relative flex h-16 items-center justify-between gap-2">
     <Logo size="header" tone="navy" />
-    <div class="flex items-center gap-0.5 min-[400px]:gap-1 sm:gap-3">
-      <nav aria-label="Main">
-        <details class="group md:relative" data-menu>
-          <summary
-            class="flex min-h-11 items-center gap-0.5 rounded-lg px-1 text-[0.875rem] font-semibold whitespace-nowrap text-white hover:underline hover:decoration-gold hover:decoration-2 hover:underline-offset-4 min-[340px]:px-1.5 min-[400px]:gap-1 min-[400px]:px-2 min-[400px]:text-[0.9375rem] sm:px-3"
-          >
-            Services
-            <Icon name="chevron-down" class="hidden size-3.5 transition-transform group-open:rotate-180 min-[360px]:block min-[400px]:size-4" />
-          </summary>
-          <ul
-            class="rule-soft absolute inset-x-0 top-full border-b bg-navy px-4 pb-3 sm:px-6 md:inset-x-auto md:right-0 md:mt-4 md:w-72 md:rounded-lg md:border md:p-2"
-          >
-            <li><a href="/services" class="flex min-h-12 items-center py-2 font-bold text-gold hover:underline md:px-3">All services</a></li>
-            <li class="rule-soft border-t md:border-t-0"><a href="/packages" aria-current={path === "/packages" ? "page" : undefined} class="flex min-h-12 items-center py-2 font-bold text-gold hover:underline md:px-3">Packages and pricing</a></li>
-            {
-              SERVICES.map((s) => (
-                <li class="rule-soft border-t first:border-t-0 md:border-t-0">
-                  <a
-                    href={s.href}
-                    aria-current={path === s.href ? "page" : undefined}
-                    class="flex min-h-12 items-center justify-between gap-3 py-2 font-semibold text-white hover:underline hover:decoration-gold hover:decoration-2 hover:underline-offset-4 aria-[current=page]:underline aria-[current=page]:decoration-gold aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-4 md:rounded-md md:px-3"
-                  >
-                    {s.name}
-                    <Icon name="arrow-right" class="size-4 text-gold" />
-                  </a>
-                </li>
-              ))
-            }
-            <li class="rule-soft border-t pt-1 md:mt-1"><p class="text-soft px-0 pt-2 pb-1 text-xs font-bold tracking-widest uppercase md:px-3">More ways we help</p></li>
-            {
-              MORE_SERVICES.map((m) => (
-                <li>
-                  <a href={m.href} aria-current={path === m.href ? "page" : undefined} class="flex min-h-11 items-center py-1.5 text-[0.9375rem] font-semibold text-white hover:underline hover:decoration-gold hover:decoration-2 hover:underline-offset-4 md:rounded-md md:px-3">
-                    {m.name}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </details>
-      </nav>
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul role="list" class="flex items-center gap-1">
+        <li>
+          <details class="group" data-menu>
+            <summary class={topLink}>
+              Services <Icon name="chevron-down" class="size-4 transition-transform group-open:rotate-180" />
+            </summary>
+            <div class:list={[panel, "grid grid-cols-[1.1fr_1.4fr_0.9fr] gap-8"]}>
+              <div>
+                <p class={eyebrow}>Main services</p>
+                <ul role="list" class="mt-3 space-y-1">
+                  {SERVICES.map((s) => (
+                    <li>
+                      <a href={s.href} aria-current={current(s.href)} class={panelLink}>
+                        <span class="font-heading text-lg font-bold text-white">{s.name}</span>
+                        <span class="text-sm text-gold">{from[s.key]}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p class={eyebrow}>More ways we help</p>
+                <ul role="list" class="mt-3 grid grid-cols-2 gap-x-6 gap-y-1">
+                  {MORE_SERVICES.map((m) => (
+                    <li>
+                      <a href={m.href} aria-current={current(m.href)} class={panelLink}>
+                        <span class="font-semibold text-white">{m.name}</span>
+                        <span class="text-soft text-sm">{m.line}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="rule-soft rounded-lg border p-5">
+                <p class="font-heading text-lg font-bold text-white">Not sure where to start?</p>
+                <p class="text-soft mt-2 text-sm">Packages put the main services together, with every price on the page.</p>
+                <a href="/packages" class="mt-4 inline-flex min-h-11 items-center font-bold text-gold underline underline-offset-4">Packages and pricing</a>
+                <a href="/services" class="flex min-h-11 items-center font-bold text-gold underline underline-offset-4">All services</a>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="group" data-menu>
+            <summary class={topLink}>
+              Industries <Icon name="chevron-down" class="size-4 transition-transform group-open:rotate-180" />
+            </summary>
+            <div class={panel}>
+              <p class={eyebrow}>AI receptionists by trade</p>
+              <ul role="list" class="mt-3 grid grid-cols-3 gap-x-8 xl:grid-cols-4">
+                {trades.map((t) => (
+                  <li>
+                    <a href={`/${t.slug}`} aria-current={current(`/${t.slug}`)} class:list={[panelLink, "font-semibold text-white"]}>{t.name}</a>
+                  </li>
+                ))}
+              </ul>
+              <a href="/services" class="mt-4 inline-flex min-h-11 items-center font-bold text-gold underline underline-offset-4">Everything we do, in one place</a>
+            </div>
+          </details>
+        </li>
+        <li><a href="/packages" aria-current={current("/packages")} class={topLink}>Pricing</a></li>
+        <li><a href="/about" aria-current={current("/about")} class={topLink}>About</a></li>
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-1 sm:gap-2">
       <a href="tel:+12624010826"
         class="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg border border-gold px-2 text-gold hover:bg-gold hover:text-navy sm:px-3"
         aria-label="Call the OJ Solutions AI demo at (262) 401-0826" title="Call our AI demo">
         <Icon name="phone" class="size-5 shrink-0" />
-        <span class="hidden font-semibold lg:inline">Call (262) 401-0826</span>
+        <span class="hidden font-semibold xl:inline">Call (262) 401-0826</span>
       </a>
       {!hideBookButton && <>
         <span class="block min-[480px]:hidden"><BookButton size="header" variant="gold" service={service} label="Request" /></span>
         <span class="hidden min-[480px]:block"><BookButton size="header" variant="gold" service={service} label="Request 15 min" /></span>
       </>}
+
+      <details class="group lg:hidden" data-menu>
+        <summary class="flex min-h-11 min-w-11 items-center justify-center rounded-lg text-white hover:text-gold" aria-label="Menu">
+          <svg class="size-6 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          <Icon name="x" class="hidden size-6 group-open:block" />
+        </summary>
+        <div class="fixed inset-x-0 top-[calc(4rem+1px)] bottom-0 flex flex-col overscroll-contain bg-navy">
+          <nav aria-label="Menu" class="container-page flex-1 overflow-y-auto py-4">
+            <p class={eyebrow}>Main services</p>
+            <ul role="list" class="rule-soft mt-2 border-b pb-3">
+              {SERVICES.map((s) => (
+                <li>
+                  <a href={s.href} aria-current={current(s.href)} class="flex min-h-12 items-center justify-between gap-3 font-heading text-xl font-bold text-white">
+                    {s.name} <span class="font-sans text-sm font-semibold text-gold">{from[s.key]}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p class:list={[eyebrow, "mt-5"]}>More ways we help</p>
+            <ul role="list" class="rule-soft mt-2 grid grid-cols-2 gap-x-4 border-b pb-3">
+              {MORE_SERVICES.map((m) => (
+                <li><a href={m.href} aria-current={current(m.href)} class="flex min-h-12 items-center font-semibold text-white">{m.name}</a></li>
+              ))}
+            </ul>
+            <details class="group/ind rule-soft border-b">
+              <summary class="flex min-h-14 items-center justify-between font-semibold text-white">
+                Industries <Icon name="chevron-down" class="size-5 transition-transform group-open/ind:rotate-180" />
+              </summary>
+              <ul role="list" class="grid grid-cols-2 gap-x-4 pb-3">
+                {trades.map((t) => (
+                  <li><a href={`/${t.slug}`} class="text-soft flex min-h-11 items-center">{t.name}</a></li>
+                ))}
+              </ul>
+            </details>
+            <ul role="list">
+              <li class="rule-soft border-b"><a href="/packages" class="flex min-h-14 items-center font-semibold text-white">Pricing</a></li>
+              <li class="rule-soft border-b"><a href="/demo" class="flex min-h-14 items-center font-semibold text-white">Try the AI demo</a></li>
+              <li><a href="/about" class="flex min-h-14 items-center font-semibold text-white">About us</a></li>
+            </ul>
+          </nav>
+          <div class="rule-soft container-page grid grid-cols-2 gap-2 border-t py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+            <a href="tel:+12624010826" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-gold font-semibold text-gold">
+              <Icon name="phone" class="size-5" /> Call our AI
+            </a>
+            <BookButton variant="gold" service={service} label="Request a call" class="min-h-12 w-full justify-center" />
+          </div>
+        </div>
+      </details>
     </div>
   </div>
 </header>
 
 <script is:inline>
-  // Close the Services menu on outside click, when focus leaves it, or Escape.
+  // Close menus on outside click, Escape, or focus leaving, and keep only one open.
   (() => {
-    const menu = document.querySelector("details[data-menu]");
-    if (!menu) return;
-    document.addEventListener("click", (e) => {
-      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    const menus = [...document.querySelectorAll("details[data-menu]")];
+    if (!menus.length) return;
+    menus.forEach((m) => {
+      m.addEventListener("toggle", () => {
+        if (m.open) menus.forEach((o) => { if (o !== m) o.open = false; });
+      });
+      m.addEventListener("focusout", (e) => {
+        if (m.open && e.relatedTarget && !m.contains(e.relatedTarget)) m.open = false;
+      });
     });
-    menu.addEventListener("focusout", (e) => {
-      if (menu.open && e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
+    document.addEventListener("click", (e) => {
+      menus.forEach((m) => { if (m.open && !m.contains(e.target)) m.open = false; });
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && menu.open) {
-        const hadFocus = menu.contains(document.activeElement);
-        menu.open = false;
-        if (hadFocus) menu.querySelector("summary").focus();
-      }
+      if (e.key !== "Escape") return;
+      menus.forEach((m) => {
+        if (!m.open) return;
+        const hadFocus = m.contains(document.activeElement);
+        m.open = false;
+        if (hadFocus) m.querySelector("summary").focus();
+      });
     });
   })();
 </script>
