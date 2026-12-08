@@ -206,6 +206,14 @@ const submitUrl = "https://vgckpcktsfuithqggknd.supabase.co/functions/v1/oj-solu
         website: String(data.get("website") || ""), date: dateInput.value, time,
         smsConsent: data.get("smsConsent") === "yes",
       };
+      // The consultation function only accepts these five services. Any other
+      // choice (a package, the audit, the smaller services) goes in as a general
+      // consultation with the real choice at the start of the notes.
+      const chosen = payload.service;
+      if (!["AI receptionist", "Websites", "Commercials", "Automation", "General consultation"].includes(chosen)) {
+        payload.service = "General consultation";
+        payload.notes = ("Interested in: " + chosen + ". " + payload.notes).slice(0, 1000);
+      }
       if (payload.smsConsent && payload.phone.replace(/\D/g, "").length < 10) {
         setFeedback("Enter a phone number if you choose to receive text messages.", true);
         sendButton.disabled = false;
@@ -233,7 +241,7 @@ const submitUrl = "https://vgckpcktsfuithqggknd.supabase.co/functions/v1/oj-solu
         const result = await response.json().catch(() => ({})) as { message?: string; error?: string; ok?: boolean };
         if (!response.ok || !result.ok) throw new Error(result.error || "We couldn't save your request.");
         const w = window as typeof window & { ojTrack?: (event: string, details?: Record<string, string>) => void };
-        const selectedService = payload.service === "AI receptionist" ? "receptionist" : payload.service === "Websites" ? "website" : payload.service === "Commercials" ? "commercial" : payload.service === "Packages" ? "packages" : payload.service === "Free missed-call audit" ? "audit" : "other";
+        const selectedService = chosen === "AI receptionist" ? "receptionist" : chosen === "Websites" ? "website" : chosen === "Commercials" ? "commercial" : chosen === "Packages" ? "packages" : chosen === "Free missed-call audit" ? "audit" : "other";
         w.ojTrack?.("book_request_submit", { service: selectedService });
         setFeedback("Request received for " + dateInput.value + " at " + shortTime(time) + " Central. This is not yet confirmed; OJ Solutions will contact you.", false);
         form.reset();
