@@ -1,0 +1,458 @@
+---
+// Homepage hero: "A day on the line". Scrolling runs one example working day
+// (6 AM to midnight) on a contractor's phone over a drawn street whose light
+// follows the sun, while four made-up calls ring in and the AI takes each one.
+// The story turns on before first paint unless the visitor asked for reduced
+// motion. Without it (reduced motion or no JavaScript) this is the static hero
+// with the animated example call beside it. Script: ./day-on-the-line.js.
+import CallDemo from "./CallDemo.astro";
+import { bookingHref } from "../../lib/site";
+
+const callClass =
+  "inline-flex min-h-14 items-center justify-center rounded-lg bg-gold px-6 text-base font-bold text-navy underline decoration-transparent decoration-2 underline-offset-4 hover:decoration-navy sm:text-lg";
+const bookClass =
+  "dl-sec inline-flex min-h-14 items-center justify-center rounded-lg border border-gold px-6 text-base font-semibold text-white underline decoration-transparent decoration-2 underline-offset-4 transition-colors hover:decoration-gold sm:text-lg";
+---
+
+<section class="dl on-navy overflow-hidden" aria-labelledby="hero-title">
+  <script is:inline>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("dl-on");
+  </script>
+  <div class="dl-stage" id="dl-stage">
+    <div
+      class="dl-pin intro container-page grid gap-14 pt-12 pb-20 sm:pt-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-10 lg:pt-20 lg:pb-28"
+      id="dl-pin"
+    >
+      <svg class="dl-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+      <linearGradient id="dl-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s1)"/><stop offset=".86" style="stop-color:var(--s2)"/></linearGradient>
+      <radialGradient id="dl-sg"><stop offset="0" stop-color="#ffe6ad" stop-opacity=".65"/><stop offset=".35" stop-color="#ffcf8a" stop-opacity=".22"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="dl-lg"><stop offset="0" stop-color="#ffd27a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="dl-mg"><stop offset="0" stop-color="#dfe6ff" stop-opacity=".3"/><stop offset="1" stop-color="#dfe6ff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="dl-rayg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1000"><stop offset="0" stop-color="#fff2d2" stop-opacity=".2"/><stop offset="1" stop-color="#fff2d2" stop-opacity="0"/></radialGradient>
+      <linearGradient id="dl-hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s2)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--s2)" stop-opacity=".9"/></linearGradient>
+      <linearGradient id="dl-ao" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
+      <linearGradient id="dl-shd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+      <radialGradient id="dl-blob"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      <radialGradient id="dl-wlit" cx=".5" cy=".6" r=".75"><stop offset="0" stop-color="#ffe9b6"/><stop offset="1" stop-color="#eda257"/></radialGradient>
+      <radialGradient id="dl-wglow"><stop offset="0" stop-color="#ffc979" stop-opacity=".5"/><stop offset="1" stop-color="#ffc979" stop-opacity="0"/></radialGradient>
+      <linearGradient id="dl-cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd890" stop-opacity=".32"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></linearGradient>
+      <linearGradient id="dl-beam" x1="0" x2="1"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient>
+      <linearGradient id="dl-ss"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="dl-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+      <pattern id="dl-rp" width="26" height="58" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><line x1="13" y1="0" x2="13" y2="22" stroke="#b4c6ea" stroke-width="2" stroke-linecap="round" opacity=".3"/></pattern>
+      <pattern id="dl-rp2" width="18" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(12)"><line x1="9" y1="0" x2="9" y2="12" stroke="#b4c6ea" stroke-width="1.3" stroke-linecap="round" opacity=".22"/></pattern>
+      <pattern id="dl-sid" width="8" height="12" patternUnits="userSpaceOnUse"><rect width="8" height="1.6" fill="#000" opacity=".18"/><rect y="1.6" width="8" height="1" fill="#fff" opacity=".05"/></pattern>
+      <pattern id="dl-shg" width="24" height="9" patternUnits="userSpaceOnUse"><rect width="24" height="1.6" fill="#000" opacity=".24"/><rect x="11" y="1.6" width="1.2" height="7.4" fill="#000" opacity=".12"/></pattern>
+      <g id="dl-cld"><ellipse cx="0" cy="0" rx="90" ry="26"/><ellipse cx="-38" cy="-16" rx="44" ry="30"/><ellipse cx="22" cy="-24" rx="52" ry="36"/></g>
+      <g id="dl-win"><rect class="halo" x="-16" y="-14" width="72" height="82" rx="34" fill="url(#dl-wglow)"/><rect x="-4" y="-4" width="48" height="58" rx="2" style="fill:var(--trim)"/><rect width="40" height="50" style="fill:var(--wd)"/><rect class="lit" width="40" height="50" fill="url(#dl-wlit)"/><path d="M20 0v50M0 25h40" stroke="rgba(0,0,0,.42)" stroke-width="2.5"/><path d="M3 3h12L3 17z" fill="#fff" style="opacity:var(--glass)"/><rect x="-7" y="53" width="54" height="5" rx="1" style="fill:var(--trim)"/></g>
+      <path id="dl-tbody" d="M236 746 Q236 740 242 740 H366 V702 Q366 696 372 696 H424 Q430 696 434 701 L462 740 H494 Q502 740 503 748 V778 Q503 782 499 782 H472 A26 26 0 0 0 420 782 H322 A26 26 0 0 0 270 782 H240 Q236 782 236 778 Z"/>
+      <path id="dl-hs" d="M0 62 L76 10 L152 62 V140 H0Z"/>
+      <path id="dl-hrl" d="M-4 64 L76 8"/><path id="dl-hrr" d="M76 8 L156 64"/>
+      <g id="dl-cp1"><circle cx="190" cy="690" r="44"/><circle cx="222" cy="664" r="36"/><circle cx="158" cy="676" r="30"/></g>
+      <g id="dl-cp2"><circle cx="1040" cy="700" r="40"/><circle cx="1066" cy="682" r="30"/></g>
+      <clipPath id="dl-ct1"><circle cx="190" cy="690" r="44"/><circle cx="222" cy="664" r="36"/><circle cx="158" cy="676" r="30"/></clipPath>
+      <clipPath id="dl-ct2"><circle cx="1040" cy="700" r="40"/><circle cx="1066" cy="682" r="30"/></clipPath>
+      </defs>
+      <rect width="1600" height="900" fill="url(#dl-sky)"/>
+      <g id="dl-stars" fill="#fff" style="opacity:var(--st)"></g>
+      <g id="dl-rays" style="opacity:var(--ray)"><path fill="url(#dl-rayg)" d="M0 0L1000-46L1000 46ZM0 0L930-400L975-330ZM0 0L-1000-46L-1000 46ZM0 0L-930-400L-975-330ZM0 0L590-810L670-760ZM0 0L-590-810L-670-760ZM0 0L190-990L285-965ZM0 0L-190-990L-285-965Z"/></g>
+      <circle id="dl-glow" r="190" fill="url(#dl-sg)"/>
+      <circle id="dl-sun" r="46" fill="#ffd98a"/>
+      <g id="dl-moon"><circle r="120" fill="url(#dl-mg)"/><circle r="34" fill="#eef1f8"/><circle cx="13" cy="-9" r="30" style="fill:var(--s1)"/></g>
+      <g id="dl-clouds" style="fill:var(--cc);opacity:var(--cd)"><use href="#dl-cld" opacity=".85"/><use href="#dl-cld" opacity=".65"/><use href="#dl-cld" opacity=".75"/></g>
+      <line id="dl-shoot" x2="120" y2="-40" stroke="url(#dl-ss)" stroke-width="2.5" stroke-linecap="round" opacity="0"/>
+      <g id="dl-birds" fill="none" stroke="#1d2433" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0"><path class="bird" d="M-9 -4 L0 2 L9 -4"/><path class="bird" d="M21 6 L29 11 L37 6"/><path class="bird" d="M-30 14 L-22 19 L-14 14"/><path class="bird" d="M46 -12 L53 -7 L60 -12"/></g>
+      <g style="fill:#1a2131;opacity:var(--rn)"><ellipse cx="260" cy="150" rx="270" ry="72"/><ellipse cx="560" cy="110" rx="240" ry="84"/><ellipse cx="900" cy="160" rx="310" ry="80"/><ellipse cx="1250" cy="115" rx="290" ry="86"/><ellipse cx="1520" cy="165" rx="210" ry="64"/></g>
+      <rect width="1600" height="900" fill="#dfe8ff" style="opacity:var(--fl)"/>
+      <path d="M930 40 L884 190 L914 192 L862 340 L956 164 L924 160 L966 40Z" fill="#fff" style="opacity:calc(var(--fl) * 1.6)"/>
+      <g id="dl-Lf"><path style="fill:var(--far)" d="M0 690 C80 650 150 680 230 660 S380 630 460 655 S640 640 720 662 S900 630 990 650 S1180 628 1270 652 S1450 632 1530 650 S1680 636 1760 650 V900 H0Z"/><path id="dl-treeline" style="fill:var(--far2)"/></g>
+      <rect x="-60" y="560" width="1720" height="232" fill="url(#dl-hz)" style="opacity:var(--mist)"/>
+      <g id="dl-Lm">
+      <g fill="none" style="stroke:var(--pole)" stroke-width="2" opacity=".75"><path d="M-220 548 Q130 592 480 548 Q830 592 1180 548 Q1530 592 1880 548"/><path d="M-220 562 Q130 606 480 562 Q830 606 1180 562 Q1530 606 1880 562"/></g>
+      <g style="fill:var(--pole)"><rect x="476" y="538" width="8" height="244"/><rect x="460" y="546" width="40" height="5"/><rect x="1176" y="538" width="8" height="244"/><rect x="1160" y="546" width="40" height="5"/></g>
+      <g style="fill:var(--mid)"><use href="#dl-hs" x="10" y="640"/><use href="#dl-hs" x="1090" y="648"/><use href="#dl-hs" x="1262" y="636"/><use href="#dl-hs" x="1434" y="650"/><use href="#dl-hs" x="1606" y="642"/></g>
+      <g style="fill:url(#dl-ao)"><use href="#dl-hs" x="10" y="640"/><use href="#dl-hs" x="1090" y="648"/><use href="#dl-hs" x="1262" y="636"/><use href="#dl-hs" x="1434" y="650"/><use href="#dl-hs" x="1606" y="642"/></g>
+      <g fill="none" style="stroke:var(--rimc)" stroke-width="3" stroke-linecap="round"><g style="opacity:var(--rimL)"><use href="#dl-hrl" x="10" y="640"/><use href="#dl-hrl" x="1090" y="648"/><use href="#dl-hrl" x="1262" y="636"/><use href="#dl-hrl" x="1434" y="650"/><use href="#dl-hrl" x="1606" y="642"/></g><g style="opacity:var(--rimR)"><use href="#dl-hrr" x="10" y="640"/><use href="#dl-hrr" x="1090" y="648"/><use href="#dl-hrr" x="1262" y="636"/><use href="#dl-hrr" x="1434" y="650"/><use href="#dl-hrr" x="1606" y="642"/></g></g>
+      <g class="tree"><rect x="196" y="700" width="12" height="82" style="fill:var(--pole)"/><use href="#dl-cp1" style="fill:var(--tree)"/><use href="#dl-cp1" style="fill:var(--rimc);opacity:var(--rimA)"/><g clip-path="url(#dl-ct1)"><use class="thl" href="#dl-cp1" style="fill:var(--tree)"/></g></g>
+      <g class="tree"><rect x="1035" y="716" width="10" height="66" style="fill:var(--pole)"/><use href="#dl-cp2" style="fill:var(--tree)"/><use href="#dl-cp2" style="fill:var(--rimc);opacity:var(--rimA)"/><g clip-path="url(#dl-ct2)"><use class="thl" href="#dl-cp2" style="fill:var(--tree)"/></g></g>
+      <use href="#dl-win" x="40" y="704"/><use href="#dl-win" x="110" y="704"/><use href="#dl-win" x="1120" y="712"/><use href="#dl-win" x="1190" y="712"/><use href="#dl-win" x="1292" y="700"/><use href="#dl-win" x="1362" y="700"/><use href="#dl-win" x="1464" y="714"/><use href="#dl-win" x="1534" y="714"/><use href="#dl-win" x="1636" y="706"/>
+      </g>
+      <rect y="778" width="1600" height="122" style="fill:var(--road)"/>
+      <rect y="778" width="1600" height="16" style="fill:var(--lawn)"/>
+      <rect y="794" width="1600" height="8" style="fill:var(--walk)"/>
+      <rect y="802" width="1600" height="3" fill="#000" opacity=".28"/>
+      <g id="dl-Ln">
+      <path d="M-60 850 H1820" fill="none" style="stroke:var(--walk)" stroke-width="4" stroke-dasharray="44 38" opacity=".45"/>
+      <path id="dl-shH" fill="url(#dl-shd)" style="opacity:var(--sho)" d="M600 780 L1080 776 L1080 776 L600 780Z"/>
+      <path style="fill:var(--roofp)" d="M800 398 L1028 552 L1104 557 L874 403Z"/>
+      <path fill="url(#dl-shg)" d="M800 398 L1028 552 L1104 557 L874 403Z"/>
+      <rect x="920" y="414" width="12" height="62" style="fill:var(--side)"/><rect x="884" y="420" width="36" height="62" style="fill:var(--near)"/><rect x="880" y="412" width="54" height="9" rx="1" style="fill:var(--trim)"/>
+      <path style="fill:var(--side)" d="M1000 546 L1080 553 L1080 772 L1000 780Z"/>
+      <path fill="url(#dl-sid)" d="M1000 546 L1080 553 L1080 772 L1000 780Z"/>
+      <path fill="url(#dl-ao)" d="M1000 546 L1080 553 L1080 772 L1000 780Z"/>
+      <g style="fill:var(--near)"><rect x="600" y="540" width="400" height="240"/><path d="M572 552 L800 398 L1028 552Z"/></g>
+      <path fill="url(#dl-sid)" d="M600 552 L800 418 L1000 552 V780 H600Z"/>
+      <path fill="url(#dl-ao)" d="M600 540 H1000 V780 H600Z"/>
+      <g style="fill:var(--trim)" opacity=".55"><rect x="600" y="546" width="8" height="222"/><rect x="992" y="546" width="8" height="222"/></g>
+      <rect x="596" y="766" width="408" height="14" style="fill:var(--found)"/><path d="M1000 766 L1080 760 L1080 772 L1000 780Z" style="fill:var(--found)"/>
+      <path d="M566 556 L800 394 L1034 556" fill="none" style="stroke:var(--fascia)" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M1034 556 L1106 561" fill="none" style="stroke:var(--fascia)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M800 394 L874 399" fill="none" style="stroke:var(--rimc);opacity:var(--rimT)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M564 550 L800 388" fill="none" style="stroke:var(--rimc);opacity:var(--rimL)" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M800 388 L1036 550 L1106 555" fill="none" style="stroke:var(--rimc);opacity:var(--rimR)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <use href="#dl-win" x="640" y="570"/><use href="#dl-win" x="720" y="570"/><use href="#dl-win" x="840" y="570"/><use href="#dl-win" x="920" y="570"/><use href="#dl-win" x="640" y="666"/><use href="#dl-win" x="920" y="666"/>
+      <path d="M752 654 L800 622 L848 654Z" style="fill:var(--near)"/><path d="M748 657 L800 620 L852 657" fill="none" style="stroke:var(--fascia)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="776" y="670" width="48" height="96" rx="2" style="fill:var(--door)"/><rect x="783" y="678" width="34" height="34" rx="1" fill="#000" opacity=".22"/><rect x="783" y="720" width="34" height="38" rx="1" fill="#000" opacity=".22"/><circle cx="814" cy="724" r="3.2" fill="#c4a452"/>
+      <g style="fill:var(--trim)"><rect x="760" y="655" width="6" height="111"/><rect x="834" y="655" width="6" height="111"/></g>
+      <rect x="764" y="766" width="72" height="6" style="fill:var(--walk)"/><rect x="756" y="772" width="88" height="7" style="fill:var(--walk)"/>
+      <circle cx="852" cy="690" r="46" fill="url(#dl-lg)" style="opacity:var(--pl)"/><rect x="848" y="684" width="8" height="12" rx="2" fill="#1c2334"/><rect x="849.5" y="687" width="5" height="7" rx="1" fill="#ffe2a0" style="opacity:var(--pl)"/>
+      <g style="fill:var(--bush)"><circle cx="620" cy="770" r="20"/><circle cx="648" cy="762" r="25"/><circle cx="680" cy="772" r="17"/><circle cx="920" cy="772" r="17"/><circle cx="952" cy="762" r="25"/><circle cx="980" cy="770" r="20"/></g>
+      <g style="stroke:var(--lad)" stroke-width="6" stroke-linecap="round" fill="none"><path d="M536 782 L598 520 M562 782 L624 520"/><path stroke-width="5" d="M541 760h26M548 732h26M554 704h26M561 676h26M568 648h26M574 620h26M581 592h26M588 564h26"/></g>
+      <g id="dl-wk" transform="translate(700 466)" style="opacity:var(--wk)">
+      <path d="M-10 0 L-6 -30 L6 -30 L10 0Z" fill="#1d2433"/>
+      <rect x="-12" y="-62" width="24" height="34" rx="7" fill="#0b1f3a"/>
+      <rect x="-12" y="-34" width="24" height="5" fill="#8a6d22"/>
+      <path d="M9 -55 L28 -36" stroke="#0b1f3a" stroke-width="8" stroke-linecap="round"/>
+      <circle cy="-72" r="10" fill="#c99872"/>
+      <path d="M-12 -74 A12 12 0 0 1 12 -74 L15 -71 L-15 -71Z" fill="#c4a452"/>
+      </g>
+      <g id="dl-truck">
+      <ellipse cx="370" cy="805" rx="152" ry="9" fill="url(#dl-blob)" style="opacity:var(--sho2)"/>
+      <path d="M500 744 L780 708 L780 792 Z" fill="url(#dl-beam)" style="opacity:var(--hl)"/>
+      <path d="M252 742V722M356 742V722" stroke="#1d2433" stroke-width="4"/>
+      <path d="M226 718H414M226 726H414" stroke="#a3acbd" stroke-width="3"/><path d="M240 718v8M262 718v8M284 718v8M306 718v8M328 718v8M350 718v8M372 718v8M394 718v8" stroke="#a3acbd" stroke-width="2"/>
+      <use href="#dl-tbody" fill="#c4a452"/>
+      <use href="#dl-tbody" fill="url(#dl-body)"/>
+      <path d="M374 704 H421 L451 738 H374Z" style="fill:var(--s2)" opacity=".7"/><path d="M378 707 h14 l-14 16z" fill="#fff" opacity=".25"/><rect x="398" y="704" width="4" height="34" fill="#8a6d22"/>
+      <path d="M366 742V778M458 742V778M246 744V778" stroke="#000" stroke-opacity=".22" stroke-width="2"/><rect x="440" y="748" width="10" height="3" rx="1" fill="#000" opacity=".35"/>
+      <rect x="236" y="740" width="130" height="3" fill="#fff" opacity=".3"/>
+      <rect x="447" y="712" width="7" height="9" rx="1" fill="#1d2433"/>
+      <rect x="497" y="764" width="10" height="11" rx="2" fill="#2a3142"/><rect x="231" y="764" width="9" height="11" rx="2" fill="#2a3142"/>
+      <rect x="236" y="748" width="5" height="10" rx="1" fill="#d23a3a"/>
+      <rect x="493" y="748" width="9" height="8" rx="2" fill="#ffe9b0" style="opacity:calc(.3 + var(--hl))"/>
+      <use href="#dl-tbody" fill="#050812" style="opacity:var(--dk)"/>
+      <g transform="translate(296 784)"><path d="M-26 0A26 26 0 0 1 26 0Z" fill="#141826"/><circle r="21" fill="#0b0e16"/><circle r="12" fill="#8b93a6"/><g class="spin"><path d="M0-11V11M-10.5-3.4L10.5 3.4M-6.5 8.9L6.5-8.9" stroke="#5d6577" stroke-width="2.5"/></g><circle r="4" fill="#c9ced8"/></g>
+      <g transform="translate(446 784)"><path d="M-26 0A26 26 0 0 1 26 0Z" fill="#141826"/><circle r="21" fill="#0b0e16"/><circle r="12" fill="#8b93a6"/><g class="spin"><path d="M0-11V11M-10.5-3.4L10.5 3.4M-6.5 8.9L6.5-8.9" stroke="#5d6577" stroke-width="2.5"/></g><circle r="4" fill="#c9ced8"/></g>
+      </g>
+      <path d="M1150 606 L1084 800 L1216 800Z" fill="url(#dl-cone)" style="opacity:var(--gl)"/>
+      <rect x="1147" y="598" width="6" height="200" style="fill:var(--pole)"/><rect x="1134" y="590" width="32" height="10" rx="3" style="fill:var(--pole)"/>
+      <circle cx="1150" cy="612" r="95" fill="url(#dl-lg)" style="opacity:var(--gl)"/><rect x="1140" y="600" width="20" height="5" fill="#ffd27a" style="opacity:var(--gl)"/>
+      </g>
+      <rect class="rain2" x="-120" y="-120" width="1840" height="1040" fill="url(#dl-rp2)" style="opacity:var(--rn)"/>
+      <rect class="rain" x="-120" y="-120" width="1840" height="1040" fill="url(#dl-rp)" style="opacity:var(--rn)"/>
+      </svg>
+      <div class="dl-copy">
+        <div class="dl-clock" id="dl-clk" aria-hidden="true">6:00<small>AM</small></div>
+        <div id="dl-intro">
+          <p class="dl-eyebrow mb-5 text-sm font-bold tracking-widest text-gold uppercase">AI receptionists · Websites · Video ads</p>
+          <h1 id="hero-title" class="display-1 max-w-[13ch] sm:max-w-none lg:max-w-[12ch]">
+            You're on the job. <span class="mark-gold">Your phone still gets answered.</span>
+          </h1>
+          <p class="dl-sub text-soft mt-6 max-w-xl text-lg sm:mt-8 sm:text-xl">
+            <span class="dl-long">An AI receptionist that answers your calls, captures the lead and books the estimate while you're doing the work.</span>
+            <span class="dl-only dl-inl">{" "}Scroll through an example day on <span class="dl-tsel"><span id="dl-who">a roofer's</span><select id="dl-tsel" aria-label="Pick your trade"></select></span> phone.</span>
+          </p>
+                    <div class="dl-only dl-chips" id="dl-chips" role="group" aria-label="Pick your trade"></div>
+          <div class="dl-ctas mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <a href="tel:+12624010826" data-demo-call class={callClass}>Call our AI: (262) 401-0826</a>
+            <a href={bookingHref()} data-book class={bookClass}>Request a 15-min call</a>
+          </div>
+          <p class="dl-note text-soft mt-4 max-w-lg text-sm">
+            It identifies itself as AI and walks through a pretend estimate request. Use a fake name and address. Calls may be recorded. <a href="/demo" class="font-semibold text-white underline decoration-gold underline-offset-4">What happens on the demo call?</a>
+          </p>
+          <a class="dl-only dl-skip" href="#dl-end">Skip the day</a>
+        </div>
+        <div id="dl-capw" hidden>
+          <p class="dl-cap" id="dl-cap"></p>
+          <p class="dl-capp" id="dl-capp"></p>
+          <div class="dl-ctas dl-capcta flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center" id="dl-capcta" hidden>
+            <a href="tel:+12624010826" data-demo-call class={callClass}>Call our AI: (262) 401-0826</a>
+            <a href={bookingHref()} data-book class={bookClass}>Request a 15-min call</a>
+          </div>
+        </div>
+        <div class="dl-tally" id="dl-tally" hidden>
+          <div><b id="dl-ta">0</b><span>Calls answered</span></div>
+          <div><b id="dl-tb">0</b><span>Jobs booked</span></div>
+          <div><b>0</b><span>Voicemails</span></div>
+        </div>
+      </div>
+      <div class="dl-pp" id="dl-pp">
+        <div class="dl-phone" role="img" aria-label="Phone showing the AI receptionist handling the call described beside it">
+          <div class="dl-screen"><div class="dl-island"></div><div class="dl-sb"><span id="dl-ptime">6:00</span><span>5G</span></div><div class="dl-pb" id="dl-pb"></div></div>
+        </div>
+      </div>
+      <div class="dl-rail" id="dl-rail"><div class="dl-track"></div><div class="dl-fill" id="dl-fill"></div></div>
+      <div id="demo" class="dl-static scroll-mt-24"><CallDemo /></div>
+    </div>
+  </div>
+  <div class="dl-only dl-calls container-page">
+    <p class="dl-fict">Fictional example only. The callers, names and numbers are made up.</p>
+    <details><summary id="dl-txs">Read the four example calls as text</summary><div class="dl-tx" id="dl-tx"></div></details>
+  </div>
+  <div id="dl-end"></div>
+</section>
+
+<style is:global>
+  /* Off by default: the static hero. :root.dl-on turns the story on. */
+  .dl-scene,
+  .dl-clock,
+  .dl-only,
+  .dl-pp,
+  .dl-rail {
+    display: none;
+  }
+  .dl-tsel select {
+    display: none;
+  }
+
+  :root.dl-on .dl {
+    --hh: calc(4rem + 1px);
+    --pad: 1rem;
+    --gut: max(var(--pad), calc((100% - 72rem) / 2 + var(--pad)));
+    --tx: #fff;
+    --up: color-mix(in srgb, #fff 10%, var(--color-navy));
+    --mutedN: color-mix(in srgb, #fff 78%, var(--color-navy));
+    --lineN: color-mix(in srgb, #fff 16%, var(--color-navy));
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z'/%3E%3C/svg%3E");
+    --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --hangup: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath transform='rotate(135 12 12)' fill='white' d='M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z'/%3E%3C/svg%3E");
+  }
+  @media (min-width: 640px) {
+    :root.dl-on .dl { --pad: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    :root.dl-on .dl { --pad: 2rem; }
+  }
+
+  /* clip, not hidden: a hidden-overflow ancestor would capture the sticky pin */
+  :root.dl-on .dl { overflow: clip; }
+  :root.dl-on .dl .dl-static { display: none; }
+  :root.dl-on .dl .dl-only { display: block; }
+  :root.dl-on .dl .dl-inl { display: inline; }
+  :root.dl-on .dl .dl-scene,
+  :root.dl-on .dl .dl-clock,
+  :root.dl-on .dl .dl-pp,
+  :root.dl-on .dl .dl-rail { display: block; }
+
+  /* The stage scrolls; the pinned frame holds the street, the copy, the phone and the hour rail. */
+  :root.dl-on .dl .dl-stage {
+    position: relative;
+    height: calc(var(--units, 10) * 85vh + 100vh);
+    height: calc(var(--units, 10) * 85svh + 100svh);
+  }
+  :root.dl-on .dl .dl-pin {
+    position: sticky;
+    top: var(--hh);
+    display: block;
+    max-width: none;
+    height: calc(100vh - var(--hh));
+    height: calc(100svh - var(--hh));
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .dl-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .dl .lit, .dl .halo { opacity: var(--gl); }
+  .dl .thl { transform: translate(var(--tdx), 5px); }
+  .dl .storm .rain { animation: dl-fall 0.45s linear infinite; }
+  .dl .storm .rain2 { animation: dl-fall2 0.8s linear infinite; }
+  .dl .tree { transform-box: fill-box; transform-origin: 50% 100%; }
+  .dl .storm .tree { animation: dl-sway 1.5s ease-in-out infinite alternate; }
+  .dl .bird { transform-box: fill-box; transform-origin: center; animation: dl-flap 0.45s ease-in-out infinite alternate; }
+  .dl .bird:nth-child(2n) { animation-delay: -0.2s; }
+  @keyframes dl-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+  @keyframes dl-flap { to { transform: scaleY(-0.6); } }
+  @keyframes dl-fall { to { transform: translate(-15px, 58px); } }
+  @keyframes dl-fall2 { to { transform: translate(-8.3px, 39.1px); } }
+
+  /* Copy over the sky. --tx flips between white and navy with the sky's brightness. */
+  :root.dl-on .dl .dl-copy {
+    position: absolute;
+    z-index: 3;
+    left: var(--gut);
+    top: clamp(16px, 4vh, 48px);
+    width: min(600px, 46vw);
+    color: var(--tx);
+  }
+  .dl-clock {
+    font: 700 clamp(48px, 6vw, 88px) / 1 var(--font-heading);
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .dl-clock small { font-size: 0.34em; letter-spacing: 0; margin-left: 0.22em; }
+  :root.dl-on .dl .dl-eyebrow { color: var(--tx); margin: 18px 0 0; font-size: 13px; }
+  :root.dl-on .dl h1 { font-size: clamp(32px, 3.5vw, 46px); line-height: 1.05; margin: 10px 0 12px; max-width: none; }
+  :root.dl-on .dl .dl-sub { color: var(--tx); font-size: 17px; max-width: 46ch; margin: 0; }
+  :root.dl-on .dl .dl-sec,
+  :root.dl-on .dl .dl-note,
+  :root.dl-on .dl .dl-note a { color: var(--tx); }
+  /* the note can sit over lit windows; keep it legible */
+  :root.dl-on .dl .dl-note { text-shadow: 0 1px 3px color-mix(in srgb, var(--color-navy) 85%, transparent); }
+  :root.dl-on .dl .dl-ctas { margin-top: 20px; }
+  .dl-cap { font: 700 clamp(22px, 2.5vw, 34px) / 1.12 var(--font-heading); letter-spacing: -0.025em; margin: 18px 0 8px; text-wrap: balance; }
+  .dl-capp { font-size: 17px; max-width: 46ch; margin: 0; }
+  .dl-tsel { position: relative; display: inline-flex; align-items: center; gap: 5px; font-weight: 600; white-space: nowrap; box-shadow: inset 0 -2px var(--color-gold); line-height: 1.3; }
+  .dl-tsel::after { content: none; width: 11px; height: 11px; background: var(--color-gold); -webkit-mask: var(--chev) center / contain no-repeat; mask: var(--chev) center / contain no-repeat; }
+  :root.dl-on .dl .dl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .dl .chip {
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--tx) 45%, transparent);
+    background: transparent;
+    color: var(--tx);
+    font: 600 14px var(--font-sans);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.16s var(--ease);
+  }
+  .dl .chip:active { transform: scale(0.97); }
+  .dl .chip[aria-pressed="true"] { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-navy); }
+  @media (hover: hover) and (pointer: fine) {
+    .dl .chip:hover { border-color: var(--color-gold); }
+    .dl .tick:hover { transform: scale(1.15); }
+  }
+  .dl-skip { margin-top: 12px; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; width: max-content; }
+  :root.dl-on .dl .dl-tally { display: flex; gap: 30px; margin-top: 24px; }
+  :root.dl-on .dl .dl-tally[hidden] { display: none; }
+  .dl-tally b { display: block; font: 700 30px / 1 var(--font-heading); font-variant-numeric: tabular-nums; }
+  .dl-tally span { font-size: 13px; }
+
+  /* The phone */
+  :root.dl-on .dl .dl-pp { position: absolute; z-index: 4; right: var(--gut); top: 50%; transform: translateY(-54%); transition: opacity 0.3s; }
+  .dl-phone {
+    width: 330px;
+    height: min(640px, 72vh);
+    height: min(640px, calc(72svh - 20px));
+    border-radius: 46px;
+    background: #04070d;
+    padding: 11px;
+    box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.7), inset 0 0 0 2px #2b3448, inset 0 0 0 5px #0b1018;
+  }
+  .dl .buzz .dl-phone { animation: dl-buzz 1.1s infinite; }
+  @keyframes dl-buzz { 0%, 40%, 100% { transform: none; } 5%, 15%, 25% { transform: rotate(-2deg); } 10%, 20%, 30% { transform: rotate(2deg); } }
+  .dl-screen { position: relative; height: 100%; border-radius: 36px; overflow: hidden; background: linear-gradient(170deg, var(--up), var(--color-navy) 70%); color: #fff; display: flex; flex-direction: column; }
+  .dl-island { position: absolute; top: 11px; left: 50%; width: 98px; height: 28px; margin-left: -49px; border-radius: 20px; background: #000; }
+  .dl-sb { display: flex; justify-content: space-between; padding: 14px 26px 4px; font: 600 14px var(--font-sans); font-variant-numeric: tabular-nums; }
+  .dl-pb { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 14px 14px 16px; min-height: 0; }
+  .dl .lock { text-align: center; padding-top: 22px; }
+  .dl .lt { font: 700 64px / 1 var(--font-heading); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .dl .ld { font-size: 15px; color: var(--mutedN); margin-top: 6px; }
+  .dl .notes { display: flex; flex-direction: column; gap: 8px; margin-top: auto; overflow: hidden; }
+  .dl .note { background: rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 10px 14px; font-size: 13px; line-height: 1.35; }
+  .dl .note b { display: block; font-weight: 600; }
+  .dl .note span { color: var(--mutedN); }
+  .dl .empty { margin: auto 0 0; text-align: center; font-size: 14px; color: var(--mutedN); }
+  .dl .incoming { display: flex; flex-direction: column; align-items: center; text-align: center; height: 100%; padding-top: 20px; }
+  .dl .rl { margin: 0; font-size: 14px; color: var(--mutedN); }
+  .dl .av { position: relative; width: 96px; height: 96px; margin: 26px 0 16px; border-radius: 50%; background: var(--lineN); display: grid; place-items: center; }
+  .dl .av i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--color-gold); animation: dl-pulse 1.4s ease-out infinite; }
+  .dl .av i + i { animation-delay: 0.7s; }
+  @keyframes dl-pulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(1.7); opacity: 0; } }
+  .dl .num { font: 700 24px var(--font-heading); margin: 0; font-variant-numeric: tabular-nums; }
+  .dl .rs { margin: 10px 0 0; font-size: 14px; color: var(--color-gold); font-weight: 600; }
+  .dl .btns { display: flex; gap: 56px; margin-top: auto; padding-bottom: 6px; font-size: 12px; }
+  .dl .btns span { display: grid; justify-items: center; gap: 6px; }
+  .dl .btns span::before { content: ""; width: 58px; height: 58px; border-radius: 50%; background: #e5484d var(--hangup) center / 26px no-repeat; }
+  .dl .btns span + span::before { background: #30a46c var(--hand) center / 24px no-repeat; }
+  .dl .ch { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .dl .ch b { font-weight: 600; }
+  .dl .ch span { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--mutedN); }
+  .dl .vb { display: inline-flex; gap: 2px; align-items: center; height: 14px; }
+  .dl .vb i { width: 3px; height: 14px; border-radius: 2px; background: var(--color-gold); animation: dl-vb 0.9s ease-in-out infinite; transform-origin: center; }
+  .dl .vb i:nth-child(2) { animation-delay: 0.15s; }
+  .dl .vb i:nth-child(3) { animation-delay: 0.3s; }
+  .dl .vb i:nth-child(4) { animation-delay: 0.45s; }
+  @keyframes dl-vb { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+  .dl .chat { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; overflow: hidden; min-height: 0; -webkit-mask-image: linear-gradient(transparent, #000 28px); mask-image: linear-gradient(transparent, #000 28px); }
+  .dl .bub { margin: 0; max-width: 86%; padding: 9px 12px; border-radius: 16px; font-size: 13.5px; line-height: 1.38; }
+  .dl .bub.c { background: #fff; color: var(--color-navy); border-bottom-left-radius: 5px; transform-origin: 0 100%; }
+  .dl .bub.a { background: var(--lineN); align-self: flex-end; border-bottom-right-radius: 5px; transform-origin: 100% 100%; }
+  .dl .bub small { display: block; font-size: 11px; font-weight: 600; color: var(--color-gold); margin-bottom: 2px; }
+  .dl .dots { display: inline-flex; gap: 4px; padding: 4px 0; }
+  .dl .dots i { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: dl-dot 1s infinite; }
+  .dl .dots i:nth-child(2) { animation-delay: 0.15s; }
+  .dl .dots i:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes dl-dot { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+  /* Bubbles grow from their tail, notifications drop in, lead fields slide in, the result stamps down. */
+  .dl .new { animation: dl-pop 0.28s var(--ease); }
+  @keyframes dl-pop { from { transform: translateY(8px) scale(0.96); opacity: 0; } }
+  .dl .note.new { animation: dl-drop 0.32s var(--ease); }
+  @keyframes dl-drop { from { transform: translateY(-10px) scale(0.97); opacity: 0; } }
+  .dl .row b.fin { animation: dl-fin 0.3s var(--ease); }
+  @keyframes dl-fin { from { transform: translateX(-6px); opacity: 0; } }
+  .dl .stamp { animation: dl-stamp 0.38s var(--ease); margin: 10px 0 0; padding: 8px 12px; border-radius: 8px; background: var(--color-gold); color: var(--color-navy); font-weight: 600; font-size: 13.5px; text-align: center; }
+  @keyframes dl-stamp { from { transform: scale(1.12); opacity: 0; } }
+  .dl .stamp.urg { background: var(--color-navy); color: #fff; box-shadow: inset 0 0 0 2px #e5484d; }
+  .dl .lead { background: #fff; color: var(--color-navy); border-radius: 16px; padding: 12px 14px; }
+  .dl .lh { margin: 0 0 6px; font: 700 13px var(--font-heading); }
+  .dl .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; min-height: 24px; border-top: 1px solid var(--color-line); }
+  .dl .row span { color: var(--color-muted); }
+  .dl .row b { font-weight: 600; white-space: nowrap; }
+  .dl .row b::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; background: var(--color-navy); -webkit-mask: var(--check) center / contain no-repeat; mask: var(--check) center / contain no-repeat; }
+  .dl .row i { width: 72px; height: 8px; border-radius: 4px; background: var(--color-line); }
+
+  /* The hour rail along the ground */
+  :root.dl-on .dl .dl-rail { position: absolute; z-index: 3; left: var(--gut); right: var(--gut); bottom: 16px; height: 48px; color: #fff; }
+  .dl-track, .dl-fill { position: absolute; left: 0; top: 14px; height: 4px; border-radius: 4px; }
+  .dl-track { right: 0; background: rgba(255, 255, 255, 0.22); }
+  .dl-fill { background: var(--color-gold); width: 0; }
+  .dl .tick { position: absolute; top: 5px; width: 22px; height: 22px; margin-left: -11px; padding: 0; border-radius: 50%; background: var(--color-navy); border: 3px solid var(--color-gold); cursor: pointer; touch-action: manipulation; transition: background-color 0.2s ease, transform 0.16s var(--ease); }
+  .dl .tick::after { content: ""; position: absolute; inset: -12px; }
+  .dl .tick.done { background: var(--color-gold); }
+  .dl .hr { position: absolute; top: 28px; font-size: 12px; transform: translateX(-50%); white-space: nowrap; }
+  .dl .hr:first-of-type { transform: none; }
+  .dl .hr.end { transform: translateX(-100%); }
+
+  /* The four calls as text, under the story */
+  :root.dl-on .dl .dl-calls { padding-top: 24px; padding-bottom: 24px; border-top: 1px solid var(--lineN); }
+  .dl-fict { margin: 0 0 4px; font-size: 14px; color: var(--mutedN); }
+  .dl-calls summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+  .dl-tx { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 40px; padding: 18px 0 8px; }
+  .dl-tx p { margin: 0 0 4px; font-size: 15px; color: var(--mutedN); }
+  .dl-tx p b { color: var(--color-gold); font-weight: 600; }
+  .dl-tx .dl-txh { font: 700 17px var(--font-heading); color: #fff; margin: 0 0 6px; }
+  #dl-end { scroll-margin-top: var(--hh, 65px); }
+
+  @media (max-width: 760px) {
+    :root.dl-on .dl .dl-copy { top: 16px; right: var(--gut); width: auto; }
+    .dl-clock { font-size: 44px; }
+    :root.dl-on .dl .dl-eyebrow { margin-top: 8px; font-size: 12px; }
+    :root.dl-on .dl h1 { font-size: 27px; margin: 6px 0 8px; }
+    :root.dl-on .dl .dl-sub { font-size: 15px; }
+    :root.dl-on .dl .dl-long,
+    :root.dl-on .dl .dl-chips,
+    :root.dl-on .dl .dl-tally,
+    :root.dl-on .dl .dl-capcta .dl-sec { display: none; }
+    .dl-cap { font-size: 21px; margin: 8px 0 4px; }
+    .dl-capp { font-size: 15px; }
+    .dl-tsel::after { content: ""; }
+    :root.dl-on .dl .dl-tsel select { display: block; position: absolute; inset: -8px -4px; width: calc(100% + 8px); opacity: 0; font-size: 16px; cursor: pointer; -webkit-appearance: none; appearance: none; }
+    .dl-tsel:focus-within { outline: 3px solid var(--color-gold); outline-offset: 4px; border-radius: 2px; }
+    :root.dl-on .dl .dl-ctas { margin-top: 16px; gap: 8px; }
+    :root.dl-on .dl .dl-ctas a { min-height: 48px; padding: 0 16px; font-size: 15px; }
+    :root.dl-on .dl .dl-sec { background: color-mix(in srgb, var(--s1) 78%, transparent); }
+    :root.dl-on .dl .dl-note { font-size: 13px; margin-top: 10px; }
+    :root.dl-on .dl .dl-pp { left: 50%; right: auto; top: auto; bottom: 66px; transform: translateX(-50%); }
+    .dl .intro .dl-pp { opacity: 0; pointer-events: none; }
+    .dl-phone { width: min(300px, 84vw); height: min(450px, calc(52svh - 20px)); border-radius: 38px; padding: 9px; }
+    .dl-screen { border-radius: 30px; }
+    .dl .lt { font-size: 52px; }
+    .dl .hr.odd { display: none; }
+    .dl-tx { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dl *, .dl *::before { animation: none !important; transition: none !important; }
+  }
+  @media (max-width: 760px) and (max-height: 740px) {
+    #dl-capp { display: none; }
+  }
+</style>
+
+<script>
+  import "./day-on-the-line.js";
+</script>
