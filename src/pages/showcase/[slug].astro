@@ -190,6 +190,11 @@ const vars = `--bg:${t.bg};--ink:${t.ink};--soft:${t.soft};--accent:${t.accent};
   .sc-btn:active {
     transform: scale(0.97);
   }
+  /* The header button stays on one line on phones; a long business name wraps instead. */
+  .sc-head .sc-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
   .sc-btn-big {
     min-height: 3.25rem;
     padding: 0 1.5rem;
