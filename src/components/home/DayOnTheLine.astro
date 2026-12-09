@@ -7,6 +7,7 @@
 // with the animated example call beside it. Script: ./day-on-the-line.js.
 import CallDemo from "./CallDemo.astro";
 import { bookingHref } from "../../lib/site";
+import { PHONE, PHONE_TEL } from "../../config";
 
 const callClass =
   "inline-flex min-h-14 items-center justify-center rounded-lg bg-gold px-6 text-base font-bold text-navy underline decoration-transparent decoration-2 underline-offset-4 hover:decoration-navy sm:text-lg";
@@ -154,20 +155,26 @@ const bookClass =
             <span class="dl-only dl-inl">{" "}Scroll through an example day on <span class="dl-tsel"><span id="dl-who">a roofer's</span><select id="dl-tsel" aria-label="Pick your trade"></select></span> phone.</span>
           </p>
           <div class="dl-ctas mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <a href="tel:+12624010826" data-demo-call class={callClass}>Call our AI: (262) 401-0826</a>
-            <a href={bookingHref()} data-book class={bookClass}>Request a 15-min call</a>
+            {PHONE_TEL && <a href={PHONE_TEL} data-demo-call class={callClass}>Call our AI: {PHONE}</a>}
+            <a href={bookingHref()} data-book class={PHONE_TEL ? bookClass : callClass}>Request a 15-min call</a>
           </div>
-          <p class="dl-note text-soft mt-4 max-w-lg text-sm">
-            It identifies itself as AI and walks through a pretend estimate request. Use a fake name and address. Calls may be recorded. <a href="/demo" class="font-semibold text-white underline decoration-gold underline-offset-4">What happens on the demo call?</a>
-          </p>
+          {PHONE_TEL ? (
+            <p class="dl-note text-soft mt-4 max-w-lg text-sm">
+              It identifies itself as AI and walks through a pretend estimate request. Use a fake name and address. Calls may be recorded. <a href="/demo" class="font-semibold text-white underline decoration-gold underline-offset-4">What happens on the demo call?</a>
+            </p>
+          ) : (
+            <p class="dl-note text-soft mt-4 max-w-lg text-sm">
+              Want to hear it first? <a href="/demo" class="font-semibold text-white underline decoration-gold underline-offset-4">Listen to a recorded call with our AI.</a>
+            </p>
+          )}
           <a class="dl-only dl-skip" href="#dl-end">Skip the day</a>
         </div>
         <div id="dl-capw" hidden>
           <p class="dl-cap" id="dl-cap"></p>
           <p class="dl-capp" id="dl-capp"></p>
           <div class="dl-ctas dl-capcta flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center" id="dl-capcta" hidden>
-            <a href="tel:+12624010826" data-demo-call class={callClass}>Call our AI: (262) 401-0826</a>
-            <a href={bookingHref()} data-book class={bookClass}>Request a 15-min call</a>
+            {PHONE_TEL && <a href={PHONE_TEL} data-demo-call class={callClass}>Call our AI: {PHONE}</a>}
+            <a href={bookingHref()} data-book class={PHONE_TEL ? bookClass : callClass}>Request a 15-min call</a>
           </div>
         </div>
         <div class="dl-tally" id="dl-tally" hidden>

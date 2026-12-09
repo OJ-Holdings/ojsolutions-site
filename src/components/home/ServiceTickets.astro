@@ -12,7 +12,7 @@ import { Image } from "astro:assets";
 import Ticket from "../world/Ticket.astro";
 import AudioPlayer from "../AudioPlayer.astro";
 import { PRICE_LINES } from "../../data/pricing";
-import { DEMO_AUDIO_SRC } from "../../config";
+import { DEMO_AUDIO_SRC, PHONE, PHONE_TEL } from "../../config";
 import { mediaAvailable } from "../../lib/media";
 import sitePhone from "../../assets/work/ojexteriorcare-phone.jpg";
 import siteDesktop from "../../assets/work/ojsolutions-desktop.jpg";
@@ -56,7 +56,7 @@ const lead = [
             <p class="pad-price"><span class="field-label">Price</span> {PRICE_LINES.receptionist}</p>
             <p class="pad-links">
               <a href="/ai-receptionist" class="link">See the AI receptionist</a>
-              <a href="tel:+12624010826" data-demo-call class="link">Call our AI: (262) 401-0826</a>
+              {PHONE_TEL && <a href={PHONE_TEL} data-demo-call class="link">Call our AI: {PHONE}</a>}
             </p>
           </div>
           <div class="pad-visual">

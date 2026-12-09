@@ -45,7 +45,7 @@ export const RECEPTIONIST_FAQ = [
   shared.data,
   otherIndustries,
   { q: "Does it work with my calendar?", a: "Yes. We connect it to your Google or Outlook calendar during setup." },
-  { q: "Can I hear it before I pay?", a: `Yes. Call ${PHONE} anytime.` },
+  { q: "Can I hear it before I pay?", a: PHONE.trim() ? `Yes. Call ${PHONE} anytime.` : "Yes. Play the recorded call on the AI receptionist page, and ask us for a live run-through on your 15-minute call." },
 ];
 
 /** FAQ for the home page, which covers all three services. */

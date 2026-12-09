@@ -8,7 +8,7 @@ import MissedCallStack from "../components/receptionist/MissedCallStack.astro";
 import CallFlow from "../components/receptionist/CallFlow.astro";
 import ReceptionistPricing from "../components/receptionist/ReceptionistPricing.astro";
 import BuiltFor from "../components/receptionist/BuiltFor.astro";
-import { STATS_SOURCE_URL } from "../config";
+import { PHONE_TEL, STATS_SOURCE_URL } from "../config";
 import { RECEPTIONIST_CORE, RECEPTIONIST_FAQ } from "../lib/receptionist-offer";
 
 const hasStats = /^https?:\/\//i.test(STATS_SOURCE_URL.trim());
@@ -17,7 +17,7 @@ const hasStats = /^https?:\/\//i.test(STATS_SOURCE_URL.trim());
 <ServiceLayout
   service="receptionist"
   title="AI Receptionist That Answers Your Calls | OJ Solutions"
-  description="An AI receptionist that answers your calls, captures lead details, and books appointments on your calendar. Call our live AI demo."
+  description="An AI receptionist that answers your calls, captures lead details, and books appointments on your calendar."
   heading="Your marketing isn't broken. Your phone is."
   highlight="Your phone is."
   subhead="An AI receptionist that answers calls around the clock, captures customer details, and books appointments while you are busy running your business."
@@ -29,7 +29,7 @@ const hasStats = /^https?:\/\//i.test(STATS_SOURCE_URL.trim());
   callFirst
 >
   <p slot="hero-note" class="text-soft mt-4 max-w-lg text-sm">
-    It identifies itself as AI and walks through a pretend estimate request. Use a fake name and address. Calls may be recorded.
+    {PHONE_TEL ? "It identifies itself as AI and walks through a pretend estimate request. Use a fake name and address. Calls may be recorded." : <a href="#hear-first-title" class="font-semibold text-white underline decoration-gold underline-offset-4">Listen to a recorded call with our AI.</a>}
   </p>
 
   <div slot="hero-aside"><CallDemo /></div>
