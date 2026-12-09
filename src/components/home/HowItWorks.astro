@@ -1,0 +1,25 @@
+---
+// Four steps, in the order they really happen. Claims stay inside what the
+// AI receptionist plan includes (src/data/pricing.ts).
+const steps = [
+  ["A 15-minute call", "Tell us how calls come in today and what you want fixed. Pick a time at the bottom of this page."],
+  ["We set it up", "We set the AI up on your services, your hours and your calendar."],
+  ["It goes live", "On the number you already have. Your customers keep calling the same number."],
+  ["You see every call", "Every call comes with a recording, a transcript and an instant alert."],
+];
+---
+
+<section id="how" class="py-16 sm:py-24" aria-labelledby="how-title">
+  <div class="container-page">
+    <h2 id="how-title" class="display-2">How it works</h2>
+    <ol role="list" class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+      {steps.map(([title, body], i) => (
+        <li class="border-t-[1.5px] border-navy pt-5">
+          <p class="font-heading text-6xl leading-none font-extrabold tabular-nums" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
+          <h3 class="field-label mt-4 text-lg">{title}</h3>
+          <p class="mt-2 text-muted">{body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,10 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FaqSection from "../components/FaqSection.astro";
-import FinalCta from "../components/FinalCta.astro";
+import RequestForm from "../components/RequestForm.astro";
 import DayOnTheLine from "../components/home/DayOnTheLine.astro";
 import RecordedCall from "../components/demo/RecordedCall.astro";
-import Chapters from "../components/home/Chapters.astro";
+import ServiceTickets from "../components/home/ServiceTickets.astro";
+import HowItWorks from "../components/home/HowItWorks.astro";
 import ProofSection from "../components/home/ProofSection.astro";
 import SimplePricing from "../components/home/SimplePricing.astro";
 import { BUSINESS_NAME, EMAIL, PHONE, SOCIAL_LINKS } from "../config";
@@ -58,16 +59,15 @@ const jsonLd = {
 
   <RecordedCall />
 
-  <Chapters />
+  <ServiceTickets />
 
   <ProofSection />
+
+  <HowItWorks />
 
   <SimplePricing />
 
   <FaqSection items={HOME_FAQ} title="Questions before you call" />
 
-  <FinalCta
-    heading="You do the work. We get the phone."
-    line="Hear the live demo at (262) 401-0826, or book a quick call."
-  />
+  <RequestForm />
 </BaseLayout>

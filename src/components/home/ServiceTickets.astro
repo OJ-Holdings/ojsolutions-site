@@ -1,0 +1,393 @@
+---
+// Homepage, below the day story: the three services as a pad of work orders.
+// On a wide, tall screen each ticket sticks under the header and the next one
+// slides over it; the covered ticket shrinks a little and dims (CSS
+// scroll-driven animation, longhands only). Phones, short screens, reduced
+// motion and browsers without scroll timelines get a plain stack.
+//
+// Every visual is real: the call recording from our demo line, sites we
+// built, and the ad we made for our own company, OJ Exterior Care. Prices
+// come from src/data/pricing.ts.
+import { Image } from "astro:assets";
+import Ticket from "../world/Ticket.astro";
+import AudioPlayer from "../AudioPlayer.astro";
+import { PRICE_LINES } from "../../data/pricing";
+import { DEMO_AUDIO_SRC } from "../../config";
+import { mediaAvailable } from "../../lib/media";
+import sitePhone from "../../assets/work/ojexteriorcare-phone.jpg";
+import siteDesktop from "../../assets/work/ojsolutions-desktop.jpg";
+
+const modernVideo = mediaAvailable("/media/OJ_Solutions_Commercial_v2_hero30.mp4")
+  && mediaAvailable("/media/commercial-hero-poster.webp");
+const video = modernVideo ? "/media/OJ_Solutions_Commercial_v2_hero30.mp4" : "/media/commercial-30.mp4";
+const poster = modernVideo ? "/media/commercial-hero-poster.webp" : "/media/commercial-30-poster.webp";
+const caption = mediaAvailable("/media/commercial-hero.vtt")
+  ? "/media/commercial-hero.vtt"
+  : mediaAvailable("/media/commercial-30.vtt") && !modernVideo ? "/media/commercial-30.vtt" : "";
+
+const lead = [
+  { label: "Service", value: "Driveway and house wash" },
+  { label: "Name", value: "Dana" },
+  { label: "Address", value: "Maple Street" },
+  { label: "When", value: "Thu 8:00 AM estimate" },
+];
+---
+
+<section id="services" class="border-t border-line py-16 sm:py-24" aria-labelledby="services-title">
+  <div class="container-page">
+    <h2 id="services-title" class="display-2 max-w-4xl">Three ways we get you more customers</h2>
+    <p class="mt-5 max-w-2xl text-lg text-muted sm:text-xl">
+      People find you, pick you, then call. We handle all three, or just the one you need.
+    </p>
+
+    <ol role="list" class="pad mt-10 sm:mt-14">
+      <li class="ticket pad-ticket" data-service-ticket style="--k:0">
+        <div class="ticket-head">
+          <span class="field-label">AI receptionist</span>
+          <span class="ticket-no">No. 01</span>
+        </div>
+        <div class="pad-body">
+          <div>
+            <h3 id="svc-1" class="pad-title">Every call gets answered.</h3>
+            <p class="pad-copy">
+              The AI picks up day and night, says it's an AI, takes down the job and the address, and books the estimate on
+              your calendar. You get every caller's details right away.
+            </p>
+            <p class="pad-price"><span class="field-label">Price</span> {PRICE_LINES.receptionist}</p>
+            <p class="pad-links">
+              <a href="/ai-receptionist" class="link">See the AI receptionist</a>
+              <a href="tel:+12624010826" data-demo-call class="link">Call our AI: (262) 401-0826</a>
+            </p>
+          </div>
+          <div class="pad-visual">
+            <Ticket number="0412" title="New lead" fields={lead} stamp="Booked" caption="Example call." live />
+            {DEMO_AUDIO_SRC.trim() && (
+              <div class="mt-6">
+                <p class="text-sm font-semibold">Hear a full call on our demo line</p>
+                <AudioPlayer src={DEMO_AUDIO_SRC.trim()} name="the demo call" class="mt-3" />
+                <p class="mt-2 text-sm text-muted">Recorded on our demo line with a test caller.</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </li>
+
+      <li class="ticket pad-ticket" data-service-ticket style="--k:1">
+        <div class="ticket-head">
+          <span class="field-label">Websites</span>
+          <span class="ticket-no">No. 02</span>
+        </div>
+        <div class="pad-body">
+          <div>
+            <h3 id="svc-2" class="pad-title">Look as good online as your work does.</h3>
+            <p class="pad-copy">
+              Most people look you up before they call. We build a fast site made for phones, with click-to-call and
+              booking, so what they find matches the work you do.
+            </p>
+            <p class="pad-price"><span class="field-label">Price</span> {PRICE_LINES.website}</p>
+            <p class="pad-links"><a href="/websites" class="link">See websites</a></p>
+          </div>
+          <div class="pad-visual pad-sites">
+            <figure class="pad-desktop">
+              <Image src={siteDesktop} alt="The OJ Solutions website on a desktop screen" widths={[480, 720, 960]} sizes="(min-width: 64rem) 26rem, 70vw" class="block h-auto w-full" loading="lazy" decoding="async" />
+              <figcaption class="pad-tag">This site</figcaption>
+            </figure>
+            <figure class="pad-phone">
+              <Image src={sitePhone} alt="The OJ Exterior Care website on a phone" widths={[200, 400]} sizes="7rem" class="block h-auto w-full" loading="lazy" decoding="async" />
+              <figcaption class="pad-tag">OJ Exterior Care, our company</figcaption>
+            </figure>
+          </div>
+        </div>
+      </li>
+
+      <li class="ticket pad-ticket" data-service-ticket style="--k:2">
+        <div class="ticket-head">
+          <span class="field-label">Video ads</span>
+          <span class="ticket-no">No. 03</span>
+        </div>
+        <div class="pad-body">
+          <div>
+            <h3 id="svc-3" class="pad-title">Let the work do the talking.</h3>
+            <p class="pad-copy">
+              A clean wall sells the next one. We cut short video ads from clips you already shoot on your phone, with
+              captions and music, in every format you post.
+            </p>
+            <p class="pad-price"><span class="field-label">Price</span> {PRICE_LINES.video}</p>
+            <p class="pad-links"><a href="/commercials" class="link">See video ads</a></p>
+          </div>
+          <figure class="pad-visual">
+            <div class="pad-video" data-featured-commercial>
+              <video
+                data-featured-video
+                class="absolute inset-0 size-full object-cover"
+                width="720"
+                height="1280"
+                poster={poster}
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-label="Our own commercial, shot on real OJ Exterior Care jobs"
+              >
+                <source data-video-src={video} type="video/mp4" />
+                {caption && <track kind="captions" src={caption} srclang="en" label="English captions" />}
+                Your browser does not support embedded video.
+              </video>
+              <button type="button" data-pause-preview class="pad-pause" hidden>Pause</button>
+              <button type="button" data-play-sound class="pad-sound">
+                <span aria-hidden="true" class="mr-2">▶</span>Play with sound
+              </button>
+            </div>
+            <figcaption class="pad-tag mt-3">Our own ad, shot on real OJ Exterior Care jobs.</figcaption>
+          </figure>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .pad {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .pad-ticket {
+    padding: 1.25rem;
+  }
+  .pad-body {
+    display: grid;
+    gap: 2rem;
+    padding-top: 1.5rem;
+  }
+  .pad-title {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4rem);
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+  .pad-copy {
+    margin-top: 1rem;
+    max-width: 38rem;
+    color: var(--color-muted);
+    font-size: 1.0625rem;
+  }
+  .pad-price {
+    margin-top: 1.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed color-mix(in srgb, var(--color-navy) 35%, var(--color-white));
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .pad-price .field-label {
+    display: block;
+    color: var(--color-muted);
+  }
+  .pad-links {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+  .pad-links .link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    font-weight: 600;
+  }
+  .pad-visual {
+    min-width: 0;
+  }
+  .pad-tag {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+  .pad-sites {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 7rem;
+    gap: 1rem;
+    align-items: end;
+  }
+  .pad-desktop img,
+  .pad-phone img {
+    border: 1.5px solid var(--color-navy);
+    border-radius: 4px;
+  }
+  .pad-phone img {
+    border-radius: 12px;
+    background: var(--color-navy);
+  }
+  .pad-video {
+    position: relative;
+    width: min(100%, 16rem);
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border: 1.5px solid var(--color-navy);
+    border-radius: 4px;
+    background: var(--color-navy);
+  }
+  .pad-sound,
+  .pad-pause {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    transition: transform 160ms var(--ease-out);
+  }
+  .pad-sound {
+    bottom: 1rem;
+    left: 50%;
+    translate: -50% 0;
+    padding: 0 1rem;
+    background: var(--color-gold);
+    color: var(--color-navy);
+  }
+  .pad-pause {
+    top: 0.75rem;
+    right: 0.75rem;
+    padding: 0 0.875rem;
+    background: var(--color-navy);
+    color: var(--color-white);
+    border: 1px solid rgb(255 255 255 / 0.4);
+  }
+  .pad-sound:active,
+  .pad-pause:active {
+    transform: scale(0.97);
+  }
+  .pad-sound:focus-visible,
+  .pad-pause:focus-visible {
+    outline: 3px solid var(--color-white);
+    outline-offset: 2px;
+  }
+  .pad-sound[hidden],
+  .pad-pause[hidden] {
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .pad-ticket {
+      padding: 1.5rem 2rem 2rem;
+    }
+    .pad-body {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+    }
+    .pad-video {
+      margin-inline: auto;
+    }
+  }
+
+  /* The pad: on a wide, tall screen each ticket sticks a little lower than
+     the one before, and the covered ticket shrinks and dims as the next one
+     slides over it. */
+  @media (min-width: 64rem) and (min-height: 48rem) and (prefers-reduced-motion: no-preference) {
+    .pad {
+      gap: 4rem;
+      timeline-scope: --svc-1, --svc-2;
+    }
+    .pad-ticket {
+      position: sticky;
+      top: calc(6rem + var(--k) * 1.25rem);
+      transform-origin: 50% 0;
+    }
+    .pad-ticket:nth-child(2) {
+      view-timeline-name: --svc-1;
+    }
+    .pad-ticket:nth-child(3) {
+      view-timeline-name: --svc-2;
+    }
+    @supports (animation-timeline: view()) {
+      .pad-ticket:nth-child(1),
+      .pad-ticket:nth-child(2) {
+        animation-name: pad-cover;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-range-start: entry 0%;
+        animation-range-end: entry 100%;
+      }
+      .pad-ticket:nth-child(1) {
+        animation-timeline: --svc-1;
+      }
+      .pad-ticket:nth-child(2) {
+        animation-timeline: --svc-2;
+      }
+    }
+  }
+  @keyframes pad-cover {
+    to {
+      transform: scale(0.94);
+      filter: brightness(0.85);
+    }
+  }
+</style>
+
+<script>
+  // The ad: no MP4 download until needed. A muted preview plays only on wide
+  // screens with motion allowed, with a Pause button; sound only when the
+  // visitor presses play.
+  const wrapper = document.querySelector<HTMLElement>("[data-featured-commercial]");
+  const video = wrapper?.querySelector<HTMLVideoElement>("[data-featured-video]");
+  const soundButton = wrapper?.querySelector<HTMLButtonElement>("[data-play-sound]");
+  const pauseButton = wrapper?.querySelector<HTMLButtonElement>("[data-pause-preview]");
+  if (video && soundButton && pauseButton && wrapper) {
+    let userStarted = false;
+    let userPaused = false;
+    const loadOnDemand = () => {
+      const source = video.querySelector<HTMLSourceElement>("source[data-video-src]");
+      if (source?.dataset.videoSrc) {
+        source.src = source.dataset.videoSrc;
+        delete source.dataset.videoSrc;
+        video.load();
+      }
+    };
+    soundButton.addEventListener("click", () => {
+      loadOnDemand();
+      userStarted = true;
+      video.muted = false;
+      video.loop = false;
+      video.controls = true;
+      video.currentTime = 0;
+      soundButton.hidden = true;
+      pauseButton.hidden = true;
+      const w = window as typeof window & { ojTrack?: (event: string, details?: Record<string, string>) => void };
+      w.ojTrack?.("commercial_play", { location: "services" });
+      video.play().catch(() => {
+        soundButton.hidden = false;
+      });
+    });
+    pauseButton.addEventListener("click", () => {
+      userPaused = !userPaused;
+      if (userPaused) video.pause();
+      else video.play().catch(() => {});
+      pauseButton.textContent = userPaused ? "Play" : "Pause";
+    });
+    const canPreview =
+      window.matchMedia("(min-width: 768px)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData &&
+      "IntersectionObserver" in window;
+    if (canPreview) {
+      new IntersectionObserver(
+        (entries) => {
+          if (userStarted || userPaused) return;
+          if (entries.some((entry) => entry.isIntersecting)) {
+            loadOnDemand();
+            pauseButton.hidden = false;
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        },
+        { threshold: 0.25 },
+      ).observe(wrapper);
+    }
+  }
+</script>

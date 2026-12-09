@@ -29,7 +29,8 @@ assert.match(home, /Big Shoulders Display/, "Display face not loaded");
 assert.match(home, /Public Sans/, "Body face not loaded");
 assert.doesNotMatch(home, /Inter Tight|Instrument Serif|JetBrains Mono|"Inter"/, "Old faces still shipped");
 assert.match(home, /tel:\+12624010826/, "Missing live demo call link");
-assert.match(home, /We run a service business too\./, "Missing operator proof section");
+assert.match(home, /id=["']proof["'][\s\S]*?We run a service business too\./, "Missing operator proof section");
+assert.match(home, /id=["']proof["'][\s\S]*?21 Google reviews[\s\S]*?Google review of OJ Exterior Care/, "Proof must attribute reviews to OJ Exterior Care");
 assert.match(home, /href=["']\/services["']/, "Full services link missing");
 assert.match(home, /data-call-demo/, "Animated phone demo was removed");
 assert.match(home, /id=["']dl-tsel["']/, "Trade picker missing from the story");
@@ -41,8 +42,19 @@ assert.match(home, /data-play-sound/, "User-initiated audio control missing");
 assert.match(home, /OJ Exterior Care/, "Operator proof attribution missing");
 assert.match(home, /"Jacob Prahl"/, "Verified founder name missing from structured data");
 assert.match(home, /"Oscar Johnston"/, "Verified founder name missing from structured data");
-assert.match(home, /id=["']services["'][\s\S]*?Three ways we get you more customers/, "Three services section missing");
-assert.match(home, /id=["']pricing["'][\s\S]*?Simple pricing/, "Simple pricing section missing");
+assert.match(home, /id=["']services["'][\s\S]*?data-service-ticket[\s\S]*?data-service-ticket[\s\S]*?data-service-ticket/, "Three service tickets missing");
+assert.match(home, /id=["']pricing["'][\s\S]*?data-estimate-sheet/, "Pricing estimate sheet missing");
+const requestForm = home.match(/<form\b[^>]*data-request-form[\s\S]*?<\/form>/)?.[0] ?? "";
+assert.ok(requestForm, "Homepage request form missing");
+for (const name of ["name", "email", "phone", "business", "trade", "date", "time"]) {
+  const id = requestForm.match(new RegExp('<(?:input|select)\\b[^>]*name="' + name + '"[^>]*id="([^"]+)"|<(?:input|select)\\b[^>]*id="([^"]+)"[^>]*name="' + name + '"'));
+  assert.ok(id, "Request form field missing: " + name);
+  assert.match(requestForm, new RegExp('<label[^>]*for="' + (id[1] || id[2]) + '"'), "Request form field has no label: " + name);
+}
+assert.match(requestForm, /type="tel"[^>]*autocomplete="tel"|autocomplete="tel"[^>]*type="tel"/, "Phone field must be type tel");
+assert.match(requestForm, /role="alert"/, "Request form needs an alert region");
+assert.match(requestForm, /href="tel:\+12624010826"/, "Request form needs the phone fallback");
+assert.match(requestForm, /oj-solutions-consultations/, "Request form must post to the booking function");
 
 
 // One published price source (src/data/pricing.ts): one AI Receptionist plan,
