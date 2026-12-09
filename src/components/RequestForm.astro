@@ -15,7 +15,7 @@ interface Props {
   /** Preselects "Trade" (a trade name from industries.ts). */
   trade?: string;
 }
-const { heading = "You do the work. We get the phone.", line = "Pick a time for a 15-minute call.", service, trade: tradePreset } = Astro.props;
+const { heading, line = "Pick a time for a 15-minute call.", service, trade: tradePreset } = Astro.props;
 const preset = service === "website" ? "Websites" : service === "commercial" ? "Commercials" : service && service !== "receptionist" ? "General consultation" : "AI receptionist";
 const services = [
   ["AI receptionist", "AI receptionist"],
@@ -28,7 +28,7 @@ const services = [
 <section id="request" class="on-navy py-16 sm:py-24" aria-labelledby="request-title">
   <div class="container-page grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-16">
     <div>
-      <h2 id="request-title" class="display-1">{heading}</h2>
+      <h2 id="request-title" class="display-1">{heading ?? <>You do the work. <span class="tone">We get the phone.</span></>}</h2>
       <p class="text-soft mt-6 max-w-xl text-lg sm:text-xl">
         {line} Want to hear the AI first? Call the live demo at{" "}
         <a href="tel:+12624010826" data-demo-call class="link whitespace-nowrap">(262) 401-0826</a>.

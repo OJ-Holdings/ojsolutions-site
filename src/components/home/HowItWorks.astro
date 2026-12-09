@@ -1,25 +1,213 @@
 ---
-// Four steps, in the order they really happen. Claims stay inside what the
-// AI receptionist plan includes (src/data/pricing.ts).
+// Four steps, in the order they really happen, each with its work order.
+// On a wide, tall screen with motion allowed the section pins while you
+// scroll through it: the active step opens on the left and its ticket lands
+// on the pad on the right. Everywhere else (phones, reduced motion, no
+// JavaScript) it is a plain list with the last ticket below it.
+// Claims stay inside what the AI receptionist plan includes (src/data/pricing.ts).
+import Ticket from "../world/Ticket.astro";
+
 const steps = [
-  ["A 15-minute call", "Tell us how calls come in today and what you want fixed. Pick a time at the bottom of this page."],
-  ["We set it up", "We set the AI up on your services, your hours and your calendar."],
-  ["It goes live", "On the number you already have. Your customers keep calling the same number."],
-  ["You see every call", "Every call comes with a recording, a transcript and an instant alert."],
+  {
+    title: "A 15-minute call",
+    body: "Tell us how calls come in today and what you want fixed. Pick a time at the bottom of this page.",
+    ticket: { number: "0101", title: "Call booked", stamp: "Booked", fields: [
+      { label: "With", value: "Oscar or Jacob" },
+      { label: "Length", value: "15 minutes" },
+      { label: "About", value: "How your calls come in today" },
+    ] },
+  },
+  {
+    title: "We set it up",
+    body: "We set the AI up on your services, your hours and your calendar.",
+    ticket: { number: "0102", title: "Setup", stamp: "Ready", fields: [
+      { label: "Services", value: "Yours, in your words" },
+      { label: "Hours", value: "Yours, plus after hours" },
+      { label: "Calendar", value: "Yours" },
+    ] },
+  },
+  {
+    title: "It goes live",
+    body: "On the number you already have. Your customers keep calling the same number.",
+    ticket: { number: "0103", title: "Go live", stamp: "Live", fields: [
+      { label: "Number", value: "The one you have now" },
+      { label: "Answers", value: "Day and night" },
+      { label: "Says", value: "That it's an AI" },
+    ] },
+  },
+  {
+    title: "You see every call",
+    body: "Every call comes with a recording, a transcript and an instant alert.",
+    ticket: { number: "0104", title: "New lead", stamp: "Booked", fields: [
+      { label: "Caller", value: "Dana, Maple Street" },
+      { label: "Recording", value: "Saved" },
+      { label: "Transcript", value: "Saved" },
+      { label: "Alert", value: "Sent to your phone" },
+    ] },
+  },
 ];
 ---
 
-<section id="how" class="py-16 sm:py-24" aria-labelledby="how-title">
-  <div class="container-page">
-    <h2 id="how-title" class="display-2">How it works</h2>
-    <ol role="list" class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-      {steps.map(([title, body], i) => (
-        <li class="border-t-[1.5px] border-navy pt-5">
-          <p class="font-heading text-6xl leading-none font-extrabold tabular-nums" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
-          <h3 class="field-label mt-4 text-lg">{title}</h3>
-          <p class="mt-2 text-muted">{body}</p>
-        </li>
+<section id="how" class="how" aria-labelledby="how-title" data-how>
+  <div class="how-pin container-page">
+    <div>
+      <h2 id="how-title" class="display-2 max-w-3xl">From first call to <span class="tone">every call answered.</span></h2>
+      <ol role="list" class="how-steps">
+        {steps.map((s, i) => (
+          <li class="how-step" data-how-step>
+            <h3 class="how-title"><span class="how-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{s.title}</h3>
+            <div class="how-open"><p class="how-copy">{s.body}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="how-stage">
+      {steps.map((s) => (
+        <Ticket number={s.ticket.number} title={s.ticket.title} fields={s.ticket.fields} stamp={s.ticket.stamp} caption="Example." class="how-ticket" />
       ))}
-    </ol>
+    </div>
   </div>
 </section>
+
+<style>
+  .how-pin {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 4rem;
+  }
+  .how-steps {
+    margin-top: 2.5rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .how-step {
+    border-top: 1.5px solid var(--color-navy);
+    padding-top: 1rem;
+  }
+  .how-title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.875rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+    line-height: 1;
+  }
+  .how-n {
+    font-size: 1rem;
+    color: var(--color-gold-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .how-open {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+  .how-copy {
+    overflow: hidden;
+    padding-top: 0.5rem;
+    max-width: 34rem;
+    color: var(--color-muted);
+    font-size: 1.0625rem;
+  }
+  .how-stage {
+    display: grid;
+    align-content: start;
+    max-width: 26rem;
+  }
+  .how-stage > :global(.ticket) {
+    grid-area: 1 / 1;
+  }
+  /* Without the pinned scroll, only the last work order shows: what you get. */
+  .how:not(.is-pinned) .how-stage > :global(.ticket:not(:last-child)) {
+    display: none;
+  }
+  @media (min-width: 40rem) {
+    .how-pin {
+      padding-block: 6rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .how-pin {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+      gap: 4rem;
+      align-items: center;
+    }
+  }
+
+  /* Pinned: the section is a scroll track, the content sticks under the
+     header, and the script marks each step and ticket next, on or done. */
+  .how.is-pinned {
+    height: 280svh;
+  }
+  .how.is-pinned .how-pin {
+    position: sticky;
+    top: 4rem;
+    min-height: calc(100svh - 4rem);
+    align-content: center;
+    padding-block: 2rem;
+  }
+  .how.is-pinned .how-step {
+    transition: opacity 300ms var(--ease-out);
+  }
+  .how.is-pinned .how-step:not([data-state="on"]) {
+    opacity: 0.4;
+  }
+  .how.is-pinned .how-open {
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 350ms var(--ease-out);
+  }
+  .how.is-pinned [data-state="on"] .how-open {
+    grid-template-rows: 1fr;
+  }
+  .how.is-pinned .how-stage > :global(.ticket) {
+    transform-origin: 50% 0;
+    transition-property: opacity, transform, filter;
+    transition-duration: 450ms;
+    transition-timing-function: var(--ease-out);
+  }
+  .how.is-pinned .how-stage > :global(.ticket[data-state="next"]) {
+    opacity: 0;
+    transform: translateY(2.5rem) rotate(1.5deg);
+  }
+  /* Done tickets stay on the pad, pushed back a little each. */
+  .how.is-pinned .how-stage > :global(.ticket[data-state="done"]) {
+    transform: translateY(calc(var(--d) * -1rem)) scale(calc(1 - var(--d) * 0.04));
+    filter: brightness(calc(1 - var(--d) * 0.06));
+  }
+</style>
+
+<script>
+  const how = document.querySelector<HTMLElement>("[data-how]");
+  if (how) {
+    const steps = [...how.querySelectorAll<HTMLElement>("[data-how-step]")];
+    const tickets = [...how.querySelectorAll<HTMLElement>(".how-stage > .ticket")];
+    const wide = window.matchMedia("(min-width: 64rem) and (min-height: 44rem) and (prefers-reduced-motion: no-preference)");
+    let active = -1;
+    const show = (n: number) => {
+      if (n === active) return;
+      active = n;
+      const state = (i: number) => (i < n ? "done" : i === n ? "on" : "next");
+      steps.forEach((el, i) => (el.dataset.state = state(i)));
+      tickets.forEach((el, i) => {
+        el.dataset.state = state(i);
+        el.style.setProperty("--d", String(Math.max(0, n - i)));
+      });
+    };
+    const onScroll = () => {
+      const run = how.offsetHeight - window.innerHeight;
+      const p = Math.min(1, Math.max(0, -how.getBoundingClientRect().top / Math.max(1, run)));
+      show(Math.min(steps.length - 1, Math.floor(p * steps.length)));
+    };
+    const apply = () => {
+      how.classList.toggle("is-pinned", wide.matches);
+      if (wide.matches) {
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      } else {
+        window.removeEventListener("scroll", onScroll);
+      }
+    };
+    wide.addEventListener("change", apply);
+    apply();
+  }
+</script>
