@@ -1,7 +1,7 @@
 ---
 // Shared layout for every service page. A service page is a landing page
 // on its own: hero, the problem, its own sections, FAQ, and a final call
-// to action. Every Book a call button on the page is tagged with the
+// to action (the request form). Every Book a call button on the page is tagged with the
 // service, e.g. /book?service=website.
 //
 // Slots: "hero-secondary" sits next to the hero's Book a call button,
@@ -16,7 +16,7 @@ import Hero from "../components/Hero.astro";
 import Section from "../components/Section.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import FaqSection, { type FaqItem } from "../components/FaqSection.astro";
-import FinalCta from "../components/FinalCta.astro";
+import RequestForm from "../components/RequestForm.astro";
 import type { BookingKey } from "../lib/site";
 
 interface Props {
@@ -77,5 +77,5 @@ const hasProblemAside = Astro.slots.has("problem-aside");
 
   <FaqSection items={faq} />
 
-  <FinalCta heading={ctaHeading} line={ctaLine} service={service} callFirst={callFirst} />
+  <RequestForm heading={ctaHeading} line={ctaLine} service={service} />
 </BaseLayout>

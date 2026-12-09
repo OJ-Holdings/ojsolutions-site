@@ -5,14 +5,30 @@
 // failure every value stays and the message offers the phone number.
 import { trades } from "../data/industries";
 import { REQUEST_SUBMIT_URL, SLOTS, shortTime } from "../scripts/request";
+import type { BookingKey } from "../lib/site";
+
+interface Props {
+  heading?: string;
+  line?: string;
+  /** Preselects "For". */
+  service?: BookingKey;
+}
+const { heading = "You do the work. We get the phone.", line = "Pick a time for a 15-minute call.", service } = Astro.props;
+const preset = service === "website" ? "Websites" : service === "commercial" ? "Commercials" : service && service !== "receptionist" ? "General consultation" : "AI receptionist";
+const services = [
+  ["AI receptionist", "AI receptionist"],
+  ["Websites", "Website"],
+  ["Commercials", "Video ads"],
+  ["General consultation", "Not sure yet"],
+];
 ---
 
 <section id="request" class="on-navy py-16 sm:py-24" aria-labelledby="request-title">
   <div class="container-page grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:gap-16">
     <div>
-      <h2 id="request-title" class="display-1">You do the work. We get the phone.</h2>
+      <h2 id="request-title" class="display-1">{heading}</h2>
       <p class="text-soft mt-6 max-w-xl text-lg sm:text-xl">
-        Pick a time for a 15-minute call. Want to hear the AI first? Call the live demo at{" "}
+        {line} Want to hear the AI first? Call the live demo at{" "}
         <a href="tel:+12624010826" data-demo-call class="link whitespace-nowrap">(262) 401-0826</a>.
       </p>
     </div>
@@ -55,10 +71,7 @@ import { REQUEST_SUBMIT_URL, SLOTS, shortTime } from "../scripts/request";
         <div class="request-row">
           <label for="request-service" class="field-label">For</label>
           <select id="request-service" name="service">
-            <option value="AI receptionist">AI receptionist</option>
-            <option value="Websites">Website</option>
-            <option value="Commercials">Video ads</option>
-            <option value="General consultation">Not sure yet</option>
+            {services.map(([value, label]) => <option value={value} selected={value === preset}>{label}</option>)}
           </select>
         </div>
         <div class="request-row">

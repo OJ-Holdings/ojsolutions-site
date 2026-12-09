@@ -26,34 +26,33 @@ const videoSrc =
     <h2 id="pricing-title" class="display-2 text-center">One plan. Everything included.</h2>
 
     <div class="mx-auto mt-10 grid max-w-5xl gap-6 sm:mt-14 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start">
-      <article class="rule-soft rounded-lg border p-6 sm:p-9">
-        <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-          <div>
-            <h3 class="font-heading text-xl font-bold">{name}</h3>
-            <p class="mt-3 font-heading text-6xl font-bold tracking-tight">
-              {money(monthly)}<span class="text-soft ml-2 font-sans text-lg font-normal tracking-normal">/month</span>
-            </p>
-          </div>
-          <p class="text-lg font-semibold text-gold">+ {money(setup)} one-time setup</p>
+      <article class="ticket sm:p-9" data-estimate-sheet>
+        <div class="ticket-head">
+          <h3 class="field-label">{name}</h3>
+          <span class="ticket-no">Estimate</span>
         </div>
-        <ul role="list" class="rule-soft mt-8 grid gap-x-8 gap-y-3 border-t pt-7 sm:grid-cols-2">
+        <div class="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+          <p class="font-heading text-6xl leading-none font-extrabold tabular-nums">
+            {money(monthly)}<span class="ml-2 font-sans text-lg font-normal text-muted">/month</span>
+          </p>
+          <p class="text-lg font-semibold">+ {money(setup)} one-time setup</p>
+        </div>
+        <ul role="list" class="mt-6 grid gap-x-8 sm:grid-cols-2">
           {
             includes.map((item) => (
-              <li class="flex gap-3">
-                <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md bg-gold text-navy" aria-hidden="true">
-                  <Icon name="check" class="size-4" />
-                </span>
+              <li class="ticket-row !grid-cols-[1.25rem_1fr]">
+                <span class="font-bold" aria-hidden="true">✓</span>
                 <span>{item}</span>
               </li>
             ))
           }
         </ul>
-        <div class="mt-9">
-          <BookButton service="receptionist" variant="gold" size="lg" label="Request a call" class="w-full sm:w-auto" />
+        <div class="mt-8">
+          <BookButton service="receptionist" variant="navy" size="lg" label="Request a call" class="w-full sm:w-auto" />
         </div>
       </article>
 
-      <aside class="rounded-lg bg-white p-6 text-navy sm:p-7" aria-labelledby="hear-first-title">
+      <aside class="ticket p-6 sm:p-7" aria-labelledby="hear-first-title">
         <span class="flex size-10 items-center justify-center rounded-md bg-navy text-gold" aria-hidden="true">
           <Icon name="volume" class="size-5" />
         </span>
