@@ -1,0 +1,60 @@
+---
+// A full-width field photo of our own crew at OJ Exterior Care, with its
+// caption on a paper ticket (no gradient scrim: the ticket carries the text).
+// Real photos of our own jobs only. Never a client's job, never stock.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  caption: string;
+  /** Tailwind object-position class, written out at the call site. */
+  focus?: string;
+}
+
+const { image, alt, caption, focus = "object-center" } = Astro.props;
+---
+
+<figure class="band">
+  <Image src={image} alt={alt} widths={[640, 1024, 1600, 2400]} width={1600} sizes="100vw" class:list={["band-img", focus]} loading="lazy" decoding="async" />
+  <figcaption class="band-ticket ticket">
+    <span class="field-label">Field photo / OJ Exterior Care</span>
+    <span class="band-line">{caption}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .band {
+    position: relative;
+    margin: 0;
+  }
+  .band-img {
+    display: block;
+    width: 100%;
+    height: clamp(22rem, 56vw, 46rem);
+    object-fit: cover;
+  }
+  .band-ticket {
+    position: relative;
+    display: grid;
+    gap: 0.35rem;
+    max-width: 26rem;
+    margin: -3.5rem 1rem 0;
+  }
+  @media (min-width: 40rem) {
+    .band-ticket {
+      position: absolute;
+      bottom: 2.5rem;
+      left: max(1.5rem, calc((100vw - 72rem) / 2 + 2rem));
+      margin: 0;
+    }
+  }
+  .band-line {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+</style>
