@@ -1,14 +1,15 @@
 # OJ Solutions design system
 
-The work-order world. Redesign approved 2026-12-08 (spec: docs/superpowers/specs/2026-12-08-site-redesign-design.md). Every card on the site is a piece of contractor paperwork: a work order, a lead ticket, an estimate sheet. Brand rules in `CLAUDE.md` still apply: the five colours, flat only, 8px max radius, no em dashes.
+The work-order world. Redesign approved 2026-12-08 (spec: docs/superpowers/specs/2026-12-08-site-redesign-design.md). Every card on the site is a piece of contractor paperwork: a work order, a lead ticket, an estimate sheet. Brand rules in `CLAUDE.md` still apply: the brand colours, flat surfaces (paper is the one thing with a shadow), 8px max radius, no em dashes.
 
 ## Colour
 
-Five tokens in `src/styles/global.css`, and no others: navy `#0B1F3A`, gold `#C4A452`, white, muted `#4A5568`, line `#E5E7EB`.
+Six tokens in `src/styles/global.css`, and no others: navy `#0B1F3A`, gold `#C4A452`, gold-ink `#8A6D22` (the same gold, deeper, for display text on white: 4.9:1), white, muted `#4A5568`, line `#E5E7EB`.
 
-- Navy bands carry the story, the service pages' closing request form and the footer. White bands carry reading: proof, how it works, pricing, FAQ.
-- Paper is white with navy ink, even on a navy band (`.on-navy .ticket` keeps navy links and focus rings).
-- Gold is the stamp, buttons on navy, and underlines. Never gold text on white.
+- Bands take turns so every section edge is a change: the navy story, the services on the `.desk` (white with 5% navy), then navy and white in turn. Paper sits on both.
+- Paper is white with navy ink, even on a navy band (`.on-navy .ticket` keeps navy links and focus rings). It carries `--shadow-paper`, deeper on navy. Nothing else on the site has a shadow.
+- Gold is the stamp, buttons on navy, underlines and the second line of a two-tone heading. Plain gold text never sits on white; on white the heading line uses gold-ink.
+- Two-tone headings: wrap the second half in `<span class="tone">`. It is gold on navy and gold-ink on white. One per heading, on section headings and the request form.
 - On navy, secondary text is `.text-soft` (white mixed 78% into navy) and lines are `.rule-soft`. On white, secondary text is `text-muted`, lines are `border-line`. The design detector calls `.text-soft` gray-on-colour; it is navy-tinted, about 11:1 contrast, and part of the fixed palette, so it stays.
 
 ## Type
@@ -29,7 +30,7 @@ Five tokens in `src/styles/global.css`, and no others: navy `#0B1F3A`, gold `#C4
 
 ## Page shapes
 
-- Home: the day-on-the-line story, the three service tickets, proof from our own crew, how it works, the estimate sheet, FAQ, the request form.
+- Home: the day-on-the-line story, the three service tickets on the desk, proof from our own crew (navy), how it works (white, pinned), the estimate sheet (navy), FAQ (white, heading column beside the questions), the request form (navy).
 - Service pages: hero with the product beside it, the problem, their own sections, pricing as estimate tickets, FAQ, the request form.
 - Trade pages: hero, what the AI asks, four example-call tickets from `src/data/trade-calls.js`, FAQ, the request form with the trade picked.
 
@@ -37,6 +38,7 @@ Five tokens in `src/styles/global.css`, and no others: navy `#0B1F3A`, gold `#C4
 
 - The homepage story is scroll-driven: scrolling is the clock, built in `day-on-the-line.js`. It only runs when `DayOnTheLine.astro` turns it on, never with reduced motion; otherwise the static hero shows.
 - Service tickets stack with CSS only (sticky plus a scroll timeline) on screens at least 64rem wide and 48rem tall with motion allowed and `animation-timeline` supported. Everyone else gets a plain list.
+- How it works pins on the same screens (script adds `.is-pinned`): the active step opens on the left and its ticket lands on the pad on the right; finished tickets stay behind it, pushed back. Everyone else gets the list with the last ticket below it.
 - Tickets fill once, with `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`. Stamps land with a short scale and settle.
 - GSAP is loaded on demand for the homepage call demo only.
 - Anything that loops longer than five seconds has a pause control (the ad in the Video ads ticket has one).

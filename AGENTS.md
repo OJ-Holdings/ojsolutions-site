@@ -63,7 +63,7 @@ Most visitors come from our cold calls, cold emails, Instagram and Facebook DMs,
 - Colors: Navy #0B1F3A (primary), Gold #C4A452 (accent), White #FFFFFF (background). Neutrals only for secondary text (#4A5568) and borders (#E5E7EB). No other colors, except the small red REC dot on the /commercials editing-suite visuals. (Tailwind's default palette is switched off in `src/styles/global.css`; use `navy`, `gold`, `white`, `muted`, `line`.)
 - Gold fails contrast as text on white, so never use it as text on white. Gold is for small accents (rules, icons, underline highlights) and for text or buttons on navy.
 - Buttons: navy background with white text on white sections; gold background with navy text on navy sections.
-- Flat only. No gradients, glows, drop shadows, glassmorphism, blur, neon, purple, or stock photos. Whitespace and 1px borders do the work. Corner radius 8px max.
+- Flat, with one exception: work-order paper (`.ticket`) carries one soft paper shadow (`--shadow-paper`), loosened by the founders on 2026-12-08. No gradients, glows, other shadows, glassmorphism, blur, neon, purple, or stock photos. Corner radius 8px max.
 - Fonts: Montserrat for headings (it matches the logo wordmark), Inter for body. Self-hosted with @fontsource.
 - Logo: `logo.png` in the project root is the master file and is just the OJ mark. `scripts/brand-assets.py` makes the transparent mark (`src/assets/brand/oj-mark.png`), the favicons (32px, 180px apple-touch, 512px), and the share image from it. In the header, use the mark image plus "OJ Solutions" as live text in Montserrat (OJ bold, Solutions medium). The mark is navy, so it only sits on white. Never alter the logo design itself.
 

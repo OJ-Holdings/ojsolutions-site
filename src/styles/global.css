@@ -7,15 +7,18 @@
   so only brand colors can be used:
     navy  #0B1F3A  primary
     gold  #C4A452  accent. Never as text on white (fails contrast).
+    gold-ink #8A6D22  the same gold, deeper: display text on white (4.9:1).
     white #FFFFFF  background
     muted #4A5568  secondary text
     line  #E5E7EB  borders
-  Flat only: shadows and blurs are switched off, and corners top out at 8px.
+  Work orders are paper: one soft paper shadow, nothing else. No blurs,
+  and corners top out at 8px.
 */
 @theme {
   --color-*: initial;
   --color-navy: #0b1f3a;
   --color-gold: #c4a452;
+  --color-gold-ink: #8a6d22;
   --color-white: #ffffff;
   --color-muted: #4a5568;
   --color-line: #e5e7eb;
@@ -38,6 +41,7 @@
   --radius-lg: 8px;
 
   --shadow-*: initial;
+  --shadow-paper: 0 1px 2px rgb(11 31 58 / 0.1), 0 18px 36px -14px rgb(11 31 58 / 0.3);
   --inset-shadow-*: initial;
   --drop-shadow-*: initial;
   --text-shadow-*: initial;
@@ -141,6 +145,18 @@
   .rule-soft {
     border-color: color-mix(in srgb, var(--color-white) 16%, var(--color-navy));
   }
+  /* The desk the tickets sit on: white with a breath of navy. */
+  .desk {
+    background: color-mix(in srgb, var(--color-navy) 5%, var(--color-white));
+  }
+
+  /* Two-tone headings: the second line in gold. */
+  .tone {
+    color: var(--color-gold-ink);
+  }
+  .on-navy .tone {
+    color: var(--color-gold);
+  }
 
   /* Display type: condensed caps for page and section headings. */
   .display-1 {
@@ -153,7 +169,7 @@
   .display-2 {
     @apply font-heading uppercase;
     font-weight: 800;
-    font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+    font-size: clamp(2.5rem, 1.25rem + 4.2vw, 5rem);
     line-height: 0.95;
     letter-spacing: -0.005em;
   }
@@ -223,6 +239,10 @@
     position: relative;
     border: 1.5px solid var(--color-navy);
     padding: 1rem 1.125rem 1.125rem;
+    box-shadow: var(--shadow-paper);
+  }
+  .on-navy .ticket {
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.2), 0 28px 56px -20px rgb(0 0 0 / 0.6);
   }
   .ticket-head {
     display: flex;
