@@ -12,8 +12,10 @@ interface Props {
   line?: string;
   /** Preselects "For". */
   service?: BookingKey;
+  /** Preselects "Trade" (a trade name from industries.ts). */
+  trade?: string;
 }
-const { heading = "You do the work. We get the phone.", line = "Pick a time for a 15-minute call.", service } = Astro.props;
+const { heading = "You do the work. We get the phone.", line = "Pick a time for a 15-minute call.", service, trade: tradePreset } = Astro.props;
 const preset = service === "website" ? "Websites" : service === "commercial" ? "Commercials" : service && service !== "receptionist" ? "General consultation" : "AI receptionist";
 const services = [
   ["AI receptionist", "AI receptionist"],
@@ -64,7 +66,7 @@ const services = [
           <label for="request-trade" class="field-label">Trade</label>
           <select id="request-trade" name="trade">
             <option value="">Choose one</option>
-            {trades.map((t) => <option value={t.name}>{t.name}</option>)}
+            {trades.map((t) => <option value={t.name} selected={t.name === tradePreset}>{t.name}</option>)}
             <option value="Other">Something else</option>
           </select>
         </div>
