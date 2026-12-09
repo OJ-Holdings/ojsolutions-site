@@ -64,7 +64,10 @@ for (const path of pages) {
   const phoneMatches = visible.match(/(?:\(\d{3}\)|\d{3})[\s.-]+\d{3}[\s.-]+\d{4}/g)||[];
   // Jacob approved (262) 515-3083 for the phone mockup on /websites only.
   const approvedHere = where.replace(/\\/g,"/")==="/websites.html" ? ["2625153083"] : [];
+  // Showcase builds (made-up businesses) may show fictional 555-01xx numbers.
+  const showcase = where.replace(/\\/g,"/").startsWith("/showcase/");
   for(const value of phoneMatches) {
+    if(showcase && /^\d{3}55501\d\d$/.test(value.replace(/\D/g,""))) continue;
     if(value.replace(/\D/g,"")!=="2624010826" && !approvedHere.includes(value.replace(/\D/g,"")))
       failures.push(where+": possible unapproved visible phone number "+value);
   }

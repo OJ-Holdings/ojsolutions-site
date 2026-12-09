@@ -1,0 +1,416 @@
+---
+// A showcase build: a one-page site for a made-up trade business, shown on
+// the homepage work wall. Not a real business (the banner says so), noindex,
+// out of the sitemap, and the quote form sends nothing. Data: src/data/showcase.ts.
+import "../../styles/global.css";
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/fraunces";
+import ShowcaseArt from "../../components/showcase/ShowcaseArt.astro";
+import { SHOWCASE, type Showcase } from "../../data/showcase";
+
+export function getStaticPaths() {
+  return SHOWCASE.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+
+const { s } = Astro.props as { s: Showcase };
+const t = s.theme;
+const vars = `--bg:${t.bg};--ink:${t.ink};--soft:${t.soft};--accent:${t.accent};--on-accent:${t.onAccent};--panel:${t.panel}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{s.name} | Showcase build by OJ Solutions</title>
+    <meta name="description" content={`A showcase ${s.trade.toLowerCase()} website built by OJ Solutions. ${s.name} is not a real business.`} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content={t.bg} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  </head>
+  <body class="sc" data-font={t.font} data-layout={t.layout} style={vars}>
+    <p class="sc-note">
+      Showcase build by OJ Solutions. {s.name} is not a real business.
+      <a href="/#work">Back to OJ Solutions</a>
+    </p>
+    <header class="sc-head sc-wrap">
+      <a href="#top" class="sc-logo">{s.name}</a>
+      <nav aria-label="Sections" class="sc-nav">
+        <a href="#services">Services</a>
+        <a href="#how">How it works</a>
+      </nav>
+      <a href="#quote" class="sc-btn">Free quote</a>
+    </header>
+
+    <main id="main">
+      <section id="top" class="sc-hero sc-wrap" aria-labelledby="sc-title">
+        <div class="sc-hero-text">
+          <h1 id="sc-title" class="sc-h1">{s.headline[0]} <span class="sc-accent">{s.headline[1]}</span></h1>
+          <p class="sc-sub">{s.sub}</p>
+          <p class="sc-ctas">
+            <a href="#quote" class="sc-btn sc-btn-big">Get a free quote</a>
+            <a href="#quote" class="sc-btn sc-btn-big sc-ghost">Call {s.phone}</a>
+          </p>
+        </div>
+        <div class="sc-art"><ShowcaseArt slug={s.slug} /></div>
+      </section>
+
+      <ul role="list" class="sc-facts sc-wrap">
+        {s.facts.map((f) => <li>{f}</li>)}
+      </ul>
+
+      <section id="services" class="sc-section sc-wrap" aria-labelledby="sc-services">
+        <h2 id="sc-services" class="sc-h2">What we do</h2>
+        <ul role="list" class="sc-services">
+          {s.services.map((x) => (
+            <li>
+              <h3 class="sc-h3">{x.name}</h3>
+              <p class="sc-soft">{x.note}</p>
+              <p class="sc-price">{x.from}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="how" class="sc-section sc-band" aria-labelledby="sc-how">
+        <div class="sc-wrap">
+          <h2 id="sc-how" class="sc-h2">How it works</h2>
+          <ol role="list" class="sc-steps">
+            {s.steps.map(([title, body], i) => (
+              <li>
+                <p class="sc-step-n" aria-hidden="true">{i + 1}</p>
+                <h3 class="sc-h3">{title}</h3>
+                <p class="sc-soft">{body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="quote" class="sc-section sc-wrap sc-quote" aria-labelledby="sc-quote">
+        <div>
+          <h2 id="sc-quote" class="sc-h2">Get a free quote</h2>
+          <p class="sc-soft sc-sub">Tell us what needs doing. We answer every call and request, day or night.</p>
+        </div>
+        <form class="sc-form" aria-describedby="sc-form-note">
+          <label>Name <input name="name" autocomplete="off" /></label>
+          <label>What needs doing <textarea name="job" rows="3"></textarea></label>
+          <p id="sc-form-note" class="sc-form-note">This is a showcase build, so this form doesn't send anything.</p>
+          <button type="submit" class="sc-btn sc-btn-big" disabled>Request a quote</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="sc-foot sc-wrap">
+      <p><strong>{s.name}</strong> · {s.trade}</p>
+      <p>A showcase build by OJ Solutions, not a real business. <a href="/websites">Want a site like this?</a></p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  body.sc {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Archivo Variable", "Public Sans Variable", sans-serif;
+    font-size: 1.0625rem;
+    --display: "Archivo Variable", sans-serif;
+    --stretch: 100%;
+    --weight: 800;
+  }
+  body.sc[data-font="archivo-wide"] {
+    --stretch: 125%;
+  }
+  body.sc[data-font="archivo-narrow"] {
+    --stretch: 70%;
+    --weight: 750;
+  }
+  body.sc[data-font="fraunces"] {
+    --display: "Fraunces Variable", Georgia, serif;
+    --weight: 600;
+  }
+  .sc :focus-visible {
+    outline-color: var(--accent);
+  }
+  .sc-wrap {
+    width: min(100% - 2rem, 76rem);
+    margin-inline: auto;
+  }
+  .sc-note {
+    padding: 0.6rem 1rem;
+    background: #0b1f3a;
+    color: #ffffff;
+    font-size: 0.875rem;
+    text-align: center;
+  }
+  .sc-note a {
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: #c4a452;
+    text-underline-offset: 3px;
+    margin-left: 0.5rem;
+  }
+  .sc-head {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 1.25rem;
+  }
+  .sc-logo {
+    font-family: var(--display);
+    font-stretch: var(--stretch);
+    font-weight: var(--weight);
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    margin-right: auto;
+  }
+  .sc-nav {
+    display: none;
+    gap: 1.75rem;
+    font-weight: 600;
+  }
+  .sc-nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .sc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+    border: 2px solid var(--accent);
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .sc-btn:active {
+    transform: scale(0.97);
+  }
+  .sc-btn-big {
+    min-height: 3.25rem;
+    padding: 0 1.5rem;
+    font-size: 1.0625rem;
+  }
+  .sc-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: currentColor;
+  }
+  .sc-btn[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .sc-hero {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 2.5rem 3.5rem;
+    align-items: center;
+  }
+  .sc-h1 {
+    font-family: var(--display);
+    font-stretch: var(--stretch);
+    font-weight: var(--weight);
+    font-size: clamp(2.75rem, 1.5rem + 5vw, 5.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .sc-accent {
+    color: var(--accent);
+  }
+  body.sc[data-font="fraunces"] .sc-accent {
+    font-style: italic;
+  }
+  .sc-sub {
+    margin-top: 1.25rem;
+    max-width: 36rem;
+    font-size: 1.1875rem;
+    color: var(--soft);
+  }
+  .sc-ctas {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .sc-art {
+    max-width: 26rem;
+    width: 100%;
+    justify-self: center;
+  }
+  .sc-art-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .sc-art-label {
+    font: 700 15px "Archivo Variable", sans-serif;
+    letter-spacing: 0.12em;
+  }
+  .sc-art-big {
+    font: 800 76px "Archivo Variable", sans-serif;
+  }
+  .sc-facts {
+    display: grid;
+    gap: 0.75rem;
+    padding-block: 1.25rem;
+    border-block: 2px solid var(--ink);
+    font-weight: 700;
+  }
+  .sc-section {
+    padding-block: 4.5rem;
+  }
+  .sc-h2 {
+    font-family: var(--display);
+    font-stretch: var(--stretch);
+    font-weight: var(--weight);
+    font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .sc-h3 {
+    font-family: var(--display);
+    font-stretch: var(--stretch);
+    font-weight: var(--weight);
+    font-size: 1.5rem;
+    line-height: 1.1;
+  }
+  .sc-soft {
+    color: var(--soft);
+  }
+  .sc-services {
+    margin-top: 2.5rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .sc-services li {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.5rem;
+    border-radius: 8px;
+    background: var(--panel);
+  }
+  .sc-price {
+    margin-top: 0.75rem;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .sc-band {
+    background: var(--panel);
+  }
+  .sc-steps {
+    margin-top: 2.5rem;
+    display: grid;
+    gap: 2rem;
+  }
+  .sc-step-n {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 800;
+    font-size: 1.25rem;
+  }
+  .sc-quote {
+    display: grid;
+    gap: 2rem;
+  }
+  .sc-form {
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: 8px;
+    background: var(--panel);
+  }
+  .sc-form label {
+    display: grid;
+    gap: 0.4rem;
+    font-weight: 700;
+  }
+  .sc-form input,
+  .sc-form textarea {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 2px solid var(--soft);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 400;
+  }
+  .sc-form-note {
+    font-size: 0.9375rem;
+    color: var(--soft);
+  }
+  .sc-foot {
+    display: grid;
+    gap: 0.5rem;
+    padding-block: 2.5rem 3rem;
+    border-top: 2px solid var(--ink);
+    color: var(--soft);
+  }
+  .sc-foot strong {
+    color: var(--ink);
+  }
+  .sc-foot a {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (min-width: 48rem) {
+    .sc-nav {
+      display: flex;
+    }
+    .sc-facts {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .sc-services {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .sc-steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 64rem) {
+    .sc-hero {
+      padding-block: 4rem 5rem;
+    }
+    .sc-services {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .sc-quote {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+    body.sc[data-layout="split"] .sc-hero {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 4rem;
+    }
+    body.sc[data-layout="center"] .sc-hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+      gap: 4rem;
+    }
+    body.sc[data-layout="stack"] .sc-hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+      align-items: end;
+    }
+    body.sc[data-layout="stack"] .sc-h1 {
+      font-size: clamp(4rem, 1rem + 6.5vw, 7.5rem);
+    }
+    body.sc[data-layout="center"] .sc-hero-text {
+      text-align: left;
+    }
+  }
+</style>
