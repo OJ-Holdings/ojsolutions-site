@@ -3,7 +3,6 @@
 // clean from the roof down as you scroll. Phones and tall screens get the
 // tall photo, wide screens the wide one. Without motion (reduced motion or no
 // JavaScript) it is simply the clean house with the headline and buttons.
-// The house is AI-generated, and the line in the corner says so.
 import { getImage } from "astro:assets";
 import tallClean from "../../assets/showcase/wash-tall-clean.jpg";
 import tallDirty from "../../assets/showcase/wash-tall-dirty.jpg";
@@ -72,7 +71,6 @@ const dirty = await sources(tallDirty, wideDirty);
         </p>
       </div>
     </div>
-    <p class="wash-credit">House image is AI-generated.</p>
   </div>
 </section>
 
@@ -184,13 +182,6 @@ const dirty = await sources(tallDirty, wideDirty);
     background: transparent;
     color: #ffffff;
     border-color: rgb(255 255 255 / 0.85);
-  }
-  .wash-credit {
-    position: absolute;
-    right: 0.75rem;
-    bottom: 0.5rem;
-    font-size: 0.75rem;
-    color: rgb(255 255 255 / 0.75);
   }
 
   /* The moving version: the section grows so the stage can stay pinned while
