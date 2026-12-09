@@ -87,6 +87,15 @@ assert.match(aiLanding, /data-player\b/, "Demo call player missing");
 assert.match(aiLanding, /\/audio\/demo-call\.mp3/, "Demo call player is not wired to the recording");
 assert.ok(existsSync(join(root, "audio", "demo-call.mp3")), "Demo call recording missing from the build");
 
+// Service pages: pricing as estimate tickets, the request form at the end.
+for (const path of ["ai-receptionist", "websites", "commercials"]) {
+  const page = html(path);
+  assert.match(page, /data-estimate-sheet/, path + " pricing is not an estimate ticket");
+  assert.match(page, /<form\b[^>]*data-request-form/, path + " is missing the request form");
+}
+assert.equal((html("packages").match(/data-estimate-sheet/g) || []).length, 3, "Packages should show three estimate tickets");
+assert.match(html("about"), /Jacob Prahl[\s\S]*Oscar Johnston/, "About must name both founders");
+
 const book = html("book");
 assert.match(book, /id=["']consultation-form["']/);
 assert.match(book, /id=["']booking-sms-consent["'][^>]*type=["']checkbox["']|type=["']checkbox["'][^>]*id=["']booking-sms-consent["']/);

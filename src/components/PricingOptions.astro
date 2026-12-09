@@ -1,11 +1,11 @@
 ---
 // Pricing block for the websites and video ads pages: a heading and two or
-// more options side by side, each with its own Book a call button. Every
+// more options side by side, each an estimate ticket with its own Request a
+// call button. Every
 // number comes from src/data/pricing.ts, passed in by the page.
 import Section from "./Section.astro";
 import SectionHeading from "./SectionHeading.astro";
 import BookButton from "./BookButton.astro";
-import Icon from "./Icon.astro";
 import type { ServiceKey } from "../lib/site";
 
 export type PricingOption = {
@@ -36,23 +36,24 @@ const { service, title = "Pricing", intro, options } = Astro.props;
   <div class="mt-10 grid gap-5 md:grid-cols-2 md:gap-6">
     {
       options.map((option) => (
-        <article class="flex flex-col rounded-lg border border-line p-6 sm:p-8">
-          <h3 class="text-sm font-bold tracking-widest text-muted uppercase">{option.name}</h3>
-          <p class="mt-4 font-heading text-5xl font-bold tracking-tight">
+        <article class="ticket flex flex-col sm:p-7" data-estimate-sheet>
+          <div class="ticket-head">
+            <h3 class="field-label">{option.name}</h3>
+            <span class="ticket-no">Estimate</span>
+          </div>
+          <p class="mt-5 font-heading text-6xl leading-none font-extrabold tabular-nums">
             {option.price}
-            <span class="ml-2 font-sans text-base font-normal tracking-normal text-muted">{option.unit}</span>
+            <span class="ml-2 font-sans text-base font-normal text-muted">{option.unit}</span>
           </p>
-          <ul role="list" class="mt-6 space-y-3 border-t border-line pt-6">
+          <ul role="list" class="mt-5">
             {option.points.map((point) => (
-              <li class="flex gap-3">
-                <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md bg-navy text-gold" aria-hidden="true">
-                  <Icon name="check" class="size-4" />
-                </span>
+              <li class="ticket-row !grid-cols-[1.25rem_1fr]">
+                <span class="font-bold" aria-hidden="true">✓</span>
                 <span>{point}</span>
               </li>
             ))}
           </ul>
-          {option.note && <p class="mt-5 text-sm text-muted">{option.note}</p>}
+          {option.note && <p class="mt-4 text-sm text-muted">{option.note}</p>}
           <div class="mt-auto pt-8">
             <BookButton service={service} size="lg" label="Request a call" class="w-full" />
           </div>

@@ -40,7 +40,7 @@ const email = filled(EMAIL) ? EMAIL.trim() : "";
         </fieldset>
       </div>
 
-      <div class="details-panel">
+      <div class="details-panel ticket">
         <p class="book-eyebrow">02 / YOUR DETAILS</p>
         <h2 class="font-heading text-3xl font-bold">Tell us a little about your business.</h2>
         <p class="mt-3 text-muted">We'll only use these details to respond to your consultation request.</p>
@@ -222,23 +222,25 @@ const email = filled(EMAIL) ? EMAIL.trim() : "";
   <style>
     .booking-grid { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,.95fr); gap:clamp(28px,5vw,85px); }
     .time-panel,.details-panel { min-width:0; }
-    .book-eyebrow { font-size:.75rem; letter-spacing:.13em; color:#4a5568; font-weight:800; margin:0 0 16px; }
+    .details-panel { padding: clamp(20px,3vw,32px); }
+    .book-eyebrow { font-size:.75rem; letter-spacing:.13em; color:var(--color-muted); font-weight:800; margin:0 0 16px; }
     .book-label { display:block; margin:26px 0 8px; font-size:.95rem; font-weight:800; }
-    .book-input { display:block; width:100%; border:1px solid #b7bfc8; background:#fff; color:#0c213c; padding:12px 14px; border-radius:7px; min-height:50px; font-size:1rem; }
-    .book-input:focus-visible,.slot-button:focus-visible,.submit-book:focus-visible { outline:3px solid #c6a24a; outline-offset:3px; }
+    .book-input { display:block; width:100%; border:1.5px solid var(--color-navy); background:#fff; color:var(--color-navy); padding:12px 14px; border-radius:4px; min-height:50px; font-size:1rem; }
+    .book-input:focus-visible,.slot-button:focus-visible,.submit-book:focus-visible { outline:3px solid var(--color-gold); outline-offset:3px; }
     textarea.book-input { resize:vertical; }
     .slot-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; padding-top:8px; }
-    .slot-button { border:1px solid #c9cdd3; background:white; color:#142a45; border-radius:6px; font-size:.82rem; padding:11px 6px; min-height:44px; text-align:center; cursor:pointer; }
-    .slot-button:hover,.slot-button.selected { border-color:#c3a14c; background:#102441; color:#fff; }
-    .submit-book { width:100%; border:0; border-radius:8px; min-height:54px; color:#fff; background:#0b1f3a; padding:13px 18px; font-size:1.05rem; font-weight:800; cursor:pointer; }
+    .slot-grid > p { grid-column:1 / -1; }
+    .slot-button { border:1px solid var(--color-line); background:white; color:var(--color-navy); border-radius:6px; font-size:.82rem; padding:11px 6px; min-height:44px; text-align:center; cursor:pointer; }
+    .slot-button:hover,.slot-button.selected { border-color:var(--color-navy); background:var(--color-navy); color:#fff; }
+    .submit-book { width:100%; border:0; border-radius:8px; min-height:54px; color:#fff; background:var(--color-navy); padding:13px 18px; font-size:1.05rem; font-weight:800; cursor:pointer; }
     .submit-book:disabled { cursor:not-allowed; opacity:.55; }
     .booking-feedback { border:1px solid #8eab91; color:#123f20; background:#ecf9ef; border-radius:6px; padding:14px; margin-top:18px; font-weight:600; }
     .booking-feedback[role="alert"] { border-color:#bc746e; background:#fff1f0; color:#8b2222; }
     .booking-feedback[hidden] { display:none; }
-    .sms-consent { display:flex; align-items:flex-start; gap:11px; font-size:.875rem; line-height:1.55; color:#4a5568; cursor:pointer; }
-    .sms-consent input { width:20px; height:20px; flex:0 0 20px; margin-top:3px; accent-color:#0b1f3a; }
-    .sms-consent a { color:#0b1f3a; font-weight:700; text-decoration:underline; text-decoration-color:#c4a452; text-underline-offset:3px; }
-    .sms-consent :focus-visible { outline:3px solid #c4a452; outline-offset:3px; }
+    .sms-consent { display:flex; align-items:flex-start; gap:11px; font-size:.875rem; line-height:1.55; color:var(--color-muted); cursor:pointer; }
+    .sms-consent input { width:20px; height:20px; flex:0 0 20px; margin-top:3px; accent-color:var(--color-navy); }
+    .sms-consent a { color:var(--color-navy); font-weight:700; text-decoration:underline; text-decoration-color:var(--color-gold); text-underline-offset:3px; }
+    .sms-consent :focus-visible { outline:3px solid var(--color-gold); outline-offset:3px; }
     .form-hidden { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
     @media(max-width:850px) { .booking-grid {grid-template-columns:1fr; gap:52px;} }
     @media(max-width:410px) { .slot-grid {grid-template-columns:repeat(3,minmax(0,1fr));} }

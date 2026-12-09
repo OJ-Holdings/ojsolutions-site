@@ -28,23 +28,26 @@ const auditHref = "/book?service=audit";
     <h2 id="tiers-title" class="display-2">The packages</h2>
     <ul role="list" class="mt-10 grid gap-5 lg:grid-cols-3">
       {PACKAGES.map((p) => (
-        <li class:list={["flex flex-col rounded-lg border p-6 sm:p-7", p.featured ? "on-navy border-navy" : "border-line"]}>
-          <h3 class="font-heading text-2xl font-bold">{p.name}</h3>
-          <p class:list={["mt-2", p.featured ? "text-soft" : "text-muted"]}>{p.for}</p>
-          <p class="mt-6 font-heading text-5xl font-bold tracking-tight">
+        <li class="ticket flex flex-col sm:p-7" data-estimate-sheet>
+          <div class="ticket-head">
+            <h3 class="field-label">{p.name}</h3>
+            <span class="ticket-no">Package</span>
+          </div>
+          <p class="mt-3 text-muted">{p.for}</p>
+          <p class="mt-5 font-heading text-6xl leading-none font-extrabold tabular-nums">
             {p.price}
-            <span class:list={["ml-1 font-sans text-base font-normal tracking-normal", p.featured ? "text-soft" : "text-muted"]}>{p.unit}</span>
+            <span class="ml-1 font-sans text-base font-normal text-muted">{p.unit}</span>
           </p>
-          <p class:list={["mt-2 font-semibold", p.featured ? "text-gold" : "text-navy"]}>{p.priceNote}</p>
-          <ul role="list" class:list={["mt-6 flex-1 space-y-3 border-t pt-5", p.featured ? "rule-soft" : "border-line"]}>
+          <p class="mt-2 font-semibold">{p.priceNote}</p>
+          <ul role="list" class="mt-5 flex-1">
             {p.items.map((item) => (
-              <li class="flex gap-3">
-                <span class:list={["shrink-0 font-bold", p.featured ? "text-gold" : "text-navy"]} aria-hidden="true">✓</span>
+              <li class="ticket-row !grid-cols-[1.25rem_1fr]">
+                <span class="font-bold" aria-hidden="true">✓</span>
                 <span>{item}</span>
               </li>
             ))}
           </ul>
-          <p class:list={["mt-6 text-sm", p.featured ? "text-soft" : "text-muted"]}>{p.term}</p>
+          <p class="mt-5 text-sm text-muted">{p.term}</p>
           <Button href={packagesHref} variant={p.featured ? "gold" : "navy"} class="mt-5 w-full" data-book>
             Ask about {p.name}
           </Button>
@@ -98,7 +101,7 @@ const auditHref = "/book?service=audit";
       </p>
       <Button href={auditHref} size="lg" class="mt-8" data-book>Request a free audit</Button>
     </div>
-    <aside class="rounded-lg border border-line p-6 sm:p-8" aria-labelledby="terms-title">
+    <aside class="ticket p-6 sm:p-8" aria-labelledby="terms-title">
       <h2 id="terms-title" class="font-heading text-2xl font-bold">The terms</h2>
       <ul role="list" class="mt-5 space-y-3">
         {TERMS.map((t) => (
