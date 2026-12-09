@@ -1,5 +1,36 @@
 # Claims to confirm
 
+## Added by the December 2026 redesign
+
+The work-order redesign (pull requests 31 to 36, December 2026) added these claims. Confirm each one, or tell us which words to change. The October audit below is older, and some of what it lists has since been removed.
+
+1. **"We run a service business too. Before OJ Solutions there was OJ Exterior Care, our exterior cleaning company. We made its website and its commercial ourselves."**
+   - Where: Home, proof section "From our own crew." (src/components/home/ProofSection.astro)
+   - Confirm: OJ Exterior Care came first, and you two made its website and its ad yourselves.
+2. **The OJ Exterior Care website screenshot is labelled "OJ Exterior Care, our company", and the ad in the Video ads ticket is ours.**
+   - Where: Home, Websites and Video ads tickets (src/components/home/ServiceTickets.astro)
+   - Confirm: you built that site and cut that ad.
+3. **"The AI picks up day and night, says it's an AI, takes down the job and the address, and books the estimate on your calendar. You get every caller's details right away."**
+   - Where: Home, AI receptionist ticket
+   - Confirm: every setup books straight onto the customer's calendar and sends an instant alert.
+4. **How it works: "It goes live on the number you already have. Your customers keep calling the same number." and "Every call comes with a recording, a transcript and an instant alert."**
+   - Where: Home, How it works (src/components/home/HowItWorks.astro)
+   - Confirm: number forwarding is always possible, and every call is recorded and transcribed (recording laws differ by state; the privacy page covers the demo line only).
+5. **"Sending a request doesn't sign you up for marketing messages."**
+   - Where: the request form on home, service pages and trade pages (src/components/RequestForm.astro)
+   - Confirm: a request never lands on an email or text marketing list.
+6. **Trade pages: "It identifies itself as AI, then asks about the job ... It also takes the caller's name and callback number, then books an estimate or flags the call for you." and "It takes the details, marks the call urgent and alerts you right away ... It does not diagnose problems or promise emergency service."**
+   - Where: all 11 trade pages, first two questions (src/pages/[trade].astro)
+   - Confirm: the receptionist can be set up to flag urgent calls and alert the owner, for every trade listed.
+7. **Example calls on the trade pages and in the homepage story end "Booked" or "Owner alerted".**
+   - Where: homepage story, trade pages (src/data/trade-calls.js). Labelled "Example calls, not customer recordings."
+   - Confirm: you are fine showing these outcomes as examples.
+8. **llms.txt: "Run by the founders of OJ Exterior Care, an exterior cleaning company." and "The AI receptionist identifies itself as AI on every call."**
+   - Where: /llms.txt (src/pages/llms.txt.ts), read by AI assistants
+   - Confirm: both stay true for every customer setup.
+
+## October 2026 audit
+
 Every factual claim the site makes today, from the claims audit run in October 2026 on the redesign branch. Confirm each one is true before the redesign ships. Nothing here has been acted on yet.
 
 59 claims: 7 high risk, 26 medium, 26 low. Items marked HIDDEN are coded but don't show on the live site yet, because a config value is empty.

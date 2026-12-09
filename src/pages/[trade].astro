@@ -71,8 +71,7 @@ const tradeJsonLd = {
   <section class="on-navy" data-trade-page={trade.slug}>
     <div class="container-page grid gap-12 py-16 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:py-24">
       <div>
-        <p class="text-sm font-bold uppercase tracking-widest text-gold">AI receptionist / {trade.name}</p>
-        <h1 class="display-1 mt-5">{trade.title}</h1>
+        <h1 class="display-1">{trade.title}</h1>
         <p class="text-soft mt-6 max-w-2xl text-lg">{trade.situation} OJ Solutions configures its AI front desk around the work you actually do.</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href="tel:+12624010826" data-demo-call class="inline-flex min-h-14 items-center rounded-lg bg-gold px-6 text-lg font-bold text-navy">Call our AI: (262) 401-0826</a>
@@ -81,11 +80,17 @@ const tradeJsonLd = {
         </div>
         <p class="text-soft mt-4 text-sm">Try the demo using a fake name, address and job description. Calls may be recorded.</p>
       </div>
-      <aside class="rounded-lg border border-white/25 p-7">
-        <p class="text-sm font-bold tracking-widest text-gold uppercase">Illustrative caller inquiry</p>
-        <blockquote class="mt-4 font-heading text-2xl font-bold leading-snug">“{trade.example}”</blockquote>
-        <p class="text-soft mt-5 text-sm">Example call. Not a customer recording.</p>
-      </aside>
+      <Ticket
+        number="0400"
+        title="Incoming call"
+        fields={[
+          { label: "Trade", value: trade.name },
+          { label: "Caller", value: `"${trade.example}"` },
+          { label: "AI", value: "Taking the details" },
+        ]}
+        caption="Example call. Not a customer recording."
+        live
+      />
     </div>
   </section>
   <section class="container-page grid gap-12 py-16 lg:grid-cols-[.85fr_1.15fr] lg:py-24">

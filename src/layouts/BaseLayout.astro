@@ -5,7 +5,7 @@ import "../styles/global.css";
 import displayFont from "@fontsource-variable/big-shoulders-display/files/big-shoulders-display-latin-wght-normal.woff2?url";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { BUSINESS_NAME, GHL_CHAT_WIDGET } from "../config";
+import { BUSINESS_NAME, GA4_ID, GHL_CHAT_WIDGET } from "../config";
 import { filled, type BookingKey } from "../lib/site";
 
 interface Props {
@@ -74,6 +74,25 @@ const ogImage = new URL("/og-image.png", site).href;
     <meta name="twitter:image" content={ogImage} />
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {
+      filled(GA4_ID) && (
+        <script is:inline define:vars={{ ga4: GA4_ID.trim() }}>
+          // Google Analytics 4, fetched once the page is idle so it never
+          // slows the first paint. ojTrack events reach it through gtag.
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { dataLayer.push(arguments); };
+          gtag("js", new Date());
+          gtag("config", ga4);
+          const load = () => {
+            const s = document.createElement("script");
+            s.async = true;
+            s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ga4);
+            document.head.append(s);
+          };
+          "requestIdleCallback" in window ? requestIdleCallback(load, { timeout: 3000 }) : setTimeout(load, 2000);
+        </script>
+      )
+    }
     <slot name="head" />
   </head>
   <body class="flex min-h-dvh flex-col">

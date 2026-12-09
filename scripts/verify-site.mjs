@@ -149,11 +149,16 @@ for (const path of tradePages) {
   const page = html(path);
   assert.match(page, /Example call\./, path + " lacks the example-call label");
   for (const type of ["Service", "FAQPage", "BreadcrumbList"]) assert.match(page, new RegExp('"@type":"' + type + '"'), path + " is missing " + type + " schema");
-  assert.equal((page.match(/\sdata-ticket[\s>]/g) || []).length, 4, path + " should show four example-call tickets");
+  const callSection = page.match(/aria-labelledby="calls-title"[\s\S]*?<\/section>/)?.[0] || "";
+  assert.equal((callSection.match(/\sdata-ticket[\s>]/g) || []).length, 4, path + " should show four example-call tickets");
   assert.match(page, /id="request-trade"[\s\S]*?<option value="[^"]+" selected[\s>]/, path + " request form should preselect the trade");
   const main = page.match(/<main[\s\S]*<\/main>/)[0].replace(/<(script|style)[\s\S]*?<\/>/g, "").replace(/<[^>]+>/g, " ");
   assert.ok(main.split(/\s+/).filter(Boolean).length >= 500, path + " has under 500 words");
 }
+
+// Google Analytics loads only when GA4_ID is set, and then once per page.
+const ga4Set = /GA4_ID: string = "\s*G-/.test(readFileSync(new URL("../src/config.ts", import.meta.url), "utf8"));
+assert.equal((home.match(/googletagmanager\.com\/gtag\/js/g) || []).length, ga4Set ? 1 : 0, "GA4 loader count is wrong for GA4_ID");
 
 // Files for AI assistants, built from pricing.ts.
 for (const file of ["llms.txt", "pricing.md"]) {

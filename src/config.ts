@@ -125,6 +125,13 @@ export const FAQ_ANSWERS = {
   commercialsTimeline: "",
 };
 
+/* ---------- Analytics ---------- */
+
+// The Google Analytics 4 measurement ID, e.g. "G-ABC123XYZ". Empty means
+// no analytics script loads at all. When it's set, the privacy page says so.
+// TODO(founders): add the ID once the GA4 property exists.
+export const GA4_ID: string = "";
+
 /* ---------- Social links ---------- */
 
 // Remove a link (set it to "") to hide it.
