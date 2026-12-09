@@ -30,7 +30,9 @@ Six tokens in `src/styles/global.css`, and no others: navy `#0B1F3A`, gold `#C4A
 
 ## Page shapes
 
-- Home: the day-on-the-line story, the three service tickets on the desk, proof from our own crew (navy), how it works (white, pinned), the estimate sheet (navy), FAQ (white, heading column beside the questions), the request form (navy).
+- Home: the day-on-the-line story, the three service tickets on the desk, the work wall (navy), proof from our own crew (white), how it works (desk, pinned), the estimate sheet (navy), FAQ (white, heading column beside the questions), the request form (navy).
+- Work wall (`WorkWall.astro`): a sideways scroll-snap row with arrows and a gold progress line. Our own work first, then the showcase builds. Every card carries its origin tag: Our company, Our store, This site, Showcase build. Screenshots live in `src/assets/work/`; retake them at 1440x900 and save at 1200x750 when a site changes.
+- Showcase builds (`/showcase/<slug>`, data in `src/data/showcase.ts`): one-page sites for made-up businesses, each with its own palette and face (Archivo or Fraunces, loaded only on those pages). Every page opens with a navy banner saying the business is not real, is noindex and out of the sitemap, shows only 555-01xx numbers with no tel: links, and its quote form cannot send. `verify-site.mjs` checks all of that.
 - Service pages: hero with the product beside it, the problem, their own sections, pricing as estimate tickets, FAQ, the request form.
 - Trade pages: hero, what the AI asks, four example-call tickets from `src/data/trade-calls.js`, FAQ, the request form with the trade picked.
 

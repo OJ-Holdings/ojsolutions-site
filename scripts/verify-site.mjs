@@ -174,6 +174,22 @@ for (const file of readdirSync(root).filter((f) => f.endsWith(".html"))) {
     assert.doesNotMatch(page, /made.?up|fictional/i, file + " uses the old example disclaimer");
   }
 }
+// Work wall: ten jobs, every showcase build tagged. Showcase pages say the
+// business is not real, stay noindex and out of the sitemap, and never send.
+const wall = home.match(/<section[^>]*id="work"[\s\S]*?<\/section>/)?.[0] ?? "";
+assert.equal((wall.match(/class="wall-card"/g) || []).length, 10, "Work wall should show 10 jobs");
+assert.equal((wall.match(/>Showcase build</g) || []).length, 6, "Every showcase card needs its Showcase build tag");
+assert.doesNotMatch(readFileSync(join(root, "sitemap-0.xml"), "utf8"), /\/showcase\//, "Showcase builds must stay out of the sitemap");
+const showcasePages = readdirSync(join(root, "showcase"));
+assert.equal(showcasePages.length, 6, "Expected six showcase builds");
+for (const file of showcasePages) {
+  const page = readFileSync(join(root, "showcase", file), "utf8");
+  assert.match(page, /<meta name="robots" content="noindex"/, file + " showcase must be noindex");
+  assert.match(page, /is not a real business/, file + " showcase must say the business is not real");
+  assert.doesNotMatch(page, /href="tel:/, file + " showcase must not link a phone number");
+  assert.doesNotMatch(page, /<form[^>]*\saction=/, file + " showcase form must not post anywhere");
+  assert.match(page, /<button[^>]*type="submit"[^>]*disabled/, file + " showcase submit button must be disabled");
+}
 const output = routes.map(p => html(p)).join("\n");
 assert.doesNotMatch(output, /SUPABASE_SERVICE_ROLE_KEY/, "Possible secret name accidentally exposed");
 assert.doesNotMatch(output, /PLACEHOLDER:/, "A placeholder has reached a built page");

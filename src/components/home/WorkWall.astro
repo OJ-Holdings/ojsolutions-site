@@ -1,0 +1,262 @@
+---
+// Jobs on the board: a sideways row of work, every item live and labelled.
+// Our own companies first (OJ Exterior Care's site and ad, the OJ Essentials
+// store, this site), then the showcase builds in src/data/showcase.ts, each
+// tagged "Showcase build". Screenshots live in src/assets/work.
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { SHOWCASE } from "../../data/showcase";
+import { mediaAvailable } from "../../lib/media";
+import extSite from "../../assets/work/ojexteriorcare-desktop.jpg";
+import essSite from "../../assets/work/ojessentials-desktop.jpg";
+import thisSite from "../../assets/work/ojsolutions-desktop.jpg";
+
+const shots = import.meta.glob<{ default: ImageMetadata }>("../../assets/work/showcase-*.jpg", { eager: true });
+const shot = (slug: string) => shots[`../../assets/work/showcase-${slug}.jpg`].default;
+const poster = mediaAvailable("/media/commercial-hero-poster.webp") ? "/media/commercial-hero-poster.webp" : "/media/commercial-30-poster.webp";
+
+type Job = { name: string; kind: string; tag: string; href: string; external?: boolean; image?: ImageMetadata; alt: string };
+const jobs: Job[] = [
+  { name: "OJ Exterior Care", kind: "Website", tag: "Our company", href: "https://www.ojexteriorcare.com", external: true, image: extSite, alt: "The OJ Exterior Care website" },
+  { name: "OJ Exterior Care", kind: "Video ad", tag: "Our company", href: "/commercials", alt: "Our OJ Exterior Care ad, shot on real jobs" },
+  { name: "OJ Essentials", kind: "Online store", tag: "Our store", href: "https://ojessentials.store", external: true, image: essSite, alt: "The OJ Essentials online store" },
+  { name: "OJ Solutions", kind: "Website", tag: "This site", href: "/", image: thisSite, alt: "The OJ Solutions website" },
+  ...SHOWCASE.map((s) => ({
+    name: s.name,
+    kind: `${s.trade} website`,
+    tag: "Showcase build",
+    href: `/showcase/${s.slug}`,
+    image: shot(s.slug),
+    alt: `${s.name}, a showcase ${s.trade.toLowerCase()} website`,
+  })),
+];
+---
+
+<section id="work" class="on-navy py-16 sm:py-24" aria-labelledby="work-title" data-wall>
+  <div class="container-page flex flex-wrap items-end justify-between gap-6">
+    <div class="max-w-3xl">
+      <h2 id="work-title" class="display-2">Jobs on <span class="tone">the board.</span></h2>
+      <p class="text-soft mt-5 max-w-2xl text-lg sm:text-xl">
+        Sites and ads we built for our own companies, and showcase builds for other trades. Every one is live. Open any of them.
+      </p>
+    </div>
+    <div class="wall-arrows" data-wall-arrows hidden>
+      <button type="button" class="wall-arrow" data-wall-step="-1" aria-label="Previous jobs">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button type="button" class="wall-arrow" data-wall-step="1" aria-label="Next jobs">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <ul role="list" class="wall-row" data-wall-row>
+    {jobs.map((job, i) => (
+      <li class="wall-card">
+        <a href={job.href} class="wall-link" target={job.external ? "_blank" : undefined} rel={job.external ? "noopener noreferrer" : undefined}>
+          <span class="wall-shot">
+            {job.image ? (
+              <Image src={job.image} alt={job.alt} widths={[480, 720, 960]} sizes="(min-width: 64rem) 30rem, 80vw" class="wall-img" loading="lazy" decoding="async" />
+            ) : (
+              <img src={poster} alt={job.alt} width="720" height="1280" class="wall-poster" loading="lazy" decoding="async" />
+            )}
+          </span>
+          <span class="wall-meta">
+            <span class="wall-name">{job.name}</span>
+            <span class="wall-no" aria-hidden="true">No. {String(i + 1).padStart(2, "0")}</span>
+          </span>
+          <span class="wall-kind">
+            {job.kind}
+            <span class="wall-tag">{job.tag}</span>
+            {job.external && <span class="sr-only"> (opens in a new tab)</span>}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="container-page">
+    <div class="wall-track" aria-hidden="true"><span class="wall-fill" data-wall-fill></span></div>
+  </div>
+</section>
+
+<style>
+  .wall-row {
+    --edge: max(1rem, calc((100vw - 72rem) / 2 + 2rem));
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(16.5rem, 78vw, 30rem);
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+    padding: 0.5rem var(--edge) 1.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: none;
+  }
+  .wall-row::-webkit-scrollbar {
+    display: none;
+  }
+  .wall-card {
+    /* Positioned, so the screen-reader-only "opens in a new tab" stays
+       inside the row instead of widening the page. */
+    position: relative;
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+  .wall-link {
+    display: grid;
+    gap: 0.75rem;
+    color: var(--color-white);
+  }
+  .wall-shot {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--color-white) 8%, var(--color-navy));
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.2), 0 28px 56px -20px rgb(0 0 0 / 0.6);
+  }
+  .wall-img,
+  .wall-poster {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 400ms var(--ease-out);
+  }
+  .wall-poster {
+    width: auto;
+    margin-inline: auto;
+    object-fit: contain;
+  }
+  .wall-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.25rem;
+    border-top: 1.5px solid color-mix(in srgb, var(--color-white) 30%, var(--color-navy));
+  }
+  .wall-name {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 1.5rem;
+    line-height: 1.1;
+  }
+  .wall-no {
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    color: color-mix(in srgb, var(--color-white) 78%, var(--color-navy));
+  }
+  .wall-kind {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    color: color-mix(in srgb, var(--color-white) 78%, var(--color-navy));
+  }
+  .wall-tag {
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--color-gold);
+    border-radius: 4px;
+    color: var(--color-gold);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  @media (hover: hover) {
+    .wall-link:hover .wall-img {
+      transform: scale(1.03);
+    }
+    .wall-link:hover .wall-name {
+      text-decoration: underline;
+      text-decoration-color: var(--color-gold);
+      text-underline-offset: 0.15em;
+    }
+  }
+  .wall-arrows {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .wall-arrows[hidden] {
+    display: none;
+  }
+  .wall-arrow {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1.5px solid var(--color-gold);
+    border-radius: 8px;
+    color: var(--color-gold);
+    transition: transform 160ms var(--ease-out);
+  }
+  .wall-arrow:hover {
+    background: var(--color-gold);
+    color: var(--color-navy);
+  }
+  .wall-arrow:active {
+    transform: scale(0.97);
+  }
+  .wall-arrow:disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .wall-arrow svg {
+    width: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .wall-track {
+    height: 3px;
+    background: color-mix(in srgb, var(--color-white) 16%, var(--color-navy));
+    overflow: hidden;
+  }
+  .wall-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--color-gold);
+    transform-origin: 0 50%;
+    transform: scaleX(0.1);
+  }
+</style>
+
+<script>
+  // Arrows and the progress line. The row itself is native scrolling, so
+  // touch, trackpad and keyboard (tab through the cards) all work without this.
+  const wall = document.querySelector<HTMLElement>("[data-wall]");
+  const row = wall?.querySelector<HTMLElement>("[data-wall-row]");
+  const fill = wall?.querySelector<HTMLElement>("[data-wall-fill]");
+  const arrows = wall?.querySelector<HTMLElement>("[data-wall-arrows]");
+  if (wall && row && fill && arrows) {
+    const [prev, next] = [...arrows.querySelectorAll<HTMLButtonElement>("[data-wall-step]")];
+    const update = () => {
+      const max = row.scrollWidth - row.clientWidth;
+      const p = max > 0 ? row.scrollLeft / max : 1;
+      fill.style.transform = `scaleX(${Math.max(0.1, (row.clientWidth + row.scrollLeft) / row.scrollWidth)})`;
+      prev.disabled = p <= 0.01;
+      next.disabled = p >= 0.99;
+    };
+    const card = () => (row.firstElementChild as HTMLElement | null)?.offsetWidth ?? 300;
+    arrows.addEventListener("click", (e) => {
+      const button = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-wall-step]");
+      if (!button) return;
+      const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      row.scrollBy({ left: Number(button.dataset.wallStep) * (card() + 20), behavior: smooth ? "smooth" : "auto" });
+    });
+    row.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    arrows.hidden = false;
+    update();
+  }
+</script>
