@@ -3,7 +3,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import BookButton from "../components/BookButton.astro";
 import { PACKS } from "../data/pricing";
 import FaqSection from "../components/FaqSection.astro";
+import RequestForm from "../components/RequestForm.astro";
+import Ticket from "../components/world/Ticket.astro";
 import { RECEPTIONIST_FAQ } from "../lib/receptionist-offer";
+import { TRADES } from "../data/trade-calls.js";
 
 import { trades, type Trade } from "../data/industries";
 interface Props { trade: Trade; }
@@ -16,16 +19,48 @@ const { trade } = Astro.props;
 // Keep acronyms like HVAC in capitals, lowercase the rest mid-sentence.
 const pack = PACKS.find((p) => p.tradeSlugs.includes(trade.slug));
 const tradeLower = trade.name === trade.name.toUpperCase() ? trade.name : trade.name.toLowerCase();
+// The four example calls from the homepage day story for this trade.
+const short = trade.slug.replace("ai-receptionist-for-", "");
+const stories = TRADES as unknown as Record<string, { calls: [string, string, string, number, string[]][] }>;
+const calls = stories[({ electricians: "electrical", "water-damage-restoration": "water-damage" } as Record<string, string>)[short] ?? short].calls;
+const faq = [
+  {
+    q: `What does the AI ask a ${tradeLower} caller?`,
+    a: `It identifies itself as AI, then asks about the job: ${trade.details.map((d) => d.charAt(0).toLowerCase() + d.slice(1)).join("; ")}. It also takes the caller's name and callback number, then books an estimate or flags the call for you.`,
+  },
+  {
+    q: "What happens with an urgent call after hours?",
+    a: "It takes the details, marks the call urgent and alerts you right away, so you decide when to call back. It does not diagnose problems or promise emergency service.",
+  },
+  ...RECEPTIONIST_FAQ,
+];
 const site = Astro.site ?? new URL("https://ojsolutions.org");
+const url = new URL("/" + trade.slug, site).href;
 const tradeJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Service",
-  name: "AI Receptionist for " + trade.name,
-  serviceType: "AI call answering and lead capture for " + tradeLower + " businesses",
-  provider: { "@id": new URL("/#organization", site).href },
-  url: new URL("/" + trade.slug, site).href,
-  areaServed: { "@type": "Country", name: "United States" },
-  description: trade.situation,
+  "@graph": [
+    {
+      "@type": "Service",
+      name: "AI Receptionist for " + trade.name,
+      serviceType: "AI call answering and lead capture for " + tradeLower + " businesses",
+      provider: { "@id": new URL("/#organization", site).href },
+      url,
+      areaServed: { "@type": "Country", name: "United States" },
+      description: trade.situation,
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/<[^>]+>/g, "") } })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: new URL("/", site).href },
+        { "@type": "ListItem", position: 2, name: "AI Receptionist", item: new URL("/ai-receptionist", site).href },
+        { "@type": "ListItem", position: 3, name: trade.name, item: url },
+      ],
+    },
+  ],
 };
 ---
 <BaseLayout
@@ -71,11 +106,29 @@ const tradeJsonLd = {
       <p class="mt-7 text-muted">Services, availability, integrations, and approvals are configured for each business. <a href="/ai-receptionist" class="link">See what's included and the price</a>.</p>
     </div>
   </section>
-  <FaqSection items={RECEPTIONIST_FAQ} />
-  <section class="bg-navy text-white">
-    <div class="container-page flex flex-wrap items-center justify-between gap-8 py-12">
-      <div><h2 class="display-2">You do the work. We get the phone.</h2><p class="text-soft mt-4">Hear it answer a call, then talk about setting it up for your business.</p></div>
-      <BookButton variant="gold" size="lg" label="Request a 15-minute conversation" />
+  <section class="border-t border-line py-16 sm:py-20" aria-labelledby="calls-title">
+    <div class="container-page">
+      <h2 id="calls-title" class="display-2">Four calls {tradeLower} businesses get</h2>
+      <p class="mt-4 max-w-2xl text-lg text-muted">How the AI handles each one. Example calls, not customer recordings.</p>
+      <ul role="list" class="mt-10 grid max-w-5xl gap-5 md:grid-cols-2">
+        {calls.map(([job, , result, booked, lines], i) => (
+          <li>
+            <Ticket
+              number={String(401 + i).padStart(4, "0")}
+              title={booked ? "New lead" : "Urgent call"}
+              fields={[
+                { label: "Job", value: job },
+                { label: "Caller", value: `"${lines[0]}"` },
+                { label: "Result", value: result },
+              ]}
+              stamp={booked ? "Booked" : "Owner alerted"}
+              class="h-full"
+            />
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
+  <FaqSection items={faq} />
+  <RequestForm line={`Pick a time to talk about setting it up for your ${tradeLower} business.`} service="receptionist" trade={trade.name} />
 </BaseLayout>

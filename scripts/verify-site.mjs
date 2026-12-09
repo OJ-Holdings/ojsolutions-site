@@ -141,9 +141,24 @@ const demo = html("demo");
 assert.match(demo, /Example conversation/);
 assert.match(demo, /tel:\+12624010826/);
 
-for (const path of routes.filter((p) => p.startsWith("ai-receptionist-for-"))) {
-  assert.match(html(path), /Example call\./, path + " lacks the example-call label");
-  assert.match(html(path), /"@type":"Service"/, path + " is missing Service schema");
+// Every trade page: real length, the four example calls, FAQ and breadcrumb
+// schema, and the request form with its trade picked.
+const tradePages = readdirSync(root).filter((f) => /^ai-receptionist-for-.+\.html$/.test(f)).map((f) => f.slice(0, -5));
+assert.equal(tradePages.length, 11, "Expected 11 trade pages");
+for (const path of tradePages) {
+  const page = html(path);
+  assert.match(page, /Example call\./, path + " lacks the example-call label");
+  for (const type of ["Service", "FAQPage", "BreadcrumbList"]) assert.match(page, new RegExp('"@type":"' + type + '"'), path + " is missing " + type + " schema");
+  assert.equal((page.match(/\sdata-ticket[\s>]/g) || []).length, 4, path + " should show four example-call tickets");
+  assert.match(page, /id="request-trade"[\s\S]*?<option value="[^"]+" selected[\s>]/, path + " request form should preselect the trade");
+  const main = page.match(/<main[\s\S]*<\/main>/)[0].replace(/<(script|style)[\s\S]*?<\/>/g, "").replace(/<[^>]+>/g, " ");
+  assert.ok(main.split(/\s+/).filter(Boolean).length >= 500, path + " has under 500 words");
+}
+
+// Files for AI assistants, built from pricing.ts.
+for (const file of ["llms.txt", "pricing.md"]) {
+  assert.ok(existsSync(join(root, file)), file + " missing");
+  assert.match(readFileSync(join(root, file), "utf8"), /\$297\/month/, file + " lacks the receptionist price");
 }
 // No page counts or announces clients, and examples are labelled "Example",
 // not "made up" or "fictional" (the legal pages keep their exact wording).
