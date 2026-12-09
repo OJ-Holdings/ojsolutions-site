@@ -25,6 +25,9 @@ for (const path of routes) html(path);
 
 const home = html("index");
 assert.match(home, /You're on the job/, "Missing approved operator-first hero");
+assert.match(home, /Big Shoulders Display/, "Display face not loaded");
+assert.match(home, /Public Sans/, "Body face not loaded");
+assert.doesNotMatch(home, /Inter Tight|Instrument Serif|JetBrains Mono|"Inter"/, "Old faces still shipped");
 assert.match(home, /tel:\+12624010826/, "Missing live demo call link");
 assert.match(home, /We run a service business too\./, "Missing operator proof section");
 assert.match(home, /href=["']\/services["']/, "Full services link missing");

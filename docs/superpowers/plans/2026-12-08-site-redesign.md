@@ -96,7 +96,7 @@ for (const file of readdirSync(root).filter((f) => f.endsWith(".html"))) {
 - Test: `scripts/verify-site.mjs`
 
 **Interfaces:**
-- Colour tokens unchanged. Produces `--font-display`, `--font-sans` (replacing `--font-heading`, `--font-serif`, `--font-mono`); `--ease-out`; utility classes `.display-hero`, `.display-section`, `.field-label`, `.rule` (1.5px navy), `.perforation` (dashed tear line).
+- Colour tokens unchanged. Keeps the token names `--font-heading` (now Big Shoulders Display) and `--font-sans` (now Public Sans) so existing classes carry over; removes `--font-serif` and `--font-mono`. Produces `--ease-out`; utility classes `.display-hero`, `.display-section`, `.field-label`, `.rule` (1.5px navy), `.perforation` (dashed tear line).
 
 - [ ] **Step 1: Write the failing test**
 
@@ -106,7 +106,7 @@ assert.doesNotMatch(home, /Inter Tight|Instrument Serif|JetBrains Mono/, "Old fa
 ```
 
 - [ ] **Step 2:** Build and verify. Expected: FAIL "Display face not loaded".
-- [ ] **Step 3:** Install the two packages, rewrite @theme with the tokens above, add size-adjusted fallback @font-face for both faces (Arial Narrow / Arial metrics), move every `font-heading` and `font-serif` usage to `font-display` or `font-sans`.
+- [ ] **Step 3:** Install the two packages, rewrite @theme with the tokens above, add size-adjusted fallback @font-face for both faces (Arial Narrow / Arial metrics), replace the serif and mono uses with the body face (tabular-nums for numbers).
 - [ ] **Step 4:** Build and verify. Expected: PASS. Lighthouse locally: no CLS from font swap.
 - [ ] **Step 5:** Commit "Design tokens: display and body faces, rule, easing".
 

@@ -18,11 +18,17 @@
   --color-muted: #4a5568;
   --color-line: #e5e7eb;
 
+  /*
+    Two faces. Big Shoulders Display: headings, condensed caps at display
+    sizes, ticket field labels. Public Sans: everything else; numbers use
+    tabular-nums. (Redesign spec 2026-12-08.)
+  */
   --font-*: initial;
-  --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "Inter Tight", "Inter Tight Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Public Sans Variable", "Public Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Big Shoulders Display Variable", "Big Shoulders Fallback", "Big Shoulders Fallback Wide", sans-serif;
+
+  /* One easing for UI motion: strong ease-out. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
   --radius-*: initial;
   --radius-sm: 4px;
@@ -37,44 +43,23 @@
 }
 
 /*
-  Fallback fonts sized to match Inter and Inter Tight, so the page doesn't
-  jump when the real fonts finish loading.
+  Fallback fonts sized to match the real faces, so the page doesn't jump
+  when they finish loading. Metrics measured in the browser on 2026-12-08.
 */
 @font-face {
-  font-family: "Inter Fallback";
+  font-family: "Public Sans Fallback";
   src: local("Arial"), local("ArialMT");
-  font-weight: 100 500;
-  size-adjust: 107.41%;
-  ascent-override: 90.21%;
-  descent-override: 22.53%;
-  line-gap-override: 0%;
+  size-adjust: 103.8%;
 }
 @font-face {
-  font-family: "Inter Fallback";
+  font-family: "Big Shoulders Fallback";
+  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold"), local("Arial Narrow");
+  size-adjust: 81.3%;
+}
+@font-face {
+  font-family: "Big Shoulders Fallback Wide";
   src: local("Arial Bold"), local("Arial-BoldMT");
-  font-weight: 600 900;
-  size-adjust: 102.01%;
-  ascent-override: 94.99%;
-  descent-override: 23.72%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Inter Tight Fallback";
-  src: local("Arial"), local("ArialMT");
-  font-weight: 100 600;
-  size-adjust: 112.8%;
-  ascent-override: 85.81%;
-  descent-override: 22.25%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Inter Tight Fallback";
-  src: local("Arial Bold"), local("Arial-BoldMT");
-  font-weight: 700 900;
-  size-adjust: 108.99%;
-  ascent-override: 88.81%;
-  descent-override: 23.03%;
-  line-gap-override: 0%;
+  size-adjust: 66.7%;
 }
 
 @layer base {
@@ -155,34 +140,29 @@
     border-color: color-mix(in srgb, var(--color-white) 16%, var(--color-navy));
   }
 
-  /* Display type for section and page headings. */
+  /* Display type: condensed caps for page and section headings. */
   .display-1 {
-    @apply font-heading font-bold tracking-tight;
-    font-size: clamp(2.25rem, 1.4rem + 4.2vw, 4.5rem);
-    line-height: 1.04;
-    letter-spacing: -0.03em;
+    @apply font-heading uppercase;
+    font-weight: 800;
+    font-size: clamp(2.75rem, 1.5rem + 5vw, 6rem);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
   }
   .display-2 {
-    @apply font-heading font-bold;
-    font-size: clamp(1.875rem, 1.35rem + 2.4vw, 3.25rem);
-    line-height: 1.08;
-    letter-spacing: -0.025em;
+    @apply font-heading uppercase;
+    font-weight: 800;
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+    line-height: 0.95;
+    letter-spacing: -0.005em;
   }
 
-  /* Commercial-matched serif highlight; decorative only, never a body font. */
-  .accent-serif {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.025em;
-  }
-  /* Small numbered editorial labels match the brand's mono captions. */
-  .label-mono {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.075em;
-    line-height: 1.6;
+  /* Work-order ticket field labels. */
+  .field-label {
+    @apply font-heading uppercase;
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
   }
 
   /* Gold underline used to mark the key words in a headline. */
