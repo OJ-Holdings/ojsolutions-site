@@ -134,14 +134,12 @@ export const GA4_ID: string = "";
 
 /* ---------- Social links ---------- */
 
-// Remove a link (set it to "") to hide it.
-// All three are off for now: the Instagram and TikTok profiles don't exist
-// and the YouTube channel has no videos. The old links were
-// youtube.com/@ojsolutionshq, instagram.com/ojsolutionshq, tiktok.com/@ojsolutionshq.
-export const SOCIAL_LINKS: { youtube: string; instagram: string; tiktok: string } = {
+// Remove a link (set it to "") to hide it. All four profiles are @ojsolutionshq.
+export const SOCIAL_LINKS: { youtube: string; instagram: string; tiktok: string; facebook: string } = {
   youtube: "https://www.youtube.com/@ojsolutionshq",
   instagram: "https://www.instagram.com/ojsolutionshq/",
   tiktok: "https://www.tiktok.com/@ojsolutionshq",
+  facebook: "https://www.facebook.com/ojsolutionshq",
 };
 
 /* ---------- Types (no need to edit) ---------- */
