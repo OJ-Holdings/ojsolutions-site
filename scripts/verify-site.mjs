@@ -105,6 +105,14 @@ for (const event of ["demo_call_tap","book_request_submit","demo_audio_play","de
 const baseSource = readFileSync(new URL("../src/pages/book.astro", import.meta.url), "utf8");
 assert.match(baseSource, /ojTrack\?\.\("book_request_submit"/, "Successful form submissions must emit book_request_submit.");
 
+// The work-order pieces render filled without JavaScript, and their
+// preview page stays out of search.
+const world = html("preview/world");
+assert.match(world, /data-ticket[\s\S]*?data-field[\s\S]*?data-stamp/, "Ticket primitive missing parts");
+assert.match(world, /data-estimate-sheet[\s\S]*?data-estimate-line/, "Estimate sheet missing lines");
+assert.match(world, /name="robots" content="noindex"/, "Preview page must not be indexed");
+assert.doesNotMatch(readFileSync(join(root, "sitemap-0.xml"), "utf8"), /\/preview\//, "Preview page is in the sitemap");
+
 const demo = html("demo");
 assert.match(demo, /Example conversation/);
 assert.match(demo, /tel:\+12624010826/);

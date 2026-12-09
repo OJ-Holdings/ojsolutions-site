@@ -21,7 +21,8 @@ export default defineConfig({
   },
   // No Astro toolbar floating over the page while you preview locally.
   devToolbar: { enabled: false },
-  integrations: [sitemap()],
+  // Review pages under /preview stay out of the sitemap (they are noindex).
+  integrations: [sitemap({ filter: (page) => !page.includes("/preview/") })],
   vite: {
     plugins: [tailwindcss()],
   },

@@ -204,4 +204,108 @@
   .on-navy .link {
     @apply text-white hover:decoration-white;
   }
+
+  /*
+    Work orders (Ticket.astro, EstimateSheet.astro): white paper, one 1.5px
+    navy rule, dashed tear lines between rows, a gold stamp with navy text.
+  */
+  .ticket {
+    @apply rounded-sm bg-white text-navy;
+    position: relative;
+    border: 1.5px solid var(--color-navy);
+    padding: 1rem 1.125rem 1.125rem;
+  }
+  .ticket-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1.5px solid var(--color-navy);
+  }
+  .ticket-head .field-label {
+    font-size: 1.125rem;
+  }
+  .ticket-no {
+    @apply text-sm font-semibold text-muted;
+    font-variant-numeric: tabular-nums;
+  }
+  .ticket-row {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, 30%) 1fr;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.55rem 0;
+    border-bottom: 1px dashed color-mix(in srgb, var(--color-navy) 35%, var(--color-white));
+  }
+  .ticket-row dt {
+    @apply text-muted;
+  }
+  .ticket-row dd {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    transition-property: opacity, transform;
+    transition-duration: 220ms;
+    transition-timing-function: var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+  .stamp {
+    @apply font-heading bg-gold text-navy uppercase;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    display: inline-block;
+    margin-top: 0.9rem;
+    padding: 0.3rem 0.7rem;
+    font-size: 1.25rem;
+    border: 1.5px solid var(--color-navy);
+    transform: rotate(-4deg);
+    transition-property: opacity, transform;
+    transition-duration: 160ms;
+    transition-timing-function: var(--ease-out);
+    transition-delay: calc(var(--n, 0) * 60ms + 220ms);
+  }
+  .ticket[data-armed] .ticket-row dd {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+  .ticket[data-armed] .stamp {
+    opacity: 0;
+    transform: rotate(-4deg) scale(1.12);
+  }
+  .ticket-cap {
+    @apply mt-3 text-sm text-muted;
+  }
+
+  .estimate-lines > li + li {
+    border-top: 1px dashed color-mix(in srgb, var(--color-navy) 35%, var(--color-white));
+  }
+  .estimate-line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.7rem 0 0.2rem;
+  }
+  .estimate-item {
+    font-weight: 600;
+  }
+  .estimate-dots {
+    flex: 1 1 1.5rem;
+    min-width: 1.5rem;
+    border-bottom: 2px dotted color-mix(in srgb, var(--color-navy) 45%, var(--color-white));
+    transform: translateY(-0.3em);
+  }
+  .estimate-price {
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .estimate-note {
+    @apply pb-2 text-sm text-muted;
+  }
+  .estimate-terms {
+    @apply mt-3 border-t pt-3 text-sm text-muted;
+    border-top-width: 1.5px;
+    border-color: var(--color-navy);
+  }
 }
