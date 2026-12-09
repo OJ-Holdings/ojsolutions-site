@@ -4,7 +4,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
 import BookButton from "../components/BookButton.astro";
-import { ADDONS, FOUNDING, PACKAGES, PACKS, TERMS } from "../data/pricing";
+import { ADDONS, PACKAGES, PACKS, TERMS } from "../data/pricing";
 
 const tierName = Object.fromEntries(PACKAGES.map((p) => [p.key, p.name]));
 const packagesHref = "/book?service=packages";
@@ -21,18 +21,6 @@ const auditHref = "/book?service=audit";
       <p class="text-soft mt-6 max-w-2xl text-xl">
         Three packages that work for any business that books by phone. Month to month except the website monthly plan, and you can add what you need.
       </p>
-
-      <div class="rule-soft mt-10 grid gap-5 rounded-lg border p-5 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-8 sm:p-6">
-        <div class="flex gap-2" role="img" aria-label={`${FOUNDING.open} of ${FOUNDING.spots} founding spots open`}>
-          {Array.from({ length: FOUNDING.spots }).map((_, i) => (
-            <span class:list={["block size-10 rounded-md border-2 border-gold sm:size-12", i < FOUNDING.open && "bg-gold"]}></span>
-          ))}
-        </div>
-        <div>
-          <p class="font-heading text-xl font-bold">{FOUNDING.offer}</p>
-          <p class="text-soft mt-1">{FOUNDING.ask} {FOUNDING.open} of {FOUNDING.spots} spots open.</p>
-        </div>
-      </div>
     </div>
   </section>
 

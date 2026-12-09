@@ -1,7 +1,7 @@
 // Build-output smoke checks for the standalone OJ Solutions website.
 // Run after `npm run build`; no external service or customer data is required.
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -103,13 +103,21 @@ const baseSource = readFileSync(new URL("../src/pages/book.astro", import.meta.u
 assert.match(baseSource, /ojTrack\?\.\("book_request_submit"/, "Successful form submissions must emit book_request_submit.");
 
 const demo = html("demo");
-assert.match(demo, /fictional/i);
-assert.match(demo, /separate fictional illustration/i);
+assert.match(demo, /Example conversation/);
 assert.match(demo, /tel:\+12624010826/);
 
 for (const path of routes.filter((p) => p.startsWith("ai-receptionist-for-"))) {
-  assert.match(html(path), /Fictional example only/i, path + " lacks fictional-proof disclaimer");
+  assert.match(html(path), /Example call\./, path + " lacks the example-call label");
   assert.match(html(path), /"@type":"Service"/, path + " is missing Service schema");
+}
+// No page counts or announces clients, and examples are labelled "Example",
+// not "made up" or "fictional" (the legal pages keep their exact wording).
+for (const file of readdirSync(root).filter((f) => f.endsWith(".html"))) {
+  const page = readFileSync(join(root, file), "utf8");
+  assert.doesNotMatch(page, /founding|spots? open|first (3|three) clients/i, file + " announces a client count");
+  if (!/^(calls-and-data|privacy|terms)\.html$/.test(file)) {
+    assert.doesNotMatch(page, /made.?up|fictional/i, file + " uses the old example disclaimer");
+  }
 }
 const output = routes.map(p => html(p)).join("\n");
 assert.doesNotMatch(output, /SUPABASE_SERVICE_ROLE_KEY/, "Possible secret name accidentally exposed");
