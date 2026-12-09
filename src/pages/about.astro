@@ -5,6 +5,8 @@ import OperatorReviews from "../components/home/OperatorReviews.astro";
 import { Image } from "astro:assets";
 import after from "../assets/photos/exterior-house-wash-after.jpg";
 import siding from "../assets/photos/exterior-siding-before-after.jpg";
+import PhotoBand from "../components/PhotoBand.astro";
+import crewWindows from "../assets/photos/crew-commercial-windows.jpg";
 ---
 <BaseLayout title="About OJ Solutions | Built by Business Owners" description="Meet Jacob and Oscar, the founders of OJ Solutions. We run OJ Exterior Care, an exterior cleaning business, and built our tools on our own business first.">
   <section class="on-navy">
@@ -35,6 +37,12 @@ import siding from "../assets/photos/exterior-siding-before-after.jpg";
       </article>
     </div>
   </section>
+  <PhotoBand
+    image={crewWindows}
+    alt="An OJ Exterior Care crew member in a company quarter-zip cleaning commercial windows with a water-fed pole"
+    caption="Commercial windows, by our own crew."
+    focus="object-[30%_40%]"
+  />
   <section class="container-page grid gap-10 py-16 md:grid-cols-[1fr_1fr] md:items-center">
     <figure>
       <Image src={siding} alt="Before and after of cleaned vinyl siding by OJ Exterior Care" widths={[480,760,1100]} sizes="(min-width:768px) 48vw, 100vw" class="w-full rounded-lg" loading="lazy"/>

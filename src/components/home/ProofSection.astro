@@ -7,6 +7,15 @@ import { Image } from "astro:assets";
 import { EXTERIOR_CARE_REVIEWS as reviews } from "../../data/reviews";
 import stepsBefore from "../../assets/photos/exterior-steps-before.jpg";
 import stepsAfter from "../../assets/photos/exterior-steps-after.jpg";
+import windowBrush from "../../assets/photos/crew-window-brush.jpg";
+import houseWash from "../../assets/photos/crew-house-wash-garage.jpg";
+import deckWash from "../../assets/photos/crew-deck-wash.jpg";
+
+const field = [
+  { src: windowBrush, alt: "A water-fed brush scrubbing a house window" },
+  { src: houseWash, alt: "An OJ Exterior Care crew member soft washing vinyl siding above a garage" },
+  { src: deckWash, alt: "An OJ Exterior Care crew member rinsing a composite deck" },
+];
 
 ---
 
@@ -65,6 +74,16 @@ import stepsAfter from "../../assets/photos/exterior-steps-after.jpg";
           </span>
         </div>
         <figcaption class="mt-4 text-sm text-muted">Front steps cleaned by OJ Exterior Care. Drag the handle to compare.</figcaption>
+      </figure>
+      <figure class="mt-8">
+        <ul role="list" class="grid grid-cols-3 gap-2 sm:gap-5">
+          {field.map((p) => (
+            <li>
+              <Image src={p.src} alt={p.alt} widths={[240, 480, 720]} width={480} sizes="(min-width: 72rem) 22rem, 31vw" class="aspect-[3/4] w-full rounded-sm border-[1.5px] border-navy object-cover" loading="lazy" decoding="async" />
+            </li>
+          ))}
+        </ul>
+        <figcaption class="mt-4 text-sm text-muted">OJ Exterior Care on the job: windows, a house wash and a deck.</figcaption>
       </figure>
     </div>
 
