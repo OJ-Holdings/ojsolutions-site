@@ -5,7 +5,7 @@
 // [LEGAL: REVIEW]: Confirm jurisdiction-specific recording disclosures, consent, and retention terms before relying on this template.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import LegalContact from "../components/LegalContact.astro";
-import { BUSINESS_NAME, EMAIL, LEGAL_ENTITY, PHONE } from "../config";
+import { BUSINESS_NAME, EMAIL, GA4_ID, LEGAL_ENTITY, PHONE } from "../config";
 import { filled } from "../lib/site";
 
 const LAST_UPDATED = "October 25, 2026";
@@ -42,6 +42,13 @@ const hasContact = filled(EMAIL) || filled(PHONE);
             <strong>Basic technical information.</strong> Like most websites, our hosting provider may log basic details
             such as your IP address, browser type, and the pages you visit, to keep the site running and secure.
           </li>
+          {filled(GA4_ID) && (
+            <li>
+              <strong>Analytics.</strong> We use Google Analytics to count visits and see which pages and buttons get
+              used. It sets cookies and receives your IP address and browser details. We never send it your name, contact
+              details, or what you type into a form.
+            </li>
+          )}
           <li>
             <strong>Consultation requests.</strong> Our 15-minute request form collects your preferred date
             and time, name and email, and any optional phone, business name, service, and message. This is stored in the

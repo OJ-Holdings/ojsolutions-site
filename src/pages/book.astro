@@ -14,7 +14,6 @@ const email = filled(EMAIL) ? EMAIL.trim() : "";
 >
   <section class="on-navy" aria-labelledby="booking-title">
     <div class="container-page pt-12 pb-12 sm:pt-16 sm:pb-16">
-      <p class="mb-3 text-sm font-bold tracking-widest text-gold uppercase">OJ Solutions / Book a call</p>
       <h1 class="display-1" id="booking-title">Pick a time. Let's talk.</h1>
       <p class="text-soft mt-5 max-w-2xl text-lg sm:text-xl">
         Pick a 15-minute time, tell us about your business, and send your request.
@@ -91,7 +90,7 @@ const email = filled(EMAIL) ? EMAIL.trim() : "";
               <option value="General consultation">Something else</option>
             </select>
           </div>
-          <div id="receptionist-offer-summary" class="mt-2 rounded-lg border border-line bg-white p-4">
+          <div id="receptionist-offer-summary" class="mt-2 border-y border-line py-3">
             <p class="font-heading text-lg font-bold">AI Receptionist: {money(PRICING.receptionist.monthly)}/month</p>
             <p class="mt-1 text-sm text-muted">Plus a {money(PRICING.receptionist.setup)} one-time setup.</p>
           </div>
