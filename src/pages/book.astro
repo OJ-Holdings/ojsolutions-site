@@ -3,9 +3,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { EMAIL } from "../config";
 import { filled } from "../lib/site";
 import { PRICING, money } from "../data/pricing";
+import { REQUEST_SUBMIT_URL } from "../scripts/request";
 
 const email = filled(EMAIL) ? EMAIL.trim() : "";
-const submitUrl = "https://vgckpcktsfuithqggknd.supabase.co/functions/v1/oj-solutions-consultations";
 ---
 <BaseLayout
   title="Request a 15-Minute Consultation | OJ Solutions"
@@ -44,7 +44,7 @@ const submitUrl = "https://vgckpcktsfuithqggknd.supabase.co/functions/v1/oj-solu
         <p class="book-eyebrow">02 / YOUR DETAILS</p>
         <h2 class="font-heading text-3xl font-bold">Tell us a little about your business.</h2>
         <p class="mt-3 text-muted">We'll only use these details to respond to your consultation request.</p>
-        <form id="consultation-form" data-submit-url={submitUrl} class="mt-7 space-y-5" novalidate>
+        <form id="consultation-form" data-submit-url={REQUEST_SUBMIT_URL} class="mt-7 space-y-5" novalidate>
           <div class="form-hidden" aria-hidden="true">
             <label for="booking-website">Leave this field blank</label>
             <input type="text" id="booking-website" name="website" tabindex="-1" autocomplete="off"/>
@@ -111,6 +111,7 @@ const submitUrl = "https://vgckpcktsfuithqggknd.supabase.co/functions/v1/oj-solu
   </section>
 
   <script>
+    import { centralDate, shift, weekday, shortTime, SLOTS, submitRequest } from "../scripts/request";
     const dateInput = document.querySelector<HTMLInputElement>("#booking-date");
     const slotsEl = document.querySelector<HTMLElement>("#time-slots");
     const form = document.querySelector<HTMLFormElement>("#consultation-form");
@@ -120,24 +121,6 @@ const submitUrl = "https://vgckpcktsfuithqggknd.supabase.co/functions/v1/oj-solu
     const sendButton = document.querySelector<HTMLButtonElement>("#submit-request");
     const receptionistOffer = document.querySelector<HTMLElement>("#receptionist-offer-summary");
     let time = "";
-    const centralDate = () => {
-      const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
-      const part = (type: string) => parts.find(item => item.type === type)?.value || "";
-      return part("year") + "-" + part("month") + "-" + part("day");
-    };
-    const shift = (iso: string, offset: number) => {
-      const dt = new Date(iso + "T12:00:00Z");
-      dt.setUTCDate(dt.getUTCDate() + offset);
-      return dt.toISOString().slice(0, 10);
-    };
-    const weekday = (iso: string) => {
-      const day = new Date(iso + "T12:00:00Z").getUTCDay();
-      return day >= 1 && day <= 5;
-    };
-    const shortTime = (value: string) => {
-      const [hh, mm] = value.split(":").map(Number);
-      return ((hh % 12) || 12) + ":" + String(mm).padStart(2, "0") + (hh < 12 ? " AM" : " PM");
-    };
     function setFeedback(message: string, isError = false) {
       if (!feedback) return;
       feedback.textContent = message;
@@ -159,8 +142,7 @@ const submitUrl = "https://vgckpcktsfuithqggknd.supabase.co/functions/v1/oj-solu
       } else if (!weekday(dateInput.value)) {
         slotsEl.textContent = "Please choose Monday through Friday.";
       } else {
-        for (let hour = 9; hour <= 16; hour++) for (let minute = 0; minute < 60; minute += 15) {
-          const value = String(hour).padStart(2, "0") + ":" + String(minute).padStart(2, "0");
+        for (const value of SLOTS) {
           const button = document.createElement("button");
           button.type = "button";
           button.className = "slot-button";
@@ -212,14 +194,6 @@ const submitUrl = "https://vgckpcktsfuithqggknd.supabase.co/functions/v1/oj-solu
         website: String(data.get("website") || ""), date: dateInput.value, time,
         smsConsent: data.get("smsConsent") === "yes",
       };
-      // The consultation function only accepts these five services. Any other
-      // choice (a package, the audit, the smaller services) goes in as a general
-      // consultation with the real choice at the start of the notes.
-      const chosen = payload.service;
-      if (!["AI receptionist", "Websites", "Commercials", "Automation", "General consultation"].includes(chosen)) {
-        payload.service = "General consultation";
-        payload.notes = ("Interested in: " + chosen + ". " + payload.notes).slice(0, 1000);
-      }
       if (payload.smsConsent && payload.phone.replace(/\D/g, "").length < 10) {
         setFeedback("Enter a phone number if you choose to receive text messages.", true);
         sendButton.disabled = false;
@@ -227,26 +201,10 @@ const submitUrl = "https://vgckpcktsfuithqggknd.supabase.co/functions/v1/oj-solu
         document.querySelector<HTMLInputElement>("#booking-phone")?.focus();
         return;
       }
-      // Do not send production leads or consent records from branch previews.
-      if (!["ojsolutions.org", "www.ojsolutions.org"].includes(window.location.hostname)) {
-        setFeedback("Preview mode: no booking request was sent. Please use ojsolutions.org/book to request a real consultation.", false);
-        sendButton.disabled = false;
-        sendButton.textContent = "Request this 15-minute call ↗";
-        return;
-      }
-      try {
-        const controller = new AbortController();
-        const timeout = window.setTimeout(() => controller.abort(), 15000);
-        let response: Response;
-        try {
-          response = await fetch(form.dataset.submitUrl || "", {
-            method: "POST", headers: { "content-type": "application/json" },
-            body: JSON.stringify(payload), signal: controller.signal,
-          });
-        } finally { window.clearTimeout(timeout); }
-        const result = await response.json().catch(() => ({})) as { message?: string; error?: string; ok?: boolean };
-        if (!response.ok || !result.ok) throw new Error(result.error || "We couldn't save your request.");
+      const result = await submitRequest(payload);
+      if (result.ok) {
         const w = window as typeof window & { ojTrack?: (event: string, details?: Record<string, string>) => void };
+        const chosen = payload.service;
         const selectedService = chosen === "AI receptionist" ? "receptionist" : chosen === "Websites" ? "website" : chosen === "Commercials" ? "commercial" : chosen === "Packages" ? "packages" : chosen === "Free missed-call audit" ? "audit" : "other";
         w.ojTrack?.("book_request_submit", { service: selectedService });
         setFeedback("Request received for " + dateInput.value + " at " + shortTime(time) + " Central. This is not yet confirmed; OJ Solutions will contact you.", false);
@@ -255,9 +213,8 @@ const submitUrl = "https://vgckpcktsfuithqggknd.supabase.co/functions/v1/oj-solu
         drawSlots();
         sendButton.textContent = "Request received";
         return;
-      } catch (error) {
-        setFeedback(error instanceof Error ? error.message : "Could not send the request. Please email us.", true);
       }
+      setFeedback(result.error, !result.preview);
       sendButton.disabled = false;
       sendButton.textContent = "Request this 15-minute call ↗";
     });

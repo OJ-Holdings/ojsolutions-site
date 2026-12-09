@@ -1,75 +1,33 @@
 ---
-// One proof section: our own service business. The commercial we made for
-// OJ Exterior Care, a before/after of our own work, and Google reviews of
-// OJ Exterior Care. Never present any of it as OJ Solutions client results.
+// Proof from our own crew: a before/after of OJ Exterior Care work and
+// Google reviews of OJ Exterior Care, the founders' own company. (Its ad now
+// plays in the Video ads ticket.) Never present any of it as OJ Solutions
+// client results.
 import { Image } from "astro:assets";
-import { mediaAvailable } from "../../lib/media";
 import { EXTERIOR_CARE_REVIEWS as reviews } from "../../data/reviews";
 import stepsBefore from "../../assets/photos/exterior-steps-before.jpg";
 import stepsAfter from "../../assets/photos/exterior-steps-after.jpg";
 
-const modernVideo = mediaAvailable("/media/OJ_Solutions_Commercial_v2_hero30.mp4")
-  && mediaAvailable("/media/commercial-hero-poster.webp");
-const video = modernVideo ? "/media/OJ_Solutions_Commercial_v2_hero30.mp4" : "/media/commercial-30.mp4";
-const poster = modernVideo ? "/media/commercial-hero-poster.webp" : "/media/commercial-30-poster.webp";
-const caption = mediaAvailable("/media/commercial-hero.vtt")
-  ? "/media/commercial-hero.vtt"
-  : mediaAvailable("/media/commercial-30.vtt") && !modernVideo ? "/media/commercial-30.vtt" : "";
 ---
 
 <section id="proof" class="on-navy py-16 sm:py-24" aria-labelledby="proof-title">
   <div class="container-page">
     <div class="max-w-3xl">
-      <p class="text-sm font-bold tracking-widest text-gold uppercase">OJ Exterior Care</p>
-      <h2 id="proof-title" class="display-2 mt-4">We run a service business too.</h2>
+      <h2 id="proof-title" class="display-2">From our own crew.</h2>
       <p class="text-soft mt-5 max-w-2xl text-lg sm:text-xl">
-        Before OJ Solutions there was OJ Exterior Care, our exterior cleaning company. We made its website and its
+        We run a service business too. Before OJ Solutions there was OJ Exterior Care, our exterior cleaning company. We made its website and its
         commercial ourselves, so we know what a trade business needs to get found and booked.
       </p>
     </div>
 
-    <div class="mt-10 grid gap-8 sm:mt-14 lg:grid-cols-[20rem_minmax(0,1fr)] lg:gap-10">
-      <figure class="mx-auto w-full max-w-[20rem]">
-        <div class="relative aspect-[9/16] overflow-hidden rounded-lg border border-white/25 bg-navy" data-featured-commercial>
-          <video
-            data-featured-video
-            class="absolute inset-0 size-full object-cover"
-            width="720"
-            height="1280"
-            poster={poster}
-            muted
-            loop
-            playsinline
-            preload="none"
-            aria-label="Our own commercial, shot on real OJ Exterior Care jobs"
-            aria-describedby="commercial-description"
-          >
-            <source data-video-src={video} type="video/mp4" />
-            {caption && <track kind="captions" src={caption} srclang="en" label="English captions" />}
-            Your browser does not support embedded video.
-          </video>
-          <button
-            type="button"
-            data-play-sound
-            class="absolute bottom-4 left-1/2 inline-flex min-h-12 -translate-x-1/2 items-center justify-center rounded-lg bg-gold px-4 text-sm font-bold whitespace-nowrap text-navy focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            <span aria-hidden="true" class="mr-2">▶</span>Play with sound
-          </button>
-        </div>
-        <figcaption class="text-soft mt-4 text-sm">Our own commercial, shot on real OJ Exterior Care jobs.</figcaption>
-        <p id="commercial-description" class="sr-only">
-          The commercial shows the founders' own exterior cleaning business, OJ Exterior Care, at work, and our AI
-          receptionist answering a call for it.
-        </p>
-      </figure>
-
+    <div class="mt-10 sm:mt-14">
       <figure class="flex min-w-0 flex-col">
-        <div class="photo-compare relative h-[22rem] overflow-hidden rounded-lg border border-white/25 sm:h-[28rem] lg:h-auto lg:flex-1" data-compare style="--split: 50%">
+        <div class="photo-compare relative h-[22rem] overflow-hidden rounded-sm border-[1.5px] border-white/40 sm:h-[30rem] lg:h-[36rem]" data-compare style="--split: 50%">
           <Image
             src={stepsAfter}
             alt="Concrete front steps with white railings after cleaning"
             widths={[640, 960, 1280]}
-            sizes="(min-width: 1024px) 760px, 100vw"
+            sizes="(min-width: 1280px) 1216px, 100vw"
             class="compare-photo"
             loading="lazy"
             decoding="async"
@@ -79,7 +37,7 @@ const caption = mediaAvailable("/media/commercial-hero.vtt")
               src={stepsBefore}
               alt=""
               widths={[640, 960, 1280]}
-              sizes="(min-width: 1024px) 760px, 100vw"
+              sizes="(min-width: 1280px) 1216px, 100vw"
               class="compare-photo"
               loading="lazy"
               decoding="async"
@@ -128,7 +86,7 @@ const caption = mediaAvailable("/media/commercial-hero.vtt")
       {
         reviews.quotes.map((review) => (
           <li>
-            <figure class="rule-soft flex h-full flex-col rounded-lg border p-6">
+            <figure class="rule-soft flex h-full flex-col border-t pt-6">
               <p class="text-gold" aria-label="Five stars">★★★★★</p>
               <blockquote class="mt-3 flex-1 text-lg leading-relaxed">“{review.quote}”</blockquote>
               <figcaption class="text-soft mt-5 text-sm">{review.author} · Google review of OJ Exterior Care</figcaption>
@@ -217,9 +175,6 @@ const caption = mediaAvailable("/media/commercial-hero.vtt")
     outline: 3px solid var(--color-gold);
     outline-offset: 4px;
   }
-  [data-play-sound][hidden] {
-    display: none;
-  }
 </style>
 
 <script>
@@ -236,53 +191,5 @@ const caption = mediaAvailable("/media/commercial-hero.vtt")
     };
     range.addEventListener("input", update);
     update();
-  }
-
-  // Commercial: no MP4 download until needed. Muted preview only on desktop
-  // with motion allowed; sound only when the visitor presses play.
-  const wrapper = document.querySelector<HTMLElement>("[data-featured-commercial]");
-  const video = wrapper?.querySelector<HTMLVideoElement>("[data-featured-video]");
-  const soundButton = wrapper?.querySelector<HTMLButtonElement>("[data-play-sound]");
-  if (video && soundButton && wrapper) {
-    let userStarted = false;
-    const loadOnDemand = () => {
-      const source = video.querySelector<HTMLSourceElement>("source[data-video-src]");
-      if (source?.dataset.videoSrc) {
-        source.src = source.dataset.videoSrc;
-        delete source.dataset.videoSrc;
-        video.load();
-      }
-    };
-    soundButton.addEventListener("click", () => {
-      loadOnDemand();
-      userStarted = true;
-      video.muted = false;
-      video.loop = false;
-      video.controls = true;
-      video.currentTime = 0;
-      soundButton.hidden = true;
-      video.play().catch(() => {
-        soundButton.hidden = false;
-      });
-    });
-    const canPreview =
-      window.matchMedia("(min-width: 768px)").matches &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-      !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData &&
-      "IntersectionObserver" in window;
-    if (canPreview) {
-      new IntersectionObserver(
-        (entries) => {
-          if (userStarted) return;
-          if (entries.some((entry) => entry.isIntersecting)) {
-            loadOnDemand();
-            video.play().catch(() => {});
-          } else {
-            video.pause();
-          }
-        },
-        { threshold: 0.25 },
-      ).observe(wrapper);
-    }
   }
 </script>

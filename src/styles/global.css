@@ -206,6 +206,13 @@
   .on-navy .link {
     @apply text-white hover:decoration-white;
   }
+  /* A ticket is white paper, even on a navy section. */
+  .on-navy .ticket .link {
+    @apply text-navy hover:decoration-navy;
+  }
+  .on-navy .ticket :focus-visible {
+    outline-color: var(--color-navy);
+  }
 
   /*
     Work orders (Ticket.astro, EstimateSheet.astro): white paper, one 1.5px
