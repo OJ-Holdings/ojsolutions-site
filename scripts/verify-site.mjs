@@ -116,7 +116,7 @@ const commercials = html("commercials");
 assert.match(commercials, /Watch your clips become an ad/, "Clips-to-ad timeline missing");
 assert.match(commercials, /data-suite\b/, "Clips-to-ad timeline markup missing");
 assert.match(commercials, /data-monitor\b/, "Editing-monitor players missing");
-assert.match(commercials, /Got clips\? Let(?:'|&#39;|&apos;)s make an ad\./, "Video ads final call to action missing");
+assert.match(commercials, /Got clips\? (?:<span[^>]*>)?Let(?:'|&#39;|&apos;)s make an ad\./, "Video ads final call to action missing");
 assert.doesNotMatch(commercials, /\bwe film\b|plan, film|shot list|on camera/i, "Video ads copy implies we film on location");
 
 // First-party measurement hooks have a stable privacy-safe event contract.

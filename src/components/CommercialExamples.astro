@@ -22,7 +22,7 @@ const hasSlot = Astro.slots.has("default");
   (ids.length > 0 || hasSlot) && (
     <>
       <Section id="our-work" labelledby="our-work-title" tone={tone}>
-        <SectionHeading id="our-work-title" title="Our work" tone={tone} />
+        <SectionHeading id="our-work-title" title="Our" accent="work." tone={tone} />
         {hasSlot && <div class="mt-10"><slot /></div>}
         {ids.length > 0 && <ul role="list" class="mt-10 grid gap-6 sm:grid-cols-2">
           {ids.map((id, i) => (

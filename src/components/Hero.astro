@@ -1,11 +1,10 @@
 ---
-// Top of every service page: a navy band with the service name, headline,
+// Top of every service page: a navy band with the headline,
 // subhead, and the Book a call button. An optional "aside" slot puts proof
 // (a player, a video, a screenshot) beside the copy on wide screens and
 // right under the button on phones.
 import BookButton from "./BookButton.astro";
 import CallButton from "./CallButton.astro";
-import Icon, { type IconName } from "./Icon.astro";
 import type { BookingKey } from "../lib/site";
 
 interface Props {
@@ -13,24 +12,17 @@ interface Props {
   /** Part of the title to underline in gold. Keep it short: it never wraps. */
   highlight?: string;
   subhead: string;
-  /** The service name, shown with its icon above the headline. */
-  eyebrow?: string;
   service?: BookingKey;
   /** Lead with the live AI demo line; Book a call becomes the outlined secondary. */
   callFirst?: boolean;
 }
 
-const { title, highlight, subhead, eyebrow, service, callFirst = false } = Astro.props;
+const { title, highlight, subhead, service, callFirst = false } = Astro.props;
 const at = highlight ? title.lastIndexOf(highlight) : -1;
 const before = at >= 0 ? title.slice(0, at) : title;
 const marked = at >= 0 ? highlight : "";
 const after = at >= 0 ? title.slice(at + (highlight?.length ?? 0)) : "";
-const icons: Record<BookingKey, IconName> = {
-  receptionist: "phone", website: "browser", commercial: "camera",
-  "google-profile": "search", reviews: "star", "quote-calculator": "chart",
-  "website-chat": "message", "email-campaigns": "mail", "brand-kit": "palette",
-};
-const icon = icons[service ?? "receptionist"];
+
 const hasAside = Astro.slots.has("aside");
 ---
 
@@ -42,17 +34,7 @@ const hasAside = Astro.slots.has("aside");
     ]}
   >
     <div class="max-w-3xl">
-      {
-        eyebrow && (
-          <p class="flex items-center gap-2.5 font-heading text-base font-bold">
-            <span class="flex size-8 items-center justify-center rounded-md bg-gold text-navy" aria-hidden="true">
-              <Icon name={icon} class="size-[1.125rem]" />
-            </span>
-            {eyebrow}
-          </p>
-        )
-      }
-      <h1 id="page-title" class:list={["display-1", eyebrow && "mt-5 sm:mt-7"]}>
+      <h1 id="page-title" class="display-1">
         {before}{marked && <span class="mark-gold whitespace-nowrap">{marked}</span>}{after}
       </h1>
       <p class="text-soft mt-5 max-w-2xl text-lg sm:mt-7 sm:text-xl">{subhead}</p>

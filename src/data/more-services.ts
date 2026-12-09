@@ -13,7 +13,6 @@ export interface MoreService {
   /** Browser tab and search result title */
   title: string;
   description: string;
-  eyebrow: string;
   heading: string;
   /** Short part of the heading to underline in gold. It never wraps. */
   highlight: string;
@@ -42,7 +41,6 @@ export const MORE: Record<MoreServiceKey, MoreService> = {
     key: "google-profile",
     title: "Google Business Profile Setup | OJ Solutions",
     description: "We fill in every part of your Google Business Profile: services, photos, hours, questions and a review link, so you look open and busy when people search.",
-    eyebrow: "Google profile",
     heading: "When people search, your Google profile is the first thing they see.",
     highlight: "first thing they see.",
     subhead: "We fill in every part of your Google Business Profile, add your real job photos and a review link, and make it look like a business that's open and busy.",
@@ -74,7 +72,6 @@ export const MORE: Record<MoreServiceKey, MoreService> = {
     key: "reviews",
     title: "Get More Google Reviews | OJ Solutions",
     description: "A short review link, printable QR cards and an email after every finished job, so more of your happy customers actually leave a review.",
-    eyebrow: "Reviews",
     heading: "Happy customers don't leave reviews unless you ask.",
     highlight: "unless you ask.",
     subhead: "We make asking easy: a short review link, QR cards to hand out, and an email after every finished job. Every customer gets the same request, plus a direct way to reach you if something went wrong.",
@@ -106,7 +103,6 @@ export const MORE: Record<MoreServiceKey, MoreService> = {
     key: "quote-calculator",
     title: "Instant Quote Calculator for Your Website | OJ Solutions",
     description: "A price calculator on your website built from your own prices. Customers see a price range in seconds, then book an estimate.",
-    eyebrow: "Quote calculator",
     heading: "Show them a price range before they ever call.",
     highlight: "a price range",
     subhead: "We build a calculator into your website from your own prices. Customers pick the job and the size, see a range, and book an estimate while they're still interested.",
@@ -138,7 +134,6 @@ export const MORE: Record<MoreServiceKey, MoreService> = {
     key: "website-chat",
     title: "AI Website Chat That Answers and Books | OJ Solutions",
     description: "An AI chat on your website that answers questions from your own FAQ, takes down the job details and sends people to book.",
-    eyebrow: "Website chat",
     heading: "Your website, answering questions at 11 PM.",
     highlight: "at 11 PM.",
     subhead: "An AI chat on your site that answers from your own FAQ, takes down the job details and sends people to book. It says it's AI, and anything it can't answer goes to you.",
@@ -171,7 +166,6 @@ export const MORE: Record<MoreServiceKey, MoreService> = {
     key: "email-campaigns",
     title: "Email Campaigns for Past Customers and Open Estimates | OJ Solutions",
     description: "Seasonal emails that bring past customers back, and follow-up emails for estimates that never booked. You approve every email.",
-    eyebrow: "Email campaigns",
     heading: "Your next job is already in your customer list.",
     highlight: "your customer list.",
     subhead: "We write and send seasonal emails to the customers you already have, and follow up on estimates that never booked. You approve every email before it goes out.",
@@ -203,7 +197,6 @@ export const MORE: Record<MoreServiceKey, MoreService> = {
     key: "brand-kit",
     title: "Logo, Yard Signs, Door Hangers and Truck Magnets | OJ Solutions",
     description: "A clean logo and matching print files for yard signs, door hangers, truck magnets and business cards, ready for any print shop.",
-    eyebrow: "Brand and print kit",
     heading: "Look like the real deal on every truck and yard sign.",
     highlight: "the real deal",
     subhead: "We clean up your logo and design matching yard signs, door hangers, truck magnets and business cards. You get print-ready files to send to any print shop.",

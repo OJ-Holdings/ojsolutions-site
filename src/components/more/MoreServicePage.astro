@@ -28,7 +28,6 @@ const related = [
   service={s.key}
   title={s.title}
   description={s.description}
-  eyebrow={s.eyebrow}
   heading={s.heading}
   highlight={s.highlight}
   subhead={s.subhead}
@@ -41,17 +40,17 @@ const related = [
   <div slot="problem-aside"><slot name="aside" /></div>
 
   <Section id="included" labelledby="included-title">
-    <SectionHeading id="included-title" title="What you get" />
+    <SectionHeading id="included-title" title="Everything" accent="you get." />
     <IconGrid items={s.included} />
   </Section>
 
   <Section id="how-it-works" labelledby="how-title" tone="navy">
-    <SectionHeading id="how-title" title="How it works" tone="navy" />
+    <SectionHeading id="how-title" title="How it" accent="works." tone="navy" />
     <Steps steps={s.steps} tone="navy" />
   </Section>
 
   <Section id="price" labelledby="price-title" border={false}>
-    <SectionHeading id="price-title" title="What it costs" />
+    <SectionHeading id="price-title" title="Prices" accent="up front." />
     {
       s.prices.length > 0 ? (
         <ul role="list" class:list={["mt-10 grid gap-5", s.prices.length > 1 && "md:grid-cols-2"]}>
@@ -75,7 +74,7 @@ const related = [
   </Section>
 
   <Section id="more-services" labelledby="more-title">
-    <SectionHeading id="more-title" title="Works well with" />
+    <SectionHeading id="more-title" title="Works well" accent="with these." />
     <ul role="list" class="mt-10 grid border-t border-line sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
       {
         related.map((r) => (
