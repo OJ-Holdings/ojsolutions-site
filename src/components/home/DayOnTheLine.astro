@@ -371,12 +371,13 @@ const bookClass =
   @keyframes dl-drop { from { transform: translateY(-10px) scale(0.97); opacity: 0; } }
   .dl .row b.fin { animation: dl-fin 0.3s var(--ease); }
   @keyframes dl-fin { from { transform: translateX(-6px); opacity: 0; } }
-  .dl .stamp { animation: dl-stamp 0.38s var(--ease); margin: 10px 0 0; padding: 8px 12px; border-radius: 8px; background: var(--color-gold); color: var(--color-navy); font-weight: 600; font-size: 13.5px; text-align: center; }
-  @keyframes dl-stamp { from { transform: scale(1.12); opacity: 0; } }
+  /* The lead card is a work order (global .ticket and .stamp look): square paper, a navy head rule, dashed tear lines, a tilted gold stamp. */
+  .dl .stamp { animation: dl-stamp 0.38s var(--ease); margin: 10px 0 0; padding: 5px 10px; border-radius: 2px; font-size: 15px; }
+  @keyframes dl-stamp { from { transform: rotate(-4deg) scale(1.12); opacity: 0; } }
   .dl .stamp.urg { background: var(--color-navy); color: #fff; box-shadow: inset 0 0 0 2px #e5484d; }
-  .dl .lead { background: #fff; color: var(--color-navy); border-radius: 16px; padding: 12px 14px; }
-  .dl .lh { margin: 0 0 6px; font: 700 13px var(--font-heading); }
-  .dl .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; min-height: 24px; border-top: 1px solid var(--color-line); }
+  .dl .lead { background: #fff; color: var(--color-navy); border: 1.5px solid var(--color-navy); border-radius: 4px; padding: 10px 12px 12px; }
+  .dl .lh { margin: 0; padding-bottom: 4px; border-bottom: 1.5px solid var(--color-navy); font: 700 15px/1.2 var(--font-heading); text-transform: uppercase; letter-spacing: 0.04em; }
+  .dl .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; min-height: 24px; border-bottom: 1px dashed color-mix(in srgb, var(--color-navy) 35%, #fff); }
   .dl .row span { color: var(--color-muted); }
   .dl .row b { font-weight: 600; white-space: nowrap; }
   .dl .row b::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; background: var(--color-navy); -webkit-mask: var(--check) center / contain no-repeat; mask: var(--check) center / contain no-repeat; }
