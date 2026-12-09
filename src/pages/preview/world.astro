@@ -1,0 +1,52 @@
+---
+// Noindex review page for the work-order pieces, every state on one page.
+// Kept out of the sitemap in astro.config.mjs. Not linked from the site.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Ticket from "../../components/world/Ticket.astro";
+import EstimateSheet from "../../components/world/EstimateSheet.astro";
+import Button from "../../components/Button.astro";
+import { PRICING, TERMS, money } from "../../data/pricing";
+
+const r = PRICING.receptionist;
+const call = [
+  { label: "Service", value: "Roof inspection" },
+  { label: "Name", value: "Marcus" },
+  { label: "Address", value: "Oak Lane" },
+  { label: "When", value: "Fri 10:00 AM" },
+];
+const long = [
+  { label: "Service", value: "Full exterior wash, gutters, driveway and the back patio" },
+  { label: "Name", value: "Alexandria Montgomery-Fitzgerald" },
+  { label: "Address", value: "12345 North Westminster Boulevard Apartment 4B" },
+];
+---
+
+<BaseLayout title="Work-order pieces | OJ Solutions" description="Internal review page." noindex>
+  <section class="on-navy">
+    <div class="container-page grid gap-8 py-14 lg:grid-cols-3">
+      <div>
+        <h1 class="display-2">Tickets</h1>
+        <p class="text-soft mt-4">Filled, stamped and live. Example calls.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <Button href="tel:+12624010826" variant="gold">Call our AI</Button>
+          <Button href="/book" variant="outline">Request a call</Button>
+        </div>
+      </div>
+      <Ticket number="0417" fields={call} stamp="Booked" caption="Example call." />
+      <Ticket number="0418" fields={call} stamp="Booked" live caption="Example call. Fills when half on screen." />
+    </div>
+  </section>
+
+  <section class="container-page grid gap-8 py-14 lg:grid-cols-3">
+    <Ticket number="0419" title="Unstamped" fields={call} />
+    <Ticket number="0420" fields={long} stamp="Request received" class="max-w-[20rem]" />
+    <EstimateSheet
+      title={r.name}
+      lines={[
+        { item: "Monthly", price: `${money(r.monthly)}/mo`, note: "Answers every call, day and night." },
+        { item: "One-time setup", price: money(r.setup) },
+      ]}
+      terms={TERMS[0]}
+    />
+  </section>
+</BaseLayout>

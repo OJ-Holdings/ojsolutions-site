@@ -1,15 +1,12 @@
 # Approved update: three equal services (2026-10-28)
 
-Pricing is settled with Oscar. This block matches the live site and overrides anything below that disagrees with it. **Keep the navy-and-gold visual language, the GSAP call demo, the booking calendar, and the real OJ Exterior Care imagery.** Extend the site rather than rebuilding it.
+Pricing is settled with Oscar. This block matches the live site and overrides anything below that disagrees with it. **Keep the colours exactly as they are (navy, gold, white, muted, line), the day-on-the-line scroll story in the homepage hero, the booking calendar, and the real OJ Exterior Care imagery.** Approved 2026-12-08 by Oscar: everything else is being redesigned in the work-order world described in `docs/superpowers/specs/2026-12-08-site-redesign-design.md`, built in the order of `docs/superpowers/plans/2026-12-08-site-redesign.md`. Follow those until DESIGN.md is rewritten at the end of the redesign.
 
 - Three equal services: AI receptionist, websites and video ads. None eclipses the others, and the home page covers all three.
 - No location focus anywhere on the site: no city or region names and no street addresses. Structured data uses areaServed United States.
-- `src/data/pricing.ts` is the source of truth for every price, and every page reads from it. Current prices:
-  - AI receptionist: $497/month plus a one-time $497 setup.
-  - Websites: $1,497 one-time (optional $49/month Care plan), or $197/month with $0 down and a 12-month minimum.
-  - Video ads: $297 per ad, or $497/month for 8 videos.
-- Approved 2026-12-03 by Oscar (replaces the old "no guarantee, discount or cancellation promise" line): month to month with 30 days' notice on everything except the $197/month website plan (12-month minimum); founding offer of setup fee waived for the first 3 clients in exchange for a written testimonial and permission to share results; seasonal pause up to 3 months a year at $49/month. Still no results guarantee.
-- /packages (approved 2026-12-03): Get Found ($1,497 or $197/month), Never Miss a Call ($497/month + $497 setup), Full Growth System ($797/month + $497 setup), plus add-ons, trade packs and a free missed-call audit. All in `src/data/pricing.ts`.
+- `src/data/pricing.ts` is the source of truth for every price and term, and every page reads from it. Do not restate prices in this file or in copy; read them from there (repriced 2026-12-08).
+- Approved 2026-12-03 by Oscar (replaces the old "no guarantee, discount or cancellation promise" line): month to month with 30 days' notice on everything except the monthly website plan (its minimum is in `pricing.ts`); seasonal pause as stated in `pricing.ts`. Still no results guarantee. The founding offer was removed 2026-12-08: no founding spots, spots counters or "first N clients" lines anywhere.
+- /packages (approved 2026-12-03): Get Found, Never Miss a Call and Full Growth System, plus add-ons, trade packs and a free missed-call audit. All in `src/data/pricing.ts`.
 - Every page's main conversion is Request a call (/book). The live AI line, tel:+12624010826 shown as (262) 401-0826, sits in the header and leads the AI receptionist pages. The demo animation is fictional sample data, not an actual recording.
 - The AI must introduce itself as AI in example dialogue. Lead details: name, address, service, timeframe. Schedule on-site estimates instead of quoting unverified prices.
 - Video ads: we don't film. The client sends the idea and their own clips, and we edit them into finished ads in every format.
@@ -74,7 +71,7 @@ Most visitors come from our cold calls, cold emails, Instagram and Facebook DMs,
 
 - Business owners talking to business owners. Plain, short, confident. Never sound like an agency.
 - No em dashes anywhere. Never use: leverage, seamless, cutting-edge, revolutionize, game-changer, unlock, elevate, supercharge, "in today's fast-paced world."
-- Never invent anything: no testimonials, reviews, star ratings, client logos, "trusted by" claims, results numbers, or stats. We have zero clients and the site cannot imply otherwise. "Our work" sections show only our own real projects.
+- Never invent anything: no testimonials, reviews, star ratings, client logos, "trusted by" claims, results numbers, or stats. We have no Solutions clients yet: the site must never imply clients, and never announce their absence either. "Our work" sections show only our own real projects.
 - The only stats allowed, and only on /ai-receptionist: in a 2025 CallRail survey of 1,000 consumers, 78% said they've abandoned a business after an unanswered call and 82% said they'd call a competitor instead. They must show a visible source link from STATS_SOURCE_URL. If that is empty, hide the stats.
 - Each service page has one enemy. Receptionist: missed calls leaking leads the owner already paid for. Websites: a site that loses visitors. Video ads: being invisible in the feed. The home page covers all three without making any one the whole story. Never trash agencies or competitors.
 - Never say the AI replaces staff or answers 100% of calls. It handles most calls and sends the rest to the owner.

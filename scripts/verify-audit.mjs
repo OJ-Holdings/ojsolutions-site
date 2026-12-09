@@ -33,7 +33,9 @@ for (const path of pages) {
   if (h1!==1) failures.push(where+": expected one h1, saw "+h1);
   if (!/<html\s[^>]*\blang=["']en["']/i.test(text)) failures.push(where+": html lang=en missing");
   if (!/<meta\s+name=["']description["']/i.test(text)) failures.push(where+": meta description missing");
-  if (!/<link\s+rel=["']canonical["']/i.test(text)) failures.push(where+": canonical missing");
+  // Noindex review pages (/preview) carry no canonical; every indexable page must.
+  const noindex=/<meta\s+name=["']robots["']\s+content=["']noindex["']/i.test(text);
+  if (!noindex && !/<link\s+rel=["']canonical["']/i.test(text)) failures.push(where+": canonical missing");
   if (!/<main\s+id=["']main["']/i.test(text)) failures.push(where+": main landmark missing");
   for(const img of text.match(/<img\b[^>]*>/gi)||[]) {
     if(!/\salt(?:\s|=|>)/i.test(img)) failures.push(where+": <img> lacks explicit alt attribute: "+img.slice(0,220));

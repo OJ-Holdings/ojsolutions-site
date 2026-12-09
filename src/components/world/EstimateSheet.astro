@@ -1,0 +1,32 @@
+---
+// An estimate sheet: line items with leader dots, prices that never wrap
+// under their item. Prices come from src/data/pricing.ts, never typed here.
+interface Props {
+  title: string;
+  lines: { item: string; price: string; note?: string }[];
+  terms?: string;
+  class?: string;
+}
+
+const { title, lines, terms, class: className } = Astro.props;
+---
+
+<section class:list={["ticket estimate", className]} data-estimate-sheet>
+  <div class="ticket-head">
+    <span class="field-label">Estimate</span>
+    <span class="ticket-no">{title}</span>
+  </div>
+  <ul role="list" class="estimate-lines">
+    {lines.map((l) => (
+      <li data-estimate-line>
+        <p class="estimate-line">
+          <span class="estimate-item">{l.item}</span>
+          <span class="estimate-dots" aria-hidden="true"></span>
+          <span class="estimate-price">{l.price}</span>
+        </p>
+        {l.note && <p class="estimate-note">{l.note}</p>}
+      </li>
+    ))}
+  </ul>
+  {terms && <p class="estimate-terms">{terms}</p>}
+</section>

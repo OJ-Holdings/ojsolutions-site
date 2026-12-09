@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "@fontsource-variable/big-shoulders-display";
+@import "@fontsource-variable/public-sans";
 
 /*
   Brand tokens. The default Tailwind palette is switched off on purpose,
@@ -18,11 +20,17 @@
   --color-muted: #4a5568;
   --color-line: #e5e7eb;
 
+  /*
+    Two faces. Big Shoulders Display: headings, condensed caps at display
+    sizes, ticket field labels. Public Sans: everything else; numbers use
+    tabular-nums. (Redesign spec 2026-12-08.)
+  */
   --font-*: initial;
-  --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: "Inter Tight", "Inter Tight Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Public Sans Variable", "Public Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Big Shoulders Display Variable", "Big Shoulders Fallback", "Big Shoulders Fallback Wide", sans-serif;
+
+  /* One easing for UI motion: strong ease-out. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
   --radius-*: initial;
   --radius-sm: 4px;
@@ -37,44 +45,23 @@
 }
 
 /*
-  Fallback fonts sized to match Inter and Inter Tight, so the page doesn't
-  jump when the real fonts finish loading.
+  Fallback fonts sized to match the real faces, so the page doesn't jump
+  when they finish loading. Metrics measured in the browser on 2026-12-08.
 */
 @font-face {
-  font-family: "Inter Fallback";
+  font-family: "Public Sans Fallback";
   src: local("Arial"), local("ArialMT");
-  font-weight: 100 500;
-  size-adjust: 107.41%;
-  ascent-override: 90.21%;
-  descent-override: 22.53%;
-  line-gap-override: 0%;
+  size-adjust: 103.8%;
 }
 @font-face {
-  font-family: "Inter Fallback";
+  font-family: "Big Shoulders Fallback";
+  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold"), local("Arial Narrow");
+  size-adjust: 81.3%;
+}
+@font-face {
+  font-family: "Big Shoulders Fallback Wide";
   src: local("Arial Bold"), local("Arial-BoldMT");
-  font-weight: 600 900;
-  size-adjust: 102.01%;
-  ascent-override: 94.99%;
-  descent-override: 23.72%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Inter Tight Fallback";
-  src: local("Arial"), local("ArialMT");
-  font-weight: 100 600;
-  size-adjust: 112.8%;
-  ascent-override: 85.81%;
-  descent-override: 22.25%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Inter Tight Fallback";
-  src: local("Arial Bold"), local("Arial-BoldMT");
-  font-weight: 700 900;
-  size-adjust: 108.99%;
-  ascent-override: 88.81%;
-  descent-override: 23.03%;
-  line-gap-override: 0%;
+  size-adjust: 66.7%;
 }
 
 @layer base {
@@ -155,34 +142,29 @@
     border-color: color-mix(in srgb, var(--color-white) 16%, var(--color-navy));
   }
 
-  /* Display type for section and page headings. */
+  /* Display type: condensed caps for page and section headings. */
   .display-1 {
-    @apply font-heading font-bold tracking-tight;
-    font-size: clamp(2.25rem, 1.4rem + 4.2vw, 4.5rem);
-    line-height: 1.04;
-    letter-spacing: -0.03em;
+    @apply font-heading uppercase;
+    font-weight: 800;
+    font-size: clamp(2.75rem, 1.5rem + 5vw, 6rem);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
   }
   .display-2 {
-    @apply font-heading font-bold;
-    font-size: clamp(1.875rem, 1.35rem + 2.4vw, 3.25rem);
-    line-height: 1.08;
-    letter-spacing: -0.025em;
+    @apply font-heading uppercase;
+    font-weight: 800;
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+    line-height: 0.95;
+    letter-spacing: -0.005em;
   }
 
-  /* Commercial-matched serif highlight; decorative only, never a body font. */
-  .accent-serif {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.025em;
-  }
-  /* Small numbered editorial labels match the brand's mono captions. */
-  .label-mono {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.075em;
-    line-height: 1.6;
+  /* Work-order ticket field labels. */
+  .field-label {
+    @apply font-heading uppercase;
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
   }
 
   /* Gold underline used to mark the key words in a headline. */
@@ -223,5 +205,109 @@
   }
   .on-navy .link {
     @apply text-white hover:decoration-white;
+  }
+
+  /*
+    Work orders (Ticket.astro, EstimateSheet.astro): white paper, one 1.5px
+    navy rule, dashed tear lines between rows, a gold stamp with navy text.
+  */
+  .ticket {
+    @apply rounded-sm bg-white text-navy;
+    position: relative;
+    border: 1.5px solid var(--color-navy);
+    padding: 1rem 1.125rem 1.125rem;
+  }
+  .ticket-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1.5px solid var(--color-navy);
+  }
+  .ticket-head .field-label {
+    font-size: 1.125rem;
+  }
+  .ticket-no {
+    @apply text-sm font-semibold text-muted;
+    font-variant-numeric: tabular-nums;
+  }
+  .ticket-row {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, 30%) 1fr;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.55rem 0;
+    border-bottom: 1px dashed color-mix(in srgb, var(--color-navy) 35%, var(--color-white));
+  }
+  .ticket-row dt {
+    @apply text-muted;
+  }
+  .ticket-row dd {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    transition-property: opacity, transform;
+    transition-duration: 220ms;
+    transition-timing-function: var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+  .stamp {
+    @apply font-heading bg-gold text-navy uppercase;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    display: inline-block;
+    margin-top: 0.9rem;
+    padding: 0.3rem 0.7rem;
+    font-size: 1.25rem;
+    border: 1.5px solid var(--color-navy);
+    transform: rotate(-4deg);
+    transition-property: opacity, transform;
+    transition-duration: 160ms;
+    transition-timing-function: var(--ease-out);
+    transition-delay: calc(var(--n, 0) * 60ms + 220ms);
+  }
+  .ticket[data-armed] .ticket-row dd {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
+  .ticket[data-armed] .stamp {
+    opacity: 0;
+    transform: rotate(-4deg) scale(1.12);
+  }
+  .ticket-cap {
+    @apply mt-3 text-sm text-muted;
+  }
+
+  .estimate-lines > li + li {
+    border-top: 1px dashed color-mix(in srgb, var(--color-navy) 35%, var(--color-white));
+  }
+  .estimate-line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.7rem 0 0.2rem;
+  }
+  .estimate-item {
+    font-weight: 600;
+  }
+  .estimate-dots {
+    flex: 1 1 1.5rem;
+    min-width: 1.5rem;
+    border-bottom: 2px dotted color-mix(in srgb, var(--color-navy) 45%, var(--color-white));
+    transform: translateY(-0.3em);
+  }
+  .estimate-price {
+    font-weight: 700;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .estimate-note {
+    @apply pb-2 text-sm text-muted;
+  }
+  .estimate-terms {
+    @apply mt-3 border-t pt-3 text-sm text-muted;
+    border-top-width: 1.5px;
+    border-color: var(--color-navy);
   }
 }

@@ -185,14 +185,6 @@ export const PACKS: { name: string; trades: string; tier: PackageKey; pitch: str
   { name: "Storm-Day Line", trades: "Roofing and snow removal", tier: "calls", pitch: "When a storm hits, callers' addresses and problems get taken down.", tradeSlugs: ["ai-receptionist-for-roofing", "ai-receptionist-for-snow-removal"] },
 ];
 
-export const FOUNDING = {
-  spots: 3,
-  /** Founding spots still open. Lower this by hand after each founding sale. */
-  open: 3,
-  offer: "Setup fee waived for our first 3 clients",
-  ask: "In return: a written testimonial and permission to share your results.",
-};
-
 export const TERMS: string[] = [
   "Month to month with 30 days' notice, except the website monthly plan.",
   `Website monthly plan: ${w.monthlyPlan.minimumMonths}-month minimum, then month to month.`,

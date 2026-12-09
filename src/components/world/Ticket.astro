@@ -1,0 +1,41 @@
+---
+// A work order: the site's one card. Values are in the markup, so the
+// ticket reads filled with JavaScript off or reduced motion on. A live
+// ticket fills field by field and lands its stamp when scrolled into view
+// (ticket-fill.js).
+interface Props {
+  /** Printed top right, e.g. "0417". */
+  number: string;
+  title?: string;
+  fields: { label: string; value: string }[];
+  /** Stamp text, e.g. "Booked". Gold with navy text. */
+  stamp?: string;
+  caption?: string;
+  live?: boolean;
+  class?: string;
+}
+
+const { number, title = "Work order", fields, stamp, caption, live = false, class: className } = Astro.props;
+---
+
+<figure class:list={["ticket", className]} data-ticket data-ticket-live={live ? "" : undefined} style={`--n:${fields.length}`}>
+  <div class="ticket-head">
+    <span class="field-label">{title}</span>
+    <span class="ticket-no">No. {number}</span>
+  </div>
+  <dl class="ticket-fields">
+    {fields.map((f, i) => (
+      <div class="ticket-row" data-field style={`--i:${i}`}>
+        <dt class="field-label">{f.label}</dt>
+        <dd>{f.value}</dd>
+      </div>
+    ))}
+  </dl>
+  {stamp && <p class="stamp" data-stamp>{stamp}</p>}
+  {caption && <figcaption class="ticket-cap">{caption}</figcaption>}
+</figure>
+
+<script>
+  import { armLiveTickets } from "./ticket-fill.js";
+  armLiveTickets();
+</script>
