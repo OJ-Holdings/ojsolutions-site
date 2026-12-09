@@ -4,7 +4,7 @@
 
 **Goal:** Keep the "day on the line" scroll story as the hero, mostly unchanged, and rebuild everything around it in the work-order world it already starts: huge display type, a pad of service tickets, a full work wall, real proof, an estimate-sheet price list and a real request form. Remove every line that announces how many clients we have.
 
-**Architecture:** Astro static pages on Tailwind v4 tokens. The day story (DayOnTheLine.astro + day-on-the-line.js) keeps its scene and scroll code; it only picks up the new type through tokens and the ticket look on its lead card. New primitives (Ticket, Stamp, EstimateSheet, StickyCallBar) carry the world below it; sections compose them. No new GSAP: stacking, scroll-snap and reveals are CSS (scroll-driven animations written as longhands). Ships as seven pull requests, each previewed on Vercel and merged only on Oscar's word.
+**Architecture:** Astro static pages on Tailwind v4 tokens. The day story (DayOnTheLine.astro + day-on-the-line.js) keeps its scene and scroll code; it only picks up the new type through tokens and the ticket look on its lead card. New primitives (Ticket with its stamp, EstimateSheet) carry the world below it; sections compose them. No new GSAP: stacking, scroll-snap and reveals are CSS (scroll-driven animations written as longhands). Ships as seven pull requests, each previewed on Vercel and merged only on Oscar's word.
 
 **Tech Stack:** Astro 7, Tailwind CSS 4, astro:assets (AVIF/WebP), @fontsource-variable/big-shoulders-display, @fontsource-variable/public-sans, Node assert build checks (scripts/verify-site.mjs).
 
@@ -33,7 +33,7 @@
 1. JavaScript off or reduced motion on a phone: the day story's static hero shows, and every ticket below it shows filled values and the stamp. Owned by tasks 1.4 and 2.1 (static-markup assertions).
 2. The new display face in the story on a short phone (375 x 667): headline, trade picker and both buttons still fit and never overlap the phone or the clock. Owned by task 2.1 (screenshot check at 375 x 667, 390 x 844 and 1280 x 800).
 3. Request form when the booking function fails or the phone is offline: values stay in the fields, a role="alert" message appears with the phone number as a fallback. Owned by task 3.4.
-4. Sticky call bar on iPhone: never covers the form's submit button or the home indicator. Owned by task 1.5 (hidden while hero or form is in view; safe-area padding).
+4. Phones always reach Call and Request in one tap: the sticky header keeps both on screen at 320px and up. Owned by task 1.5.
 5. Slow 3G with images not yet loaded: no layout shift in the service tickets or the work wall (reserved aspect ratios, navy placeholder). Owned by tasks 3.1 and 4.2 (Lighthouse CLS under 0.1).
 
 ---
@@ -137,28 +137,12 @@ assert.match(world, /noindex/, "Preview page must not be indexed");
 - [ ] **Step 4:** Build and verify. Expected: PASS. Look at /preview/world at 1280 and 375: long values wrap, rules stay 1.5px.
 - [ ] **Step 5:** Commit "World primitives: ticket, stamp, estimate sheet".
 
-### Task 1.5: Header, footer, sticky call bar
+### Task 1.5: Header, footer, call access on phones (done in PR 1, no new code)
 
-**Files:**
-- Modify: `src/components/Header.astro`, `src/components/Footer.astro`
-- Create: `src/components/StickyCallBar.astro`
-- Modify: `src/layouts/BaseLayout.astro` (viewport-fit=cover, theme-color navy, render StickyCallBar on every page except /book)
-- Test: `scripts/verify-site.mjs`
+Decision while building (2026-12-08): no separate bottom call bar. The sticky header already keeps the call button and "Request" on screen on phones at every width, so a bottom bar would repeat both and cover part of the day story. Header and footer pick up the new type through the tokens. Revisit with GA4 data (task 7.1): add a bottom bar only if header taps on phones are low.
 
-**Interfaces:**
-- `StickyCallBar` renders `data-call-bar` with `tel:+12624010826` and `/book`. It hides (translateY 100%) while any element with `data-hide-call-bar` is intersecting. Padding-bottom `calc(0.75rem + env(safe-area-inset-bottom))`. Phones only (hidden at 1024px and up).
-
-- [ ] **Step 1: Write the failing test**
-
-```js
-assert.match(home, /data-call-bar[\s\S]*?tel:\+12624010826[\s\S]*?href=["']\/book/, "Sticky call bar missing");
-assert.match(home, /viewport-fit=cover/, "Safe-area viewport missing");
-```
-
-- [ ] **Step 2:** Build and verify. Expected: FAIL.
-- [ ] **Step 3:** Header in the new type (Services, Industries, Pricing, Work, About; phone; "Request a call"), compacting 72px to 56px after 80px scroll via a CSS class set by one IntersectionObserver on a sentinel. Footer in navy. The call bar as specified; the day story section carries `data-hide-call-bar`.
-- [ ] **Step 4:** Build and verify. Expected: PASS. At 375 x 812: bar visible after the hero, hidden over the form, clear of the home indicator in Safari's iPhone emulation.
-- [ ] **Step 5:** Commit "Frame: header, footer and the phone call bar". Open PR 1, share the preview link, wait for Oscar.
+- [x] Check the header at 320, 375 and 1280: call and Request visible and tappable (44px), menu works.
+- [x] Check the footer in the new type at 375 and 1280.
 
 ---
 
@@ -167,7 +151,7 @@ assert.match(home, /viewport-fit=cover/, "Safe-area viewport missing");
 ### Task 2.1: Story restyle and shared trade data
 
 **Files:**
-- Modify: `src/components/home/DayOnTheLine.astro` (the phone's lead card styles `.lead`, `.lh`, `.row`, `.stamp` take the Ticket look from task 1.4's tokens; line 189 label becomes "Example calls."; `data-hide-call-bar` on the section)
+- Modify: `src/components/home/DayOnTheLine.astro` (the phone's lead card styles `.lead`, `.lh`, `.row`, `.stamp` take the Ticket look from task 1.4's tokens; line 189 label already became "Example calls." in task 1.2)
 - Create: `src/data/trade-calls.js` (the 11-trade object moved verbatim out of `day-on-the-line.js`)
 - Modify: `src/components/home/day-on-the-line.js` (import the trade object from `../../data/trade-calls.js`; no other change)
 - Test: `scripts/verify-site.mjs`
@@ -248,7 +232,7 @@ assert.match(home, /id=["']services["'][\s\S]*?data-service-ticket[\s\S]*?data-s
 **Files:**
 - Create: `src/components/RequestForm.astro`, `src/scripts/request-form.js`
 - Modify: `src/pages/book.astro:8,242` (use the shared script; keep the submit URL in one place: `src/config.ts` `REQUEST_SUBMIT_URL`)
-- Modify: `src/pages/index.astro` (replace FinalCta with the form section, `data-hide-call-bar`)
+- Modify: `src/pages/index.astro` (replace FinalCta with the form section)
 - Test: `scripts/verify-site.mjs`
 
 **Interfaces:**
@@ -335,7 +319,7 @@ assert.match(home, /id=["']services["'][\s\S]*?data-service-ticket[\s\S]*?data-s
 - [ ] `impeccable detect --json` on changed files; fix mechanical findings.
 - [ ] `accessibility-scan` on home, three service pages, one trade page: zero violations.
 - [ ] Lighthouse mobile in CI: 95+ / 100 / 100.
-- [ ] Real phone check (Oscar's iPhone): call bar, form, the day story scrolling smoothly, tap targets.
+- [ ] Real phone check (Oscar's iPhone): header buttons, form, the day story scrolling smoothly, tap targets.
 - [ ] impeccable finish reviewer with screenshots at 1440 and 390; act on its disposition.
 - [ ] impeccable documenter rewrites DESIGN.md and `.impeccable/design.json` from the built world.
 - [ ] Update CLAIMS.md for every new claim on the pages. Open PR 7.

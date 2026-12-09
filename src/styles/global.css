@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "@fontsource-variable/big-shoulders-display";
+@import "@fontsource-variable/public-sans";
 
 /*
   Brand tokens. The default Tailwind palette is switched off on purpose,

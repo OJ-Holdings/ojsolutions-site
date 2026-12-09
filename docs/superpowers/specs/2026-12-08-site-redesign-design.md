@@ -104,7 +104,7 @@ Signature interaction: the story itself. Its ticket-and-stamp moment is reused b
 10. Request a call: the form is a blank work order. Fields: Name, Business, Phone (type tel, inputmode tel), Trade (select), Best time to call. Posts to the same booking function /book uses. Success state: the ticket gets stamped REQUEST RECEIVED.
 11. Footer: navy, mark, links.
 
-Phones: a sticky bottom bar with "Call our AI" and "Request a call", safe-area padded, hidden while the day story or the form is on screen.
+Phones: the sticky header keeps the call button and Request on screen at every width (no separate bottom bar; decided 2026-12-08 while building, revisit with analytics).
 
 ## 7. Other pages
 
