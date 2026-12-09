@@ -1,155 +1,190 @@
-// Motion for the pressure-washing showcase's top (ShowcaseWash.astro). The
-// scroll position drives one progress value: the wash line runs from the roof
-// to the walkway, revealing the clean photo under the dirty one, with spray
-// thrown off the line while it moves. Then the rest of the headline and the
-// buttons come in. Loaded only when reduced motion is off.
+// The pressure-washing showcase's wash: every [data-wash] scene starts on its
+// dirty photo, and scrolling through it clears the grime in place, in soft
+// patches, the way a soft wash rinses off. WebGL draws it from the two photos
+// the browser already picked (tall or wide, AVIF or WebP); without WebGL the
+// dirty photo fades out instead. Each scene gets --t (wash, 0 to 1) and
+// --done (copy reveal) on its section.
 
-const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const VERT = "attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
+
+// d: dirty, c: clean. t: wash 0-1, m: mist from scroll speed. The wet sheen
+// and mist show only where grime is clearing (e), never on the sky. s/o: cover-fit
+// scale and offset in texture space. a: screen aspect, so patches stay round.
+const FRAG = `precision mediump float;
+uniform sampler2D d,c;uniform float t,m;uniform vec2 s,o,a;varying vec2 v;
+float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);
+return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
+float fbm(vec2 q){float r=0.,w=.5;for(int k=0;k<5;k++){r+=w*n(q);q*=2.03;w*=.5;}return r;}
+void main(){
+vec2 uv=vec2(v.x,1.-v.y)*s+o;
+vec3 D=texture2D(d,uv).rgb,C=texture2D(c,uv).rgb;
+float g=fbm(v*a*2.6)*.8+(1.-v.y)*.2;
+float k=smoothstep(g-.05,g+.05,t*1.2-.1);
+float e=k*(1.-k)*clamp(length(D-C)*5.,0.,1.);
+vec3 col=mix(D,C,k)+e*.32;
+col=mix(col,vec3(.93,.96,1.),m*e*1.6*fbm(v*a*7.+vec2(0.,t*4.)));
+gl_FragColor=vec4(col,1.);}`;
+
+type Scene = {
+  el: HTMLElement;
+  canvas: HTMLCanvasElement;
+  clean: HTMLImageElement;
+  dirty: HTMLImageElement;
+  focus: number;
+  gl?: WebGLRenderingContext;
+  u?: Record<string, WebGLUniformLocation | null>;
+  state: "idle" | "loading" | "gl" | "fade";
+  t: number;
+  mist: number;
+  drawn: string;
+};
+
+const clamp = (n: number) => Math.min(1, Math.max(0, n));
 const seg = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
-const inOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-const out = (t: number) => 1 - (1 - t) ** 3;
-const rand = (a: number, b: number) => a + Math.random() * (b - a);
+const out = (n: number) => 1 - (1 - n) ** 3;
 
-type Drop = { x: number; y: number; vx: number; vy: number; r: number; life: number; max: number; puff: boolean };
+function texture(gl: WebGLRenderingContext, unit: number, img: HTMLImageElement) {
+  gl.activeTexture(gl.TEXTURE0 + unit);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  for (const p of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+}
 
-export function mountWash(wash: HTMLElement) {
-  const canvas = wash.querySelector<HTMLCanvasElement>("[data-wash-spray]");
-  const ctx = canvas?.getContext("2d");
-  if (!canvas || !ctx) {
-    wash.classList.remove("is-armed");
-    return;
+function setupGL(sc: Scene) {
+  const gl = sc.canvas.getContext("webgl", { antialias: false, alpha: false });
+  if (!gl) return false;
+  const prog = gl.createProgram()!;
+  for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]] as const) {
+    const sh = gl.createShader(type)!;
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return false;
+    gl.attachShader(prog, sh);
+  }
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  texture(gl, 0, sc.dirty);
+  texture(gl, 1, sc.clean);
+  sc.u = Object.fromEntries(["d", "c", "t", "m", "s", "o", "a"].map((n) => [n, gl.getUniformLocation(prog, n)]));
+  gl.uniform1i(sc.u.d, 0);
+  gl.uniform1i(sc.u.c, 1);
+  sc.gl = gl;
+  sc.canvas.addEventListener("webglcontextlost", () => fade(sc));
+  return true;
+}
+
+function fade(sc: Scene) {
+  sc.state = "fade";
+  sc.el.classList.remove("gl-on");
+  sc.el.classList.add("gl-off");
+}
+
+async function start(sc: Scene) {
+  sc.state = "loading";
+  try {
+    await Promise.all([sc.clean.decode(), sc.dirty.decode()]);
+    if (!setupGL(sc)) return fade(sc);
+    sc.state = "gl";
+    sc.drawn = "";
+    draw(sc);
+    sc.el.classList.add("gl-on");
+  } catch {
+    fade(sc);
+  }
+}
+
+function draw(sc: Scene) {
+  const { gl, u, canvas } = sc;
+  if (!gl || !u) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const w = Math.round(canvas.clientWidth * dpr);
+  const h = Math.round(canvas.clientHeight * dpr);
+  const key = `${w}x${h}:${sc.t.toFixed(4)}:${sc.mist.toFixed(3)}`;
+  if (key === sc.drawn || !w || !h) return;
+  sc.drawn = key;
+  if (canvas.width !== w || canvas.height !== h) {
+    canvas.width = w;
+    canvas.height = h;
+    gl.viewport(0, 0, w, h);
+  }
+  // object-fit: cover, with the photo's focus point kept in frame.
+  const ca = w / h;
+  const ia = sc.clean.naturalWidth / sc.clean.naturalHeight;
+  const sx = ca > ia ? 1 : ca / ia;
+  const sy = ca > ia ? ia / ca : 1;
+  gl.uniform2f(u.s, sx, sy);
+  gl.uniform2f(u.o, (1 - sx) * 0.5, (1 - sy) * sc.focus);
+  gl.uniform2f(u.a, ca, 1);
+  gl.uniform1f(u.t, sc.t);
+  gl.uniform1f(u.m, sc.mist);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+
+export function mountWash(els: HTMLElement[]) {
+  const scenes: Scene[] = [];
+  for (const el of els) {
+    const canvas = el.querySelector<HTMLCanvasElement>("[data-wash-gl]");
+    const clean = el.querySelector<HTMLImageElement>("[data-wash-clean]");
+    const dirty = el.querySelector<HTMLImageElement>("[data-wash-dirty]");
+    if (!canvas || !clean || !dirty) {
+      el.classList.remove("is-armed");
+      continue;
+    }
+    scenes.push({ el, canvas, clean, dirty, focus: Number(el.dataset.focus ?? 0.5), state: "idle", t: 0, mist: 0, drawn: "" });
   }
 
-  // A soft white puff, drawn once and stamped for the mist.
-  const puff = document.createElement("canvas");
-  puff.width = puff.height = 64;
-  const pctx = puff.getContext("2d");
-  if (pctx) {
-    const g = pctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    g.addColorStop(0, "rgba(255,255,255,0.9)");
-    g.addColorStop(1, "rgba(255,255,255,0)");
-    pctx.fillStyle = g;
-    pctx.fillRect(0, 0, 64, 64);
-  }
-
-  let w = 0;
-  let h = 0;
-  let dpr = 1;
-  let range = 1;
-  const measure = () => {
-    w = canvas.clientWidth;
-    h = canvas.clientHeight;
-    dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    // Progress runs from the top of the page to where the stage unpins.
-    const top = wash.getBoundingClientRect().top + window.scrollY;
-    range = Math.max(1, top + wash.offsetHeight - window.innerHeight);
-  };
-
-  const drops: Drop[] = [];
-  let lastEdge: number | null = null;
-  let mist = 0; // 0..1, how hard the line is spraying right now
-  let lastP = -1;
-  let last = 0;
-  let running = false;
+  let raf = 0;
+  let last = performance.now();
+  let lastY = scrollY;
 
   const frame = (now: number) => {
-    const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
+    raf = 0;
+    const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
-    const p = clamp(window.scrollY / range);
+    const moved = Math.abs(scrollY - lastY);
+    lastY = scrollY;
+    const vh = innerHeight;
+    let again = false;
 
-    // The timeline, all from p.
-    // Linear: the line keeps pace with the finger, and starts and stops off-screen.
-    const t = seg(p, 0.04, 0.8);
-    const edge = -0.14 + t * 1.36; // the line, as a share of the stage height
-    const zoom = 1.04 - 0.04 * inOut(p);
-    const end = out(seg(p, 0.74, 0.86));
-    const reveal = out(seg(p, 0.8, 0.95));
-    const s = wash.style;
-    s.setProperty("--mask-y", `${((edge - 1.5) * h).toFixed(1)}px`);
-    s.setProperty("--zoom", zoom.toFixed(4));
-    s.setProperty("--hint", (1 - seg(p, 0.01, 0.07)).toFixed(3));
-    s.setProperty("--end", end.toFixed(3));
-    s.setProperty("--reveal", reveal.toFixed(3));
-    wash.classList.toggle("is-revealed", reveal > 0.02);
+    for (const sc of scenes) {
+      const r = sc.el.getBoundingClientRect();
+      // Start the GL work a screen ahead, so the scene is ready when it arrives.
+      if (sc.state === "idle" && r.top < vh * 2 && r.bottom > -vh) void start(sc);
+      if (r.bottom <= 0 || r.top >= vh) continue;
 
-    // Spray comes off the line in proportion to how far it moved this frame.
-    const oy = 0.4 * h; // the photo zooms around 40% down
-    const edgeY = oy + (edge * h - oy) * zoom;
-    const moved = lastEdge === null ? 0 : Math.abs(edgeY - lastEdge);
-    lastEdge = edgeY;
-    const onScreen = edgeY > -20 && edgeY < h + 20;
-    mist += ((onScreen ? clamp(moved / 6) : 0) - mist) * Math.min(1, dt * 8);
-    if (onScreen && moved > 0.2) {
-      const n = Math.min(160, Math.round(moved * 2 * (w / 420)));
-      for (let i = 0; i < n; i++) {
-        drops.push({ x: rand(0, w), y: edgeY + rand(-8, 12), vx: rand(-40, 40), vy: rand(40, 220), r: rand(0.8, 2.4), life: 0, max: rand(0.35, 0.9), puff: false });
-      }
-      const m = Math.min(18, Math.round(moved * 0.25 * (w / 420)));
-      for (let i = 0; i < m; i++) {
-        drops.push({ x: rand(0, w), y: edgeY + rand(-10, 6), vx: rand(-18, 18), vy: rand(8, 30), r: rand(22, 60), life: 0, max: rand(0.8, 1.4), puff: true });
-      }
-    }
+      const range = Math.max(1, sc.el.offsetHeight - vh);
+      const p = clamp(-r.top / range);
+      sc.t = seg(p, 0.06, 0.74);
+      const done = out(seg(p, 0.7, 0.86));
+      sc.el.style.setProperty("--t", sc.t.toFixed(4));
+      sc.el.style.setProperty("--done", done.toFixed(3));
+      sc.el.classList.toggle("is-done", done > 0.02);
 
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-    // The spray front: a bright band of mist riding the line while it moves.
-    if (mist > 0.01) {
-      const top = edgeY - 0.1 * h;
-      const g = ctx.createLinearGradient(0, top, 0, edgeY + 0.015 * h);
-      g.addColorStop(0, "rgba(255,255,255,0)");
-      g.addColorStop(0.75, `rgba(255,255,255,${(0.22 * mist).toFixed(3)})`);
-      g.addColorStop(0.93, `rgba(255,255,255,${(0.5 * mist).toFixed(3)})`);
-      g.addColorStop(1, "rgba(255,255,255,0)");
-      ctx.fillStyle = g;
-      ctx.fillRect(0, top, w, 0.115 * h);
+      // Mist rises while the scroll is washing, then settles.
+      const washing = sc.t > 0 && sc.t < 1 ? clamp(moved / 8) : 0;
+      sc.mist += (washing - sc.mist) * Math.min(1, dt * 6);
+      if (sc.mist < 0.003) sc.mist = 0;
+      else again = true;
+      if (sc.state === "gl") draw(sc);
     }
-    ctx.fillStyle = "#ffffff";
-    for (let i = drops.length - 1; i >= 0; i--) {
-      const d = drops[i];
-      d.life += dt;
-      if (d.life >= d.max) {
-        drops.splice(i, 1);
-        continue;
-      }
-      d.x += d.vx * dt;
-      d.y += d.vy * dt;
-      d.vy += (d.puff ? 0 : 420) * dt;
-      const fade = 1 - d.life / d.max;
-      if (d.puff) {
-        ctx.globalAlpha = 0.18 * fade;
-        ctx.drawImage(puff, d.x - d.r, d.y - d.r, d.r * 2, d.r * 2);
-      } else {
-        ctx.globalAlpha = 0.75 * fade;
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    ctx.globalAlpha = 1;
-
-    if (drops.length || mist > 0.01 || p !== lastP) {
-      lastP = p;
-      requestAnimationFrame(frame);
-    } else {
-      running = false;
-      last = 0;
-    }
+    if (again) raf = requestAnimationFrame(frame);
   };
 
   const kick = () => {
-    if (running) return;
-    running = true;
-    requestAnimationFrame(frame);
+    if (!raf) raf = requestAnimationFrame(frame);
   };
-
-  measure();
-  kick();
-  window.addEventListener("scroll", kick, { passive: true });
-  window.addEventListener("resize", () => {
-    measure();
-    lastEdge = null;
+  addEventListener("scroll", kick, { passive: true });
+  addEventListener("resize", () => {
+    for (const sc of scenes) sc.drawn = "";
     kick();
   });
+  kick();
 }
