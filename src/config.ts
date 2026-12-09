@@ -139,9 +139,9 @@ export const GA4_ID: string = "";
 // and the YouTube channel has no videos. The old links were
 // youtube.com/@ojsolutionshq, instagram.com/ojsolutionshq, tiktok.com/@ojsolutionshq.
 export const SOCIAL_LINKS: { youtube: string; instagram: string; tiktok: string } = {
-  youtube: "",
-  instagram: "",
-  tiktok: "",
+  youtube: "https://www.youtube.com/@ojsolutionshq",
+  instagram: "https://www.instagram.com/ojsolutionshq/",
+  tiktok: "https://www.tiktok.com/@ojsolutionshq",
 };
 
 /* ---------- Types (no need to edit) ---------- */
