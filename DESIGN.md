@@ -9,7 +9,7 @@ Six tokens in `src/styles/global.css`, and no others: navy `#0B1F3A`, gold `#C4A
 - Bands take turns so every section edge is a change: the navy story, the services on the `.desk` (white with 5% navy), then navy and white in turn. Paper sits on both.
 - Paper is white with navy ink, even on a navy band (`.on-navy .ticket` keeps navy links and focus rings). It carries `--shadow-paper`, deeper on navy. Nothing else on the site has a shadow.
 - Gold is the stamp, buttons on navy, underlines and the second line of a two-tone heading. Plain gold text never sits on white; on white the heading line uses gold-ink.
-- Two-tone headings: wrap the second half in `<span class="tone">`. It is gold on navy and gold-ink on white. One per heading, on section headings and the request form.
+- Two-tone headings: wrap the second half in `<span class="tone">`. It is gold on navy and gold-ink on white. One per heading, on section headings and the request form. In components, pass it as `accent` (`SectionHeading`, `RequestForm`) or `ctaAccent` (`ServiceLayout`). Page heroes keep the gold underline (`mark-gold`) instead.
 - On navy, secondary text is `.text-soft` (white mixed 78% into navy) and lines are `.rule-soft`. On white, secondary text is `text-muted`, lines are `border-line`. The design detector calls `.text-soft` gray-on-colour; it is navy-tinted, about 11:1 contrast, and part of the fixed palette, so it stays.
 
 ## Type

@@ -25,8 +25,6 @@ interface Props {
   title: string;
   /** Search result and link preview description */
   description: string;
-  /** Service name shown above the headline */
-  eyebrow: string;
   heading: string;
   /** Part of the headline to underline in gold */
   highlight?: string;
@@ -34,6 +32,8 @@ interface Props {
   problemHeading: string;
   faq: FaqItem[];
   ctaHeading: string;
+  /** Second half of the closing heading, set in gold. */
+  ctaAccent?: string;
   ctaLine?: string;
   /** Lead the hero and final call to action with the live AI demo line. */
   callFirst?: boolean;
@@ -43,13 +43,13 @@ const {
   service,
   title,
   description,
-  eyebrow,
   heading,
   highlight,
   subhead,
   problemHeading,
   faq,
   ctaHeading,
+  ctaAccent,
   ctaLine,
   callFirst = false,
 } = Astro.props;
@@ -57,7 +57,7 @@ const hasProblemAside = Astro.slots.has("problem-aside");
 ---
 
 <BaseLayout title={title} description={description} service={service}>
-  <Hero title={heading} highlight={highlight} subhead={subhead} eyebrow={eyebrow} service={service} callFirst={callFirst}>
+  <Hero title={heading} highlight={highlight} subhead={subhead} service={service} callFirst={callFirst}>
     <slot name="hero-secondary" slot="secondary" />
     <slot name="hero-note" slot="note" />
     {Astro.slots.has("hero-aside") && <Fragment slot="aside"><slot name="hero-aside" /></Fragment>}
@@ -77,5 +77,5 @@ const hasProblemAside = Astro.slots.has("problem-aside");
 
   <FaqSection items={faq} />
 
-  <RequestForm heading={ctaHeading} line={ctaLine} service={service} />
+  <RequestForm heading={ctaHeading} accent={ctaAccent} line={ctaLine} service={service} />
 </BaseLayout>

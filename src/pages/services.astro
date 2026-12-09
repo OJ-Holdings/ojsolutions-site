@@ -26,14 +26,13 @@ const details = {
 <BaseLayout title="Our Services | OJ Solutions" description="Three ways we help small businesses: an AI receptionist that answers and books your calls, websites that turn visitors into customers, and video ads. See what each one costs.">
   <section class="on-navy">
     <div class="container-page py-16 sm:py-24">
-      <p class="text-sm font-bold uppercase tracking-widest text-gold">OJ Solutions / Services</p>
-      <h1 class="display-1 mt-5 max-w-4xl">We fix what's <span class="mark-gold">slowing your business down.</span></h1>
+      <h1 class="display-1 max-w-4xl">We fix what's <span class="mark-gold">slowing your business down.</span></h1>
       <p class="text-soft mt-6 max-w-2xl text-xl">We built and tested all of this on our own business first. Here are the three things we do for yours.</p>
       <a href="/packages" class="mt-6 inline-flex min-h-12 items-center font-bold text-gold underline underline-offset-4">See the packages and every price</a>
     </div>
   </section>
   <section class="container-page py-16 sm:py-24" aria-labelledby="core-service-title">
-    <h2 class="display-2" id="core-service-title">Our services</h2>
+    <h2 class="display-2" id="core-service-title">The main <span class="tone">three.</span></h2>
     <div class="mt-10 grid gap-5 md:grid-cols-3">
       {SERVICES.map((service, i) => (
         <article class="flex flex-col justify-between rounded-lg border border-line p-6 sm:p-8">
@@ -49,7 +48,7 @@ const details = {
     </div>
   </section>
   <section class="container-page pb-14 sm:pb-20" aria-labelledby="more-service-title">
-    <h2 class="display-2" id="more-service-title">More ways we help</h2>
+    <h2 class="display-2" id="more-service-title">More ways <span class="tone">we help.</span></h2>
     <p class="mt-4 max-w-2xl text-lg text-muted">Smaller jobs that make the main three work harder.</p>
     <ul class="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {MORE_SERVICES.map((m) => (
@@ -60,8 +59,7 @@ const details = {
     </ul>
   </section>
   <section class="container-page pb-14 sm:pb-20" aria-labelledby="industry-title">
-    <p class="text-sm font-bold tracking-widest uppercase text-muted">AI for trades</p>
-    <h2 class="display-2 mt-3" id="industry-title">AI receptionists for your trade.</h2>
+    <h2 class="display-2" id="industry-title">AI receptionists <span class="tone">for your trade.</span></h2>
     <p class="mt-4 max-w-2xl text-lg text-muted">See how the AI receptionist handles the calls in your line of work.</p>
     <ul class="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {trades.map(trade => (
