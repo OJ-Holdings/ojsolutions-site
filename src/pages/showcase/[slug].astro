@@ -6,7 +6,7 @@ import "../../styles/global.css";
 import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/fraunces";
 import ShowcaseArt from "../../components/showcase/ShowcaseArt.astro";
-import ShowcaseWash from "../../components/showcase/ShowcaseWash.astro";
+import Brightside from "../../components/showcase/Brightside.astro";
 import { SHOWCASE, type Showcase } from "../../data/showcase";
 
 export function getStaticPaths() {
@@ -29,11 +29,12 @@ const vars = `--bg:${t.bg};--ink:${t.ink};--soft:${t.soft};--accent:${t.accent};
     <meta name="theme-color" content={t.bg} />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
   </head>
-  <body class="sc" data-font={t.font} data-layout={t.layout} style={vars}>
+  <body class="sc" data-showcase={s.slug} data-font={t.font} data-layout={t.layout} style={vars}>
     <p class="sc-note">
       Showcase build by OJ Solutions. {s.name} is not a real business.
       <a href="/#work">Back to OJ Solutions</a>
     </p>
+    {s.wash ? <Brightside s={s} /> : (<>
     <header class="sc-head sc-wrap">
       <a href="#top" class="sc-logo">{s.name}</a>
       <nav aria-label="Sections" class="sc-nav">
@@ -44,9 +45,6 @@ const vars = `--bg:${t.bg};--ink:${t.ink};--soft:${t.soft};--accent:${t.accent};
     </header>
 
     <main id="main">
-      {s.wash ? (
-        <ShowcaseWash headline={s.headline} sub={s.sub} phone={s.phone} />
-      ) : (
         <section id="top" class="sc-hero sc-wrap" aria-labelledby="sc-title">
           <div class="sc-hero-text">
             <h1 id="sc-title" class="sc-h1">{s.headline[0]} <span class="sc-accent">{s.headline[1]}</span></h1>
@@ -58,7 +56,6 @@ const vars = `--bg:${t.bg};--ink:${t.ink};--soft:${t.soft};--accent:${t.accent};
           </div>
           <div class="sc-art"><ShowcaseArt slug={s.slug} /></div>
         </section>
-      )}
 
       <ul role="list" class="sc-facts sc-wrap">
         {s.facts.map((f) => <li>{f}</li>)}
@@ -110,6 +107,7 @@ const vars = `--bg:${t.bg};--ink:${t.ink};--soft:${t.soft};--accent:${t.accent};
       <p><strong>{s.name}</strong> · {s.trade}</p>
       <p>A showcase build by OJ Solutions, not a real business. <a href="/websites">Want a site like this?</a></p>
     </footer>
+    </>)}
   </body>
 </html>
 

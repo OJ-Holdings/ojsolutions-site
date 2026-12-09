@@ -1,0 +1,115 @@
+---
+// One full-screen scene of the pressure-washing showcase: a made-up surface
+// (whole house, siding, roof, driveway, deck) that starts dirty and washes
+// clean in place as you scroll past it. Phones and tall screens get the tall
+// photo, wide screens the wide one. Without motion (reduced motion or no
+// JavaScript) it is the clean photo with its words. wash.ts runs the wash.
+import { washSources, TALL, type WashKey } from "./wash-images";
+
+type Props = {
+  id: string;
+  scene: WashKey;
+  alt: string;
+  labelledby: string;
+  /** Vertical focus of the photo, 0 top to 1 bottom. */
+  focus?: number;
+  hero?: boolean;
+};
+const { id, scene, alt, labelledby, focus = 0.5, hero = false } = Astro.props;
+const clean = await washSources(scene, "clean");
+const dirty = await washSources(scene, "dirty");
+const load = hero ? { loading: "eager" as const, fetchpriority: "high" as const } : { loading: "lazy" as const };
+const pos = `50% ${Math.round(focus * 100)}%`;
+---
+
+<section id={id} class:list={["wash", hero && "wash-hero"]} data-wash data-focus={focus} aria-labelledby={labelledby}>
+  <div class="wash-stage">
+    <picture>
+      <source media={TALL} type="image/avif" srcset={clean.tallAvif} sizes="100vw" />
+      <source media={TALL} type="image/webp" srcset={clean.tallWebp} sizes="100vw" />
+      <source type="image/avif" srcset={clean.wideAvif} sizes="100vw" />
+      <source type="image/webp" srcset={clean.wideWebp} sizes="100vw" />
+      <img class="wash-img" src={clean.fallback} alt={alt} width="1536" height="1024" style={`object-position:${pos}`} data-wash-clean {...load} />
+    </picture>
+    <picture class="wash-dirty" aria-hidden="true">
+      <source media={TALL} type="image/avif" srcset={dirty.tallAvif} sizes="100vw" />
+      <source media={TALL} type="image/webp" srcset={dirty.tallWebp} sizes="100vw" />
+      <source type="image/avif" srcset={dirty.wideAvif} sizes="100vw" />
+      <source type="image/webp" srcset={dirty.wideWebp} sizes="100vw" />
+      <img class="wash-img" src={dirty.fallback} alt="" width="1536" height="1024" style={`object-position:${pos}`} data-wash-dirty {...load} />
+    </picture>
+    <canvas class="wash-gl" aria-hidden="true" data-wash-gl></canvas>
+    <div class="wash-scrim" aria-hidden="true"></div>
+    <div class="wash-copy">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .wash {
+    position: relative;
+    color: #ffffff;
+  }
+  .wash-stage {
+    position: relative;
+    height: 92svh;
+    min-height: 34rem;
+    overflow: hidden;
+    background: #0b1626;
+  }
+  .wash-stage picture,
+  .wash-img,
+  .wash-gl {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .wash-img {
+    object-fit: cover;
+  }
+  /* Only the moving version shows the dirty photo or the canvas. */
+  .wash-dirty,
+  .wash-gl {
+    display: none;
+  }
+  .wash-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgb(6 16 30 / 0.55), rgb(6 16 30 / 0) 22%),
+      linear-gradient(to top, rgb(6 16 30 / 0.92), rgb(6 16 30 / 0.55) 30%, rgb(6 16 30 / 0) 62%);
+    pointer-events: none;
+  }
+  .wash-copy {
+    position: relative;
+    height: 100%;
+  }
+
+  /* The moving version: the section grows so the stage stays pinned while the
+     scroll washes it. Armed before first paint by Brightside.astro. */
+  .wash.is-armed {
+    height: 210svh;
+  }
+  .wash-hero.is-armed {
+    height: 250svh;
+  }
+  .wash.is-armed .wash-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+  .wash.is-armed .wash-dirty {
+    display: block;
+  }
+  .wash.is-armed.gl-on .wash-dirty {
+    display: none;
+  }
+  .wash.is-armed.gl-on .wash-gl {
+    display: block;
+  }
+  .wash.is-armed.gl-off .wash-dirty {
+    opacity: calc(1 - var(--t, 0));
+  }
+</style>

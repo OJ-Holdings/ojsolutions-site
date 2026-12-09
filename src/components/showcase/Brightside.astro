@@ -1,0 +1,1066 @@
+---
+// The pressure-washing showcase as a full site for a made-up company,
+// Brightside Wash Co. Like the other showcases it is not a real business
+// ([slug].astro keeps the banner, noindex, no tel: links, a form that sends
+// nothing). Its photos are scenes that wash clean in place as you scroll:
+// the whole house first, then siding, roof, driveway and deck (WashScene,
+// wash.ts). Then a before/after slider, prices, how it works, what every job
+// includes, the area, questions and the quote form.
+import type { Showcase } from "../../data/showcase";
+import WashScene from "./WashScene.astro";
+import { washSources, TALL, type WashKey } from "./wash-images";
+
+type Props = { s: Showcase };
+const { s } = Astro.props;
+const price = (name: string) => s.services.find((x) => x.name === name)?.from ?? "";
+
+const scenes: { k: WashKey; title: string; line: string; price: string; alt: string; before: string; focus: number }[] = [
+  {
+    k: "siding",
+    title: "House washing",
+    line: "Low-pressure soft wash for vinyl, brick and stucco. It kills the growth at the root, so the green stays gone longer.",
+    price: price("House wash"),
+    alt: "White vinyl siding and a window with black shutters, freshly soft washed.",
+    before: "The same siding, streaked green with algae and grime.",
+    focus: 0.3,
+  },
+  {
+    k: "roof",
+    title: "Roof soft wash",
+    line: "Those black streaks are algae living on your shingles. We rinse them off without any pressure on the roof.",
+    price: price("Roof soft wash"),
+    alt: "A clean dark shingle roof with a white dormer window and a brick chimney.",
+    before: "The same roof, streaked black with algae and patched with moss.",
+    focus: 0.45,
+  },
+  {
+    k: "drive",
+    title: "Driveways and walks",
+    line: "A hot-water surface cleaner, not a wand, so the concrete comes out even. No stripes, no zebra lines.",
+    price: price("Driveway and walks"),
+    alt: "A clean, even concrete driveway leading to a white two-car garage.",
+    before: "The same driveway, dark with mildew, oil stains and tire marks.",
+    focus: 0.55,
+  },
+  {
+    k: "deck",
+    title: "Decks and fences",
+    line: "Gray, weathered wood brought back to its color and left ready to stain, without fuzzing the grain.",
+    price: price("Deck and fence"),
+    alt: "A brightened cedar deck with steps, railings and a patio table, ready to stain.",
+    before: "The same deck, weathered gray with green algae on the steps.",
+    focus: 0.55,
+  },
+];
+const pairs = await Promise.all(
+  scenes.map(async (x) => ({ ...x, clean: await washSources(x.k, "clean"), dirty: await washSources(x.k, "dirty") })),
+);
+
+const facts = [...s.facts, "Photos before and after"];
+const included = [
+  ["Soft wash, not a blast", "Low pressure and the right mix for each surface. No etched concrete, no water forced behind the siding."],
+  ["Plants covered and rinsed", "We wet and cover the beds before we start and rinse them again when we finish."],
+  ["Photos before and after", "Sent to your phone the same day, so you can check the work from anywhere."],
+  ["Rain check", "If the weather turns on your day, we move you to the next open one. No fee."],
+];
+const towns = ["Kenosha", "Pleasant Prairie", "Somers", "Bristol", "Paddock Lake", "Salem Lakes", "Twin Lakes", "Racine", "Mount Pleasant", "Sturtevant", "Caledonia", "Union Grove"];
+const faq = [
+  ["Is soft washing safe for my siding?", "Yes. Soft washing uses about the pressure of a garden hose, with a cleaner that does the work. We only use high pressure on concrete."],
+  ["Do I need to be home?", "No. We need an outside tap and an open gate. We text when we start and send photos when we finish."],
+  ["What about my plants and pets?", "We wet and cover the beds before we start and rinse them after. We ask that pets stay inside while we work."],
+  ["How long does it stay clean?", "Most homes stay clean for two to three years. North walls and shady spots come back a little sooner."],
+  ["When is the best time to book?", "Any time it stays above freezing, usually April to November. Spring fills up first."],
+  ["How do I pay?", "After the job, by card, check or bank transfer. No deposit for homes."],
+];
+const sizes = ["Under 1,500 sq ft", "1,500 to 2,500 sq ft", "2,500 to 3,500 sq ft", "Over 3,500 sq ft", "Not sure"];
+---
+
+<header class="bs-head">
+  <div class="bs-head-in sc-wrap">
+    <a href="#top" class="bs-logo" aria-label={`${s.name}, back to top`}>
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+        <path d="M12 2.5c3.6 4.6 6.5 8.4 6.5 12a6.5 6.5 0 0 1-13 0c0-3.6 2.9-7.4 6.5-12Z" fill="#2563EB" />
+        <path d="M9 15.2a3.2 3.2 0 0 0 3 3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" />
+      </svg>
+      <span>Brightside <small>Wash Co.</small></span>
+    </a>
+    <nav aria-label="Sections" class="bs-nav">
+      <a href="#services">Services</a>
+      <a href="#compare">Before and after</a>
+      <a href="#prices">Prices</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a href="#quote" class="sc-btn">Free quote</a>
+  </div>
+</header>
+
+<main id="main">
+  <WashScene id="top" scene="house" hero focus={0.35} labelledby="bs-title" alt="A white two-story house with black shutters and a front porch, freshly washed, in late afternoon sun.">
+    <div class="hero-copy sc-wrap">
+      <h1 id="bs-title" class="hero-h1">
+        {s.headline[0]} <span class="hero-end">{s.headline[1]}</span>
+      </h1>
+      <p class="hero-hint" aria-hidden="true">Scroll to wash it</p>
+      <div class="hero-bottom">
+        <p class="hero-sub">{s.sub}</p>
+        <p class="sc-ctas">
+          <a href="#quote" class="sc-btn sc-btn-big">Get a free quote</a>
+          <a href="#quote" class="sc-btn sc-btn-big bs-ghost">Call {s.phone}</a>
+        </p>
+      </div>
+    </div>
+  </WashScene>
+  <script is:inline>
+    // Armed before first paint, so the clean house never flashes up first.
+    if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      document.getElementById("top").classList.add("is-armed");
+    }
+  </script>
+
+  <ul role="list" class="bs-facts sc-wrap">
+    {facts.map((f) => (
+      <li>
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        {f}
+      </li>
+    ))}
+  </ul>
+
+  <section id="services" class="bs-intro sc-wrap" aria-labelledby="bs-services">
+    <h2 id="bs-services" class="bs-h2">
+      Green streaks. Black stripes. Gray wood. <span class="bs-sky">Scroll them off.</span>
+    </h2>
+    <p class="bs-lede">Four surfaces, usually one visit. Each one below starts the way we tend to find it.</p>
+  </section>
+
+  {scenes.map((x, i) => (
+    <WashScene id={`wash-${x.k}`} scene={x.k} focus={x.focus} labelledby={`bs-${x.k}`} alt={x.alt}>
+      <div class="scene-copy sc-wrap">
+        <p class="scene-n" aria-hidden="true">
+          {String(i + 1).padStart(2, "0")} <span>/ 0{scenes.length}</span>
+        </p>
+        <div class="scene-text">
+          <h3 id={`bs-${x.k}`} class="scene-h">{x.title}</h3>
+          <p class="scene-line">{x.line}</p>
+          <p class="scene-done">
+            <span class="scene-tag">Washed</span>
+            <span class="scene-price">{x.price}</span>
+          </p>
+        </div>
+      </div>
+    </WashScene>
+  ))}
+
+  <section id="compare" class="cmp" aria-labelledby="bs-compare">
+    <div class="sc-wrap">
+      <h2 id="bs-compare" class="bs-h2">Before and after. <span class="bs-sky">Drag the line.</span></h2>
+      <fieldset class="cmp-tabs">
+        <legend class="sr-only">Which surface</legend>
+        {pairs.map((x, i) => (
+          <label>
+            <input type="radio" name="cmp" value={x.k} checked={i === 0} data-cmp-tab />
+            <span>{x.title}</span>
+          </label>
+        ))}
+      </fieldset>
+      <div class="cmp-frame" data-cmp>
+        {pairs.map((x, i) => (
+          <div class="cmp-pair" data-k={x.k} hidden={i !== 0}>
+            <picture>
+              <source media={TALL} type="image/avif" srcset={x.clean.tallAvif} sizes="(min-width: 76rem) 76rem, 100vw" />
+              <source media={TALL} type="image/webp" srcset={x.clean.tallWebp} sizes="(min-width: 76rem) 76rem, 100vw" />
+              <source type="image/avif" srcset={x.clean.wideAvif} sizes="(min-width: 76rem) 76rem, 100vw" />
+              <source type="image/webp" srcset={x.clean.wideWebp} sizes="(min-width: 76rem) 76rem, 100vw" />
+              <img class="cmp-img" src={x.clean.fallback} alt={`After: ${x.alt}`} width="1536" height="1024" loading="lazy" />
+            </picture>
+            <picture class="cmp-before">
+              <source media={TALL} type="image/avif" srcset={x.dirty.tallAvif} sizes="(min-width: 76rem) 76rem, 100vw" />
+              <source media={TALL} type="image/webp" srcset={x.dirty.tallWebp} sizes="(min-width: 76rem) 76rem, 100vw" />
+              <source type="image/avif" srcset={x.dirty.wideAvif} sizes="(min-width: 76rem) 76rem, 100vw" />
+              <source type="image/webp" srcset={x.dirty.wideWebp} sizes="(min-width: 76rem) 76rem, 100vw" />
+              <img class="cmp-img" src={x.dirty.fallback} alt={`Before: ${x.before}`} width="1536" height="1024" loading="lazy" />
+            </picture>
+          </div>
+        ))}
+        <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Before and after. Slide to compare." data-cmp-range />
+        <span class="cmp-line" aria-hidden="true">
+          <span class="cmp-knob">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="m9 6-5 6 5 6M15 6l5 6-5 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </span>
+        </span>
+        <span class="cmp-label cmp-label-before" aria-hidden="true">Before</span>
+        <span class="cmp-label cmp-label-after" aria-hidden="true">After</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="bs-paper">
+    <section id="prices" class="bs-section sc-wrap bs-prices" aria-labelledby="bs-prices">
+      <div>
+        <h2 id="bs-prices" class="bs-h2">Prices on the page. <span class="bs-blue">No surprises.</span></h2>
+        <p class="bs-lede">Starting prices for a typical home. We confirm yours from a few photos or a quick visit, and the quote is fixed before we start.</p>
+        <p class="sc-ctas"><a href="#quote" class="sc-btn sc-btn-big">Get my exact price</a></p>
+      </div>
+      <ul role="list" class="price-list">
+        {s.services.map((x) => (
+          <li>
+            <div>
+              <h3 class="price-name">{x.name}</h3>
+              <p class="price-note">{x.note}</p>
+            </div>
+            <p class="price-from">{x.from}</p>
+          </li>
+        ))}
+        <li class="price-whole">
+          <div>
+            <h3 class="price-name">Whole home</h3>
+            <p class="price-note">House, roof, driveway and deck in one visit</p>
+          </div>
+          <p class="price-from">from $849</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="how" class="bs-section sc-wrap" aria-labelledby="bs-how">
+      <h2 id="bs-how" class="bs-h2">Booked in two minutes. <span class="bs-blue">Done in one visit.</span></h2>
+      <ol role="list" class="bs-steps">
+        {s.steps.map(([title, body], i) => (
+          <li>
+            <p class="bs-step-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
+            <h3 class="bs-h3">{title}</h3>
+            <p class="bs-soft">{body}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="bs-section sc-wrap" aria-labelledby="bs-included">
+      <h2 id="bs-included" class="bs-h2">Every job comes with</h2>
+      <ul role="list" class="bs-included">
+        {included.map(([title, body]) => (
+          <li>
+            <h3 class="bs-h3">{title}</h3>
+            <p class="bs-soft">{body}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="area" class="bs-section sc-wrap bs-area" aria-labelledby="bs-area">
+      <div>
+        <h2 id="bs-area" class="bs-h2">Kenosha and Racine counties.</h2>
+        <p class="bs-lede">Washing Monday to Saturday, 7 AM to 7 PM. Quote requests answered any time, day or night.</p>
+      </div>
+      <ul role="list" class="bs-towns">
+        {towns.map((t) => <li>{t}</li>)}
+      </ul>
+    </section>
+
+    <section id="faq" class="bs-section sc-wrap bs-faq" aria-labelledby="bs-faq">
+      <h2 id="bs-faq" class="bs-h2">Questions</h2>
+      <div class="faq-list">
+        {faq.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <section id="quote" class="bs-section sc-wrap bs-quote" aria-labelledby="bs-quote">
+    <div>
+      <h2 id="bs-quote" class="bs-h2">Get a free quote. <span class="bs-sky">Most go out the same day.</span></h2>
+      <p class="bs-lede">Tell us what needs washing. Or call {s.phone}, any time.</p>
+    </div>
+    <form class="bs-form" aria-describedby="bs-form-note">
+      <fieldset class="bs-chips">
+        <legend>What needs washing</legend>
+        {s.services.map((x) => (
+          <label><input type="checkbox" name="service" value={x.name} /><span>{x.name}</span></label>
+        ))}
+      </fieldset>
+      <div class="bs-row">
+        <label>Name <input name="name" autocomplete="off" /></label>
+        <label>Phone <input name="phone" type="tel" autocomplete="off" /></label>
+      </div>
+      <div class="bs-row">
+        <label>Street address <input name="address" autocomplete="off" /></label>
+        <label>ZIP code <input name="zip" inputmode="numeric" autocomplete="off" /></label>
+      </div>
+      <label>Home size
+        <select name="size">
+          {sizes.map((x) => <option>{x}</option>)}
+        </select>
+      </label>
+      <label>Anything else <textarea name="notes" rows="3"></textarea></label>
+      <p id="bs-form-note" class="bs-form-note">This is a showcase build, so this form doesn't send anything.</p>
+      <button type="submit" class="sc-btn sc-btn-big" disabled>Request my quote</button>
+    </form>
+  </section>
+</main>
+
+<footer class="bs-foot">
+  <div class="sc-wrap bs-foot-in">
+    <div>
+      <p class="bs-logo">Brightside <small>Wash Co.</small></p>
+      <p class="bs-soft">Soft washing and pressure washing for homes in Kenosha and Racine counties.</p>
+    </div>
+    <nav aria-label="Footer" class="bs-foot-nav">
+      <a href="#services">Services</a>
+      <a href="#compare">Before and after</a>
+      <a href="#prices">Prices</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">Questions</a>
+      <a href="#quote">Free quote</a>
+    </nav>
+    <div class="bs-soft">
+      <p>Call {s.phone}</p>
+      <p>Mon to Sat, 7 AM to 7 PM</p>
+    </div>
+  </div>
+  <p class="sc-wrap bs-foot-note">
+    A showcase build by OJ Solutions, not a real business. <a href="/websites">Want a site like this?</a>
+  </p>
+</footer>
+
+<script>
+  const scenes = [...document.querySelectorAll<HTMLElement>("[data-wash]")];
+  if (scenes[0]?.classList.contains("is-armed")) {
+    for (const el of scenes) el.classList.add("is-armed");
+    // If the motion code can't load, every scene falls back to its clean photo.
+    import("./wash")
+      .then((m) => m.mountWash(scenes))
+      .catch(() => scenes.forEach((el) => el.classList.remove("is-armed")));
+  }
+
+  const frame = document.querySelector<HTMLElement>("[data-cmp]");
+  const range = document.querySelector<HTMLInputElement>("[data-cmp-range]");
+  range?.addEventListener("input", () => frame?.style.setProperty("--x", `${range.value}%`));
+  for (const tab of document.querySelectorAll<HTMLInputElement>("[data-cmp-tab]")) {
+    tab.addEventListener("change", () => {
+      for (const pair of frame?.querySelectorAll<HTMLElement>(".cmp-pair") ?? []) pair.hidden = pair.dataset.k !== tab.value;
+    });
+  }
+</script>
+
+<style is:global>
+  body.sc[data-showcase="pressure-washing"] {
+    --sky: #8dbbff;
+    --line: rgb(238 243 250 / 0.14);
+    --paper: #f3f6fa;
+    --paper-ink: #0b1426;
+    --paper-soft: #4a5870;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .bs-sky {
+    color: var(--sky);
+  }
+  .bs-blue {
+    color: #1d4fe0;
+  }
+  .bs-soft {
+    color: var(--soft);
+  }
+  .bs-paper .bs-soft {
+    color: var(--paper-soft);
+  }
+
+  /* Header: glass over the scenes. */
+  .bs-head {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: 4rem;
+    margin-bottom: -4rem;
+    background: rgb(6 16 30 / 0.55);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    backdrop-filter: blur(14px) saturate(1.3);
+    border-bottom: 1px solid var(--line);
+    color: #ffffff;
+  }
+  .bs-head-in {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 100%;
+  }
+  .bs-head .sc-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    min-height: 2.5rem;
+  }
+  .bs-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-right: auto;
+    font-family: var(--display);
+    font-stretch: var(--stretch);
+    font-weight: var(--weight);
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .bs-logo small {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--soft);
+  }
+  /* Phones: the short name keeps the header on one line. */
+  @media (max-width: 29.99rem) {
+    .bs-head .bs-logo small {
+      display: none;
+    }
+  }
+  .bs-nav {
+    display: none;
+    gap: 1.75rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+  .bs-nav a {
+    color: rgb(255 255 255 / 0.82);
+    transition: color 160ms ease;
+  }
+  .bs-nav a:hover {
+    color: #ffffff;
+  }
+  .sc-btn.bs-ghost {
+    background: rgb(6 16 30 / 0.25);
+    color: #ffffff;
+    border-color: rgb(255 255 255 / 0.85);
+  }
+
+  /* Hero */
+  .hero-copy {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: calc(4rem + clamp(1.25rem, 5svh, 3.5rem)) clamp(2rem, 6svh, 3.5rem);
+    text-align: center;
+  }
+  .hero-h1 {
+    font-family: var(--display);
+    font-stretch: var(--stretch);
+    font-weight: var(--weight);
+    font-size: clamp(2.3rem, 0.9rem + 5.4vw, 5.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    text-shadow: 0 2px 30px rgb(6 16 30 / 0.4);
+  }
+  @media (min-aspect-ratio: 4/5) {
+    .hero-h1 {
+      font-size: clamp(2.3rem, 0.6rem + 3.8vw, 4.75rem);
+    }
+  }
+  .hero-end {
+    display: block;
+  }
+  .hero-hint {
+    display: none;
+  }
+  .hero-bottom {
+    max-width: 40rem;
+    margin-inline: auto;
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 0.9rem + 0.4vw, 1.1875rem);
+    color: rgb(255 255 255 / 0.9);
+  }
+  .hero-copy .sc-ctas {
+    justify-content: center;
+    margin-top: 1.25rem;
+  }
+  .wash-hero.is-armed .hero-end {
+    opacity: var(--done, 0);
+    transform: translateY(calc((1 - var(--done, 0)) * 0.35em));
+  }
+  .wash-hero.is-armed .hero-bottom {
+    opacity: var(--done, 0);
+    transform: translateY(calc((1 - var(--done, 0)) * 1.25rem));
+  }
+  .wash-hero.is-armed:not(.is-done) .hero-bottom {
+    visibility: hidden;
+  }
+  .wash-hero.is-armed .hero-hint {
+    display: block;
+    position: fixed;
+    left: 50%;
+    bottom: clamp(1.25rem, 4svh, 2.5rem);
+    translate: -50% 0;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    background: rgb(6 16 30 / 0.62);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: calc(1 - var(--t, 0) * 6);
+  }
+
+  /* Facts strip */
+  .bs-facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem 1.25rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+  .bs-facts li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .bs-facts svg {
+    flex-shrink: 0;
+    color: var(--sky);
+  }
+
+  /* Type */
+  .bs-h2 {
+    font-family: var(--display);
+    font-stretch: var(--stretch);
+    font-weight: var(--weight);
+    font-size: clamp(2.1rem, 1.1rem + 3.6vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .bs-h3 {
+    font-family: var(--display);
+    font-stretch: var(--stretch);
+    font-weight: var(--weight);
+    font-size: 1.375rem;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .bs-lede {
+    margin-top: 1.25rem;
+    max-width: 38rem;
+    font-size: 1.125rem;
+    color: var(--soft);
+  }
+  .bs-section {
+    padding-block: clamp(4rem, 10vw, 7rem);
+  }
+
+  .bs-intro {
+    padding-block: clamp(5rem, 14vw, 9rem) clamp(3rem, 8vw, 5rem);
+  }
+
+  /* Service scenes */
+  .scene-copy {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: calc(4rem + 1.25rem) clamp(2rem, 6svh, 4rem);
+  }
+  .scene-n {
+    align-self: flex-start;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: rgb(6 16 30 / 0.5);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    font-family: var(--display);
+    font-stretch: var(--stretch);
+    font-weight: var(--weight);
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+  }
+  .scene-n span {
+    color: rgb(255 255 255 / 0.7);
+  }
+  .scene-text {
+    max-width: 40rem;
+  }
+  .scene-h {
+    font-family: var(--display);
+    font-stretch: var(--stretch);
+    font-weight: var(--weight);
+    font-size: clamp(2.5rem, 1rem + 6.5vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    text-shadow: 0 2px 30px rgb(6 16 30 / 0.35);
+  }
+  .scene-line {
+    margin-top: 1rem;
+    max-width: 32rem;
+    font-size: clamp(1rem, 0.92rem + 0.35vw, 1.1875rem);
+    color: rgb(255 255 255 / 0.9);
+  }
+  .scene-done {
+    margin-top: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.4rem 0.45rem 0.4rem 0.4rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.12);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgb(255 255 255 / 0.2);
+  }
+  .scene-tag {
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: #2563eb;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .scene-price {
+    padding-right: 0.6rem;
+    font-weight: 800;
+    font-size: 1.0625rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .wash.is-armed .scene-done {
+    opacity: var(--done, 0);
+    transform: translateY(calc((1 - var(--done, 0)) * 0.75rem)) scale(calc(0.96 + var(--done, 0) * 0.04));
+    transform-origin: left center;
+  }
+
+  /* Before and after */
+  .cmp {
+    padding-block: clamp(5rem, 12vw, 8rem);
+  }
+  .cmp-tabs {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .cmp-tabs label {
+    position: relative;
+  }
+  .cmp-tabs input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+  .cmp-tabs span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  }
+  .cmp-tabs input:checked + span {
+    background: #ffffff;
+    color: #06101e;
+    border-color: #ffffff;
+  }
+  .cmp-tabs input:focus-visible + span {
+    outline: 2px solid var(--sky);
+    outline-offset: 2px;
+  }
+  .cmp-frame {
+    --x: 50%;
+    position: relative;
+    margin-top: 1.5rem;
+    aspect-ratio: 4 / 5;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--panel);
+    user-select: none;
+  }
+  .cmp-pair,
+  .cmp-pair picture,
+  .cmp-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .cmp-pair[hidden] {
+    display: none;
+  }
+  .cmp-img {
+    object-fit: cover;
+  }
+  .cmp-before {
+    clip-path: inset(0 calc(100% - var(--x)) 0 0);
+  }
+  .cmp-range {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  .cmp-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--x);
+    width: 2px;
+    margin-left: -1px;
+    background: #ffffff;
+    box-shadow: 0 0 18px rgb(6 16 30 / 0.45);
+    pointer-events: none;
+  }
+  .cmp-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #06101e;
+    box-shadow: 0 6px 24px rgb(6 16 30 / 0.4);
+    transition: scale 160ms var(--ease-out);
+  }
+  .cmp-range:active ~ .cmp-line .cmp-knob {
+    scale: 1.08;
+  }
+  .cmp-range:focus-visible ~ .cmp-line .cmp-knob {
+    outline: 3px solid var(--sky);
+    outline-offset: 3px;
+  }
+  .cmp-label {
+    position: absolute;
+    top: 1rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: rgb(6 16 30 / 0.6);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  .cmp-label-before {
+    left: 1rem;
+  }
+  .cmp-label-after {
+    right: 1rem;
+  }
+
+  /* Light half: prices, steps, included, area, questions */
+  .bs-paper {
+    background: var(--paper);
+    color: var(--paper-ink);
+  }
+  .bs-paper .bs-lede {
+    color: var(--paper-soft);
+  }
+  .bs-paper .bs-section + .bs-section {
+    border-top: 1px solid rgb(11 20 38 / 0.1);
+  }
+  .bs-prices {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .price-list {
+    display: grid;
+  }
+  .price-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.15rem;
+    border-bottom: 1px solid rgb(11 20 38 / 0.12);
+  }
+  .price-name {
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 1.125rem;
+  }
+  .price-note {
+    margin-top: 0.2rem;
+    color: var(--paper-soft);
+    font-size: 0.9375rem;
+  }
+  .price-from {
+    flex-shrink: 0;
+    font-family: var(--display);
+    font-stretch: var(--stretch);
+    font-weight: var(--weight);
+    font-size: 1.25rem;
+    color: #1d4fe0;
+    font-variant-numeric: tabular-nums;
+  }
+  .price-list .price-whole {
+    margin-top: 1rem;
+    padding: 1.15rem 1.25rem;
+    border: 0;
+    border-radius: 12px;
+    background: var(--paper-ink);
+    color: #ffffff;
+  }
+  .price-whole .price-note {
+    color: rgb(255 255 255 / 0.72);
+  }
+  .price-whole .price-from {
+    color: var(--sky);
+  }
+  .bs-steps {
+    margin-top: 3rem;
+    display: grid;
+    gap: 2.5rem;
+  }
+  .bs-step-n {
+    font-family: var(--display);
+    font-stretch: var(--stretch);
+    font-weight: var(--weight);
+    font-size: 3.5rem;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: #1d4fe0;
+    margin-bottom: 0.75rem;
+  }
+  .bs-steps .bs-soft,
+  .bs-included .bs-soft {
+    margin-top: 0.5rem;
+  }
+  .bs-included {
+    margin-top: 2.5rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .bs-included li {
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgb(11 20 38 / 0.06), 0 8px 24px rgb(11 20 38 / 0.06);
+  }
+  .bs-area {
+    display: grid;
+    gap: 2rem;
+  }
+  .bs-towns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-content: start;
+  }
+  .bs-towns li {
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid rgb(11 20 38 / 0.1);
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+  .faq-list {
+    margin-top: 2rem;
+    border-top: 1px solid rgb(11 20 38 / 0.12);
+  }
+  .faq-list details {
+    border-bottom: 1px solid rgb(11 20 38 / 0.12);
+  }
+  .faq-list summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1.25rem;
+    font-weight: 700;
+    font-size: 1.125rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq-list summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-list summary::after {
+    content: "+";
+    flex-shrink: 0;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1;
+    color: #1d4fe0;
+    transition: rotate 200ms var(--ease-out);
+  }
+  .faq-list details[open] summary::after {
+    rotate: 45deg;
+  }
+  .faq-list details p {
+    padding-bottom: 1.25rem;
+    max-width: 44rem;
+    color: var(--paper-soft);
+  }
+
+  /* Quote */
+  .bs-quote {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .bs-form {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border-radius: 16px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+  .bs-form label {
+    display: grid;
+    gap: 0.4rem;
+    font-weight: 700;
+    font-size: 0.9375rem;
+  }
+  .bs-form input:not([type="checkbox"]),
+  .bs-form select,
+  .bs-form textarea {
+    width: 100%;
+    min-height: 2.875rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid rgb(238 243 250 / 0.22);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  .bs-row {
+    display: grid;
+    gap: 1rem;
+  }
+  .bs-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .bs-chips legend {
+    margin-bottom: 0.6rem;
+    font-weight: 700;
+    font-size: 0.9375rem;
+  }
+  .bs-chips label {
+    position: relative;
+    display: block;
+  }
+  .bs-chips input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .bs-chips span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgb(238 243 250 / 0.22);
+    font-weight: 600;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+  .bs-chips input:checked + span {
+    background: #2563eb;
+    border-color: #2563eb;
+  }
+  .bs-chips input:focus-visible + span {
+    outline: 2px solid var(--sky);
+    outline-offset: 2px;
+  }
+  .bs-form-note {
+    font-size: 0.9375rem;
+    color: var(--soft);
+  }
+
+  /* Footer */
+  .bs-foot {
+    border-top: 1px solid var(--line);
+    padding-block: 3rem 2.5rem;
+  }
+  .bs-foot-in {
+    display: grid;
+    gap: 2rem;
+  }
+  .bs-foot .bs-logo {
+    margin-bottom: 0.5rem;
+  }
+  .bs-foot-nav {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0.6rem 2rem;
+    font-weight: 600;
+  }
+  .bs-foot-note {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--soft);
+    font-size: 0.9375rem;
+  }
+  .bs-foot-note a {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (min-width: 48rem) {
+    .bs-nav {
+      display: flex;
+    }
+    .bs-facts {
+      grid-template-columns: repeat(4, auto);
+      justify-content: space-between;
+    }
+    .cmp-frame {
+      aspect-ratio: 16 / 9;
+    }
+    .bs-steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .bs-included {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .bs-row {
+      grid-template-columns: 1fr 1fr;
+    }
+    .bs-foot-in {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+  }
+  @media (min-width: 64rem) {
+    .bs-prices,
+    .bs-area,
+    .bs-quote {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 4rem;
+      align-items: start;
+    }
+    .bs-included {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .scene-copy {
+      padding-bottom: clamp(3rem, 9svh, 6rem);
+    }
+  }
+</style>

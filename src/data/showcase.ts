@@ -25,7 +25,7 @@ export type Showcase = {
   facts: [string, string, string];
   services: { name: string; from: string; note: string }[];
   steps: [string, string][];
-  /** The top is a photo of a dirty house that washes clean as you scroll (ShowcaseWash). */
+  /** Its own full page (Brightside.astro): photo scenes that wash clean in place as you scroll. */
   wash?: true;
 };
 
@@ -35,16 +35,17 @@ export const SHOWCASE: Showcase[] = [
     trade: "Pressure washing",
     name: "Brightside Wash Co.",
     phone: "(262) 555-0141",
-    theme: { bg: "#F2F6FB", ink: "#0B1426", soft: "#45536A", accent: "#1D4FE0", onAccent: "#FFFFFF", panel: "#FFFFFF", font: "archivo-wide", layout: "split" },
+    theme: { bg: "#06101E", ink: "#EEF3FA", soft: "#A3B1C4", accent: "#2563EB", onAccent: "#FFFFFF", panel: "#0D1A2E", font: "archivo-wide", layout: "split" },
     headline: ["Your house,", "like the day you bought it."],
     wash: true,
     sub: "Soft washing for siding, roofs and decks, and pressure washing for concrete. Booked in two minutes, done in one visit.",
     facts: ["Free quotes, same day", "Soft wash, safe for siding", "Fully insured crew"],
     services: [
       { name: "House wash", from: "from $249", note: "Vinyl, brick and stucco, low pressure" },
-      { name: "Driveway and walks", from: "from $149", note: "Surface cleaner, no stripes" },
+      { name: "Roof soft wash", from: "from $399", note: "Black streaks off, no pressure on the shingles" },
+      { name: "Driveway and walks", from: "from $149", note: "Hot-water surface cleaner, no stripes" },
       { name: "Deck and fence", from: "from $199", note: "Brightened and ready to stain" },
-      { name: "Gutter brightening", from: "from $99", note: "The black streaks, gone" },
+      { name: "Gutter brightening", from: "from $99", note: "The black streaks on the outside, gone" },
     ],
     steps: [
       ["Tell us the job", "Two minutes online, or one call, day or night."],
