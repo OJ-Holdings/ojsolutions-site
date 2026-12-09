@@ -25,6 +25,8 @@ export type Showcase = {
   facts: [string, string, string];
   services: { name: string; from: string; note: string }[];
   steps: [string, string][];
+  /** The top is a photo of a dirty house that washes clean as you scroll (ShowcaseWash). */
+  wash?: true;
 };
 
 export const SHOWCASE: Showcase[] = [
@@ -35,6 +37,7 @@ export const SHOWCASE: Showcase[] = [
     phone: "(262) 555-0141",
     theme: { bg: "#F2F6FB", ink: "#0B1426", soft: "#45536A", accent: "#1D4FE0", onAccent: "#FFFFFF", panel: "#FFFFFF", font: "archivo-wide", layout: "split" },
     headline: ["Your house,", "like the day you bought it."],
+    wash: true,
     sub: "Soft washing for siding, roofs and decks, and pressure washing for concrete. Booked in two minutes, done in one visit.",
     facts: ["Free quotes, same day", "Soft wash, safe for siding", "Fully insured crew"],
     services: [

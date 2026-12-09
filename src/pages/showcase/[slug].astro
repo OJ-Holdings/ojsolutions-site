@@ -6,6 +6,7 @@ import "../../styles/global.css";
 import "@fontsource-variable/archivo/wdth.css";
 import "@fontsource-variable/fraunces";
 import ShowcaseArt from "../../components/showcase/ShowcaseArt.astro";
+import ShowcaseWash from "../../components/showcase/ShowcaseWash.astro";
 import { SHOWCASE, type Showcase } from "../../data/showcase";
 
 export function getStaticPaths() {
@@ -43,17 +44,21 @@ const vars = `--bg:${t.bg};--ink:${t.ink};--soft:${t.soft};--accent:${t.accent};
     </header>
 
     <main id="main">
-      <section id="top" class="sc-hero sc-wrap" aria-labelledby="sc-title">
-        <div class="sc-hero-text">
-          <h1 id="sc-title" class="sc-h1">{s.headline[0]} <span class="sc-accent">{s.headline[1]}</span></h1>
-          <p class="sc-sub">{s.sub}</p>
-          <p class="sc-ctas">
-            <a href="#quote" class="sc-btn sc-btn-big">Get a free quote</a>
-            <a href="#quote" class="sc-btn sc-btn-big sc-ghost">Call {s.phone}</a>
-          </p>
-        </div>
-        <div class="sc-art"><ShowcaseArt slug={s.slug} /></div>
-      </section>
+      {s.wash ? (
+        <ShowcaseWash headline={s.headline} sub={s.sub} phone={s.phone} />
+      ) : (
+        <section id="top" class="sc-hero sc-wrap" aria-labelledby="sc-title">
+          <div class="sc-hero-text">
+            <h1 id="sc-title" class="sc-h1">{s.headline[0]} <span class="sc-accent">{s.headline[1]}</span></h1>
+            <p class="sc-sub">{s.sub}</p>
+            <p class="sc-ctas">
+              <a href="#quote" class="sc-btn sc-btn-big">Get a free quote</a>
+              <a href="#quote" class="sc-btn sc-btn-big sc-ghost">Call {s.phone}</a>
+            </p>
+          </div>
+          <div class="sc-art"><ShowcaseArt slug={s.slug} /></div>
+        </section>
+      )}
 
       <ul role="list" class="sc-facts sc-wrap">
         {s.facts.map((f) => <li>{f}</li>)}
