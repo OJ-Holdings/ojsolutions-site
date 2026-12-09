@@ -9,7 +9,8 @@ const socials = [
   { name: "YouTube", icon: "youtube", href: SOCIAL_LINKS.youtube },
   { name: "Instagram", icon: "instagram", href: SOCIAL_LINKS.instagram },
   { name: "TikTok", icon: "tiktok", href: SOCIAL_LINKS.tiktok },
-].filter((s) => filled(s.href)) as { name: string; icon: "youtube" | "instagram" | "tiktok"; href: string }[];
+  { name: "Facebook", icon: "facebook", href: SOCIAL_LINKS.facebook },
+].filter((s) => filled(s.href)) as { name: string; icon: "youtube" | "instagram" | "tiktok" | "facebook"; href: string }[];
 
 const telHref = filled(PHONE) ? `tel:${PHONE.replace(/[^\d+]/g, "")}` : "";
 const linkClass =
