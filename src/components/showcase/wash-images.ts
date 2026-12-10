@@ -3,7 +3,8 @@
 // before/after slider can swap them. src/assets/showcase/wash-<scene>-<shape>-<state>.jpg
 import { getImage } from "astro:assets";
 
-export type WashKey = "house" | "siding" | "roof" | "drive" | "deck";
+// "site" is the old-site-to-new-site wash on /websites.
+export type WashKey = "house" | "siding" | "roof" | "drive" | "deck" | "site";
 export const TALL = "(max-aspect-ratio: 4/5)";
 
 const files = import.meta.glob<{ default: ImageMetadata }>("../../assets/showcase/wash-*.jpg", { eager: true });
