@@ -62,24 +62,6 @@ const services = [
           <input id="request-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="35" />
         </div>
         <div class="request-row">
-          <label for="request-business" class="field-label">Business</label>
-          <input id="request-business" name="business" autocomplete="organization" maxlength="160" />
-        </div>
-        <div class="request-row">
-          <label for="request-trade" class="field-label">Trade</label>
-          <select id="request-trade" name="trade">
-            <option value="">Choose one</option>
-            {trades.map((t) => <option value={t.name} selected={t.name === tradePreset}>{t.name}</option>)}
-            <option value="Other">Something else</option>
-          </select>
-        </div>
-        <div class="request-row">
-          <label for="request-service" class="field-label">For</label>
-          <select id="request-service" name="service">
-            {services.map(([value, label]) => <option value={value} selected={value === preset}>{label}</option>)}
-          </select>
-        </div>
-        <div class="request-row">
           <label for="request-date" class="field-label">Day *</label>
           <input id="request-date" name="date" type="date" required aria-describedby="request-date-help" />
         </div>
@@ -91,6 +73,27 @@ const services = [
             {SLOTS.map((s) => <option value={s}>{shortTime(s)}</option>)}
           </select>
         </div>
+        <details class="request-more">
+          <summary>Add your business and trade (optional)</summary>
+          <div class="request-row">
+            <label for="request-business" class="field-label">Business</label>
+            <input id="request-business" name="business" autocomplete="organization" maxlength="160" />
+          </div>
+          <div class="request-row">
+            <label for="request-trade" class="field-label">Trade</label>
+            <select id="request-trade" name="trade">
+              <option value="">Choose one</option>
+              {trades.map((t) => <option value={t.name} selected={t.name === tradePreset}>{t.name}</option>)}
+              <option value="Other">Something else</option>
+            </select>
+          </div>
+          <div class="request-row">
+            <label for="request-service" class="field-label">For</label>
+            <select id="request-service" name="service">
+              {services.map(([value, label]) => <option value={value} selected={value === preset}>{label}</option>)}
+            </select>
+          </div>
+        </details>
       </fieldset>
       <p role="alert" class="request-alert" data-request-alert></p>
       <button type="submit" class="request-send" data-request-send>Send the request</button>
@@ -150,6 +153,17 @@ const services = [
   .request-row:has(:user-invalid) label {
     text-decoration: underline 2px;
     text-underline-offset: 3px;
+  }
+  .request-more summary {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    color: var(--color-navy);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
   }
   .request-help {
     margin: 0.25rem 0 0 6.25rem;

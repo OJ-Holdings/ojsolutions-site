@@ -22,7 +22,7 @@ const scenes = [
     <ol role="list" class="film-caps container-page">
       {scenes.map((s, i) => (
         <li class="film-cap" data-film-cap>
-          <img class="film-still" src={`/film/m/${i + 1}/01.webp`} alt="" width="406" height="720" loading="lazy" decoding="async" />
+          <img class="film-still" src={`/film/m/${i + 1}/01.webp`} alt="" width="608" height="1080" loading="lazy" decoding="async" />
           <div class="film-words">
             <p class="film-count" aria-hidden="true">{i + 1} / {scenes.length}</p>
             <h3 class="film-title">{s.title}</h3>
