@@ -1,0 +1,99 @@
+---
+// A website page for one trade. Each one leans on the showcase build for that
+// trade, so the visitor can open a full example. Words live in
+// src/data/trade-websites.ts.
+import { Image } from "astro:assets";
+import ServiceLayout from "../layouts/ServiceLayout.astro";
+import Section from "../components/Section.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import IconGrid from "../components/IconGrid.astro";
+import BookButton from "../components/BookButton.astro";
+import { TRADE_WEBSITES, type TradeWebsite } from "../data/trade-websites";
+import { SHOWCASE } from "../data/showcase";
+import { showcasePhones, showcaseDesktops, turned } from "../lib/wall";
+import { PRICING, money } from "../data/pricing";
+
+interface Props { page: TradeWebsite; }
+
+export function getStaticPaths() {
+  return TRADE_WEBSITES.map((page) => ({ params: { trade: page.slug.replace("websites-for-", "") }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const at = SHOWCASE.findIndex((s) => s.slug === page.showcase);
+const example = SHOWCASE[at];
+const web = PRICING.website;
+const plan = web.monthlyPlan;
+const price = `${money(web.build.price)} once, or ${money(plan.monthly)} a month with ${money(plan.down)} down`;
+const faq = [
+  { q: `What does a ${page.trade} website cost?`, a: `${price}. Every price is on the <a href="/websites#pricing" class="link">websites page</a>.` },
+  { q: "Do I pay before I see it?", a: "No. We build your homepage first. If you like it, we finish the site. If you don't, you owe nothing." },
+  { q: `Is ${example.name} a real business?`, a: "No. It is an example build we made to show what a site for this trade can look like. Yours is designed around your own business, photos and prices." },
+  { q: "Can the site answer my phone too?", a: `The site can't, but our AI receptionist can. See the <a href="/${page.receptionist}" class="link">AI receptionist for ${page.trade} businesses</a>.` },
+];
+---
+
+<ServiceLayout
+  service="website"
+  title={`${page.trade.charAt(0).toUpperCase() + page.trade.slice(1)} Websites | OJ Solutions`}
+  description={`${page.subhead} See an example build for ${page.trade} businesses, with the price on the page.`}
+  heading={page.heading}
+  subhead={page.subhead}
+  problemHeading={page.problemHeading}
+  faq={faq}
+  wall={[{ shots: turned(showcasePhones, at) }, { shots: turned(showcasePhones, at + 2) }, { shots: turned(showcasePhones, at + 4) }]}
+  ctaHeading="See your homepage"
+  ctaAccent="before you pay."
+  ctaLine="Pick a time for a short call. We'll look at what you have, then build your homepage for you to see first."
+>
+  <p slot="hero-note" class="text-soft mt-6 max-w-xl">
+    We built an example for this trade. <a href="#example" class="font-semibold text-white underline decoration-gold underline-offset-4">See it below.</a>
+  </p>
+
+  <p slot="problem" class="mt-6 max-w-2xl text-lg text-muted">{page.problem}</p>
+  <a slot="problem-aside" href={`/showcase/${example.slug}`} class="mx-auto block w-full max-w-[17rem]">
+    <Image src={showcasePhones[at]} alt={`The ${example.name} example site on a phone.`} widths={[320, 544]} sizes="17rem" class="w-full rounded-lg border border-line shadow-paper" />
+    <span class="mt-3 block text-center text-sm text-muted">Example build. Not a real business.</span>
+  </a>
+
+  <Section id="example" labelledby="example-title" tone="navy">
+    <SectionHeading
+      id="example-title"
+      title="The example we built"
+      accent={`for ${page.trade}.`}
+      intro={`${example.name} is not a real business. It is a full example site you can open and scroll on your phone.`}
+      tone="navy"
+    />
+    <div class="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-center">
+      <a href={`/showcase/${example.slug}`}>
+        <Image src={showcaseDesktops[at]} alt={`The ${example.name} example site on a desktop screen.`} widths={[640, 1100]} sizes="(min-width: 64rem) 44rem, 92vw" class="w-full rounded-lg" />
+      </a>
+      <div>
+        <p class="font-heading text-2xl font-bold text-white">What is on it</p>
+        <ul role="list" class="rule-soft mt-5 border-t">
+          {example.services.slice(0, 4).map((s) => (
+            <li class="rule-soft flex items-baseline justify-between gap-4 border-b py-3">
+              <span class="font-semibold text-white">{s.name}</span>
+              <span class="text-soft text-sm whitespace-nowrap">{s.from}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="text-soft mt-4 text-sm">Example services and prices. Your site carries your own.</p>
+        <a href={`/showcase/${example.slug}`} class="mt-6 inline-flex min-h-12 items-center font-bold text-gold underline underline-offset-4">Open the {example.name} example</a>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="needs" labelledby="needs-title" border={false}>
+    <SectionHeading id="needs-title" title={`What a ${page.trade} site`} accent="has to do." />
+    <IconGrid items={page.needs} />
+  </Section>
+
+  <Section id="price" labelledby="price-title">
+    <SectionHeading id="price-title" title="The price," accent="up front." intro={`${price}. We build your homepage first, and you only pay if you like it.`} />
+    <p class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <BookButton service="website" size="lg" label="Get my homepage" />
+      <a href="/websites" class="link font-semibold">Everything in a website build</a>
+    </p>
+  </Section>
+</ServiceLayout>
