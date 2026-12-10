@@ -1,0 +1,293 @@
+---
+// Homepage scroll film: four short scenes (public/film) that play as you
+// scroll, one caption per scene. The scenes are illustrations, not our jobs.
+//
+// Frames are WebP stills, 48 per scene, in two sets: d (16:9) and m (the
+// middle 9:16, for phones held upright). Nothing loads until the section is
+// about a screen away. Reduced motion, data saver and no JavaScript get four
+// stills with the same captions instead.
+const FRAMES = 48;
+const scenes = [
+  { title: "The phone rings while you are on a job.", text: "You cannot pick up with a wand in your hand. The caller tries the next name on the list.", href: "/ai-receptionist", link: "See the AI receptionist" },
+  { title: "We pick up and book the estimate.", text: "The AI receptionist answers, takes the details and puts the visit on your calendar.", href: "/ai-receptionist", link: "How the receptionist works" },
+  { title: "Your website sells while you sleep.", text: "A fast page built for phones that shows your work and asks for the call.", href: "/websites", link: "See example sites" },
+  { title: "Your ad puts the work in front of people.", text: "We cut your own clips into short video ads for Reels, TikTok and Facebook.", href: "/commercials", link: "See the video ads" },
+];
+---
+
+<section id="film" class="film on-navy" aria-labelledby="film-title" data-film data-frames={FRAMES}>
+  <h2 id="film-title" class="sr-only">How the front office runs, in four scenes</h2>
+  <div class="film-stick" data-film-stick>
+    <canvas class="film-canvas" data-film-canvas aria-hidden="true"></canvas>
+    <ol role="list" class="film-caps container-page">
+      {scenes.map((s, i) => (
+        <li class="film-cap" data-film-cap>
+          <img class="film-still" src={`/film/m/${i + 1}/01.webp`} alt="" width="406" height="720" loading="lazy" decoding="async" />
+          <div class="film-words">
+            <p class="film-count" aria-hidden="true">{i + 1} / {scenes.length}</p>
+            <h3 class="film-title">{s.title}</h3>
+            <p class="text-soft film-text">{s.text}</p>
+            <a class="film-link" href={s.href}>{s.link}</a>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="film-track" aria-hidden="true"><span class="film-fill" data-film-fill></span></div>
+  </div>
+</section>
+
+<style>
+  /* Plain version: four stills in a row with their captions. */
+  .film {
+    padding-block: 4rem;
+  }
+  .film-canvas,
+  .film-track {
+    display: none;
+  }
+  .film-caps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1.25rem;
+  }
+  .film-still {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+  .film-words {
+    margin-top: 1rem;
+  }
+  .film-count {
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-gold);
+  }
+  .film-title {
+    margin-top: 0.5rem;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: clamp(1.5rem, 5.4vw, 4.25rem);
+  }
+  .film-on .film-title {
+    font-size: clamp(2rem, 8vw, 4.75rem);
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+  .film-text {
+    margin-top: 0.75rem;
+    max-width: 34rem;
+    font-size: 1.0625rem;
+  }
+  .film-link {
+    display: inline-block;
+    margin-top: 1rem;
+    padding-block: 0.5rem;
+    font-weight: 700;
+    color: var(--color-white);
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+  @media (min-width: 64rem) {
+    .film-caps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .film:not(.film-on) .film-title {
+      font-size: 1.75rem;
+    }
+  }
+
+  /* Film version (class set by the script): the picture pins under the header
+     and the page's own scroll plays it. */
+  .film-on {
+    height: calc(100svh + 4 * 110svh);
+    padding-block: 0;
+  }
+  .film-on .film-stick {
+    position: sticky;
+    top: calc(4rem + 1px);
+    height: calc(100svh - 4rem - 1px);
+    overflow: hidden;
+    background: var(--color-navy);
+  }
+  .film-on .film-canvas {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* Navy rises from the bottom so the caption always sits on a dark ground. */
+  .film-on .film-stick::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--color-navy) 4%, color-mix(in srgb, var(--color-navy) 70%, transparent) 34%, transparent 68%);
+    pointer-events: none;
+  }
+  .film-on .film-caps {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .film-on .film-cap {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 0 1.25rem 3.25rem;
+    opacity: 0;
+    visibility: hidden;
+    will-change: opacity, transform;
+  }
+  .film-on .film-cap.is-on {
+    visibility: visible;
+  }
+  .film-on .film-still {
+    display: none;
+  }
+  .film-on .film-words {
+    max-width: 46rem;
+  }
+  .film-on .film-track {
+    display: block;
+    position: absolute;
+    inset: auto 0 0 0;
+    z-index: 1;
+    height: 3px;
+    background: color-mix(in srgb, var(--color-white) 16%, var(--color-navy));
+  }
+  .film-fill {
+    display: block;
+    height: 100%;
+    background: var(--color-gold);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+  @media (min-width: 48rem) {
+    .film-on .film-cap {
+      padding: 0 2rem 4.5rem;
+    }
+    .film-on .film-text {
+      font-size: 1.25rem;
+    }
+  }
+</style>
+
+<script>
+  const film = document.querySelector<HTMLElement>("[data-film]");
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  if (film && matchMedia("(prefers-reduced-motion: no-preference)").matches && !conn?.saveData) {
+    const stick = film.querySelector<HTMLElement>("[data-film-stick]")!;
+    const canvas = film.querySelector<HTMLCanvasElement>("[data-film-canvas]")!;
+    const fill = film.querySelector<HTMLElement>("[data-film-fill]")!;
+    const caps = [...film.querySelectorAll<HTMLElement>("[data-film-cap]")];
+    const ctx = canvas.getContext("2d")!;
+    const per = Number(film.dataset.frames);
+    const total = per * caps.length;
+    // Upright phones get the narrow set; it is a third of the weight.
+    const set = matchMedia("(max-width: 47.99rem) and (orientation: portrait)").matches ? "m" : "d";
+    const frames: (HTMLImageElement | undefined)[] = new Array(total);
+    const ready = new Uint8Array(total);
+    let want = 0;
+    let shown = -1;
+    let queued = false;
+
+    film.classList.add("film-on");
+
+    const size = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(canvas.clientWidth * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      shown = -1;
+    };
+
+    // The loaded frame closest to the one the scroll position asks for.
+    const nearest = (i: number) => {
+      for (let d = 0; d < total; d++) {
+        if (i - d >= 0 && ready[i - d]) return i - d;
+        if (i + d < total && ready[i + d]) return i + d;
+      }
+      return -1;
+    };
+
+    const draw = () => {
+      queued = false;
+      const i = nearest(want);
+      if (i < 0 || i === shown) return;
+      const img = frames[i]!;
+      const scale = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
+      const w = img.naturalWidth * scale;
+      const h = img.naturalHeight * scale;
+      ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+      shown = i;
+    };
+    const ask = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(draw);
+      }
+    };
+
+    const clamp = (v: number) => Math.min(1, Math.max(0, v));
+    const scroll = () => {
+      const range = film.offsetHeight - stick.offsetHeight;
+      const p = clamp((65 - film.getBoundingClientRect().top) / range);
+      want = Math.round(p * (total - 1));
+      fill.style.transform = `scaleX(${p.toFixed(4)})`;
+      caps.forEach((cap, i) => {
+        const t = p * caps.length - i;
+        // Each caption fades in over its first tenth and out over its last;
+        // the first is there from the start and the last stays to the end.
+        const a = clamp(Math.min(i === 0 ? 1 : t / 0.1, i === caps.length - 1 ? 1 : (1 - t) / 0.1));
+        const on = a > 0 && t >= 0 && (t <= 1 || i === caps.length - 1);
+        cap.classList.toggle("is-on", on);
+        cap.style.opacity = on ? a.toFixed(3) : "0";
+        cap.style.transform = `translate3d(0,${((1 - a) * 16).toFixed(1)}px,0)`;
+      });
+      ask();
+    };
+
+    // Coarse to fine: every eighth frame first, so there is something close
+    // to show anywhere in the film after about 24 requests.
+    const order: number[] = [];
+    for (const step of [8, 4, 2, 1]) for (let i = 0; i < total; i += step) if (!order.includes(i)) order.push(i);
+    let next = 0;
+    const pump = () => {
+      if (next >= order.length) return;
+      const i = order[next++];
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => {
+        ready[i] = 1;
+        ask();
+        pump();
+      };
+      img.onerror = pump;
+      img.src = `/film/${set}/${Math.floor(i / per) + 1}/${String((i % per) + 1).padStart(2, "0")}.webp`;
+      frames[i] = img;
+    };
+
+    new IntersectionObserver(
+      (entries, io) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        for (let k = 0; k < 6; k++) pump();
+      },
+      { rootMargin: "100% 0px" },
+    ).observe(film);
+
+    addEventListener("scroll", scroll, { passive: true });
+    addEventListener("resize", () => {
+      size();
+      scroll();
+    });
+    size();
+    scroll();
+  }
+</script>
