@@ -51,7 +51,7 @@ for (const path of pages) {
   for (const anchor of text.match(/<a\b[^>]*>/gi)||[]) {
     const href=tagAttr(anchor,"href");
     if(href && href.startsWith("tel:")) {
-      if (!["2624010826","12624010826"].includes(href.slice(4).replace(/\D/g,"")))
+      if (!["2629240951","12629240951"].includes(href.slice(4).replace(/\D/g,"")))
         failures.push(where+": unapproved tel: link ("+href+")");
       navTargets.add(where);
     }
@@ -68,7 +68,7 @@ for (const path of pages) {
   const showcase = where.replace(/\\/g,"/").startsWith("/showcase/");
   for(const value of phoneMatches) {
     if(showcase && /^\d{3}55501\d\d$/.test(value.replace(/\D/g,""))) continue;
-    if(value.replace(/\D/g,"")!=="2624010826" && !approvedHere.includes(value.replace(/\D/g,"")))
+    if(value.replace(/\D/g,"")!=="2629240951" && !approvedHere.includes(value.replace(/\D/g,"")))
       failures.push(where+": possible unapproved visible phone number "+value);
   }
 }
