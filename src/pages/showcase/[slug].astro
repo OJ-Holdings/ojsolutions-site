@@ -32,11 +32,12 @@ const vars = `--bg:${t.bg};--ink:${t.ink};--soft:${t.soft};--accent:${t.accent};
   <body class="sc" data-showcase={s.slug} data-font={t.font} data-layout={t.layout} style={vars}>
     <p class="sc-note">
       Showcase build by OJ Solutions. {s.name} is not a real business.
-      <a href="/#work">Back to OJ Solutions</a>
+      <span data-biz-note hidden>{" "}Shown with your name as a preview.</span>
+      <a href="/#showcase">Back to OJ Solutions</a>
     </p>
     {s.wash ? <Brightside s={s} /> : (<>
     <header class="sc-head sc-wrap">
-      <a href="#top" class="sc-logo">{s.name}</a>
+      <a href="#top" class="sc-logo" data-biz>{s.name}</a>
       <nav aria-label="Sections" class="sc-nav">
         <a href="#services">Services</a>
         <a href="#how">How it works</a>
@@ -104,10 +105,25 @@ const vars = `--bg:${t.bg};--ink:${t.ink};--soft:${t.soft};--accent:${t.accent};
     </main>
 
     <footer class="sc-foot sc-wrap">
-      <p><strong>{s.name}</strong> · {s.trade}</p>
+      <p><strong data-biz>{s.name}</strong> · {s.trade}</p>
       <p>A showcase build by OJ Solutions, not a real business. <a href="/websites">Want a site like this?</a></p>
     </footer>
     </>)}
+    <script is:inline>
+      // A name typed on ojsolutions.org (kept in this browser only) shows in place of the
+      // example name. The note above still says this is a showcase build.
+      (() => {
+        const spots = [...document.querySelectorAll("[data-biz]")].map((el) => [el, el.innerHTML]);
+        const note = document.querySelector("[data-biz-note]");
+        window.ojBiz = (name) => {
+          const n = String(name || "").trim().slice(0, 40);
+          for (const [el, original] of spots) n ? (el.textContent = n) : (el.innerHTML = original);
+          if (note) note.hidden = !n;
+        };
+        try { window.ojBiz(sessionStorage.getItem("oj-biz")); } catch {}
+        if (window.top !== window) document.documentElement.classList.add("sc-framed");
+      })();
+    </script>
   </body>
 </html>
 
@@ -138,6 +154,29 @@ const vars = `--bg:${t.bg};--ink:${t.ink};--soft:${t.soft};--accent:${t.accent};
   .sc-wrap {
     width: min(100% - 2rem, 76rem);
     margin-inline: auto;
+  }
+  /* Opened from the showcase grid on ojsolutions.org: the card grows into this page. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+    :root:has(body.sc) {
+      view-transition-name: sc-build;
+    }
+    ::view-transition-group(sc-build) {
+      animation-duration: 420ms;
+      animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    ::view-transition-old(sc-build),
+    ::view-transition-new(sc-build) {
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 0;
+    }
+  }
+  /* Inside the grid's small live frame: no scrollbar. */
+  .sc-framed {
+    scrollbar-width: none;
   }
   .sc-note {
     padding: 0.6rem 1rem;

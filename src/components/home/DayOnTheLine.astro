@@ -167,7 +167,7 @@ const bookClass =
               Want to hear it first? <a href="/demo" class="font-semibold text-white underline decoration-gold underline-offset-4">Listen to a recorded call with our AI.</a>
             </p>
           )}
-          <a class="dl-only dl-skip" href="#dl-end">Skip the day</a>
+          <p class="dl-only dl-skips"><a class="dl-skip" href="#showcase">See example sites</a><a class="dl-skip" href="#dl-end">Skip the day</a></p>
         </div>
         <div id="dl-capw" hidden>
           <p class="dl-cap" id="dl-cap"></p>
@@ -309,6 +309,7 @@ const bookClass =
   @media (hover: hover) and (pointer: fine) {
     .dl .tick:hover { transform: scale(1.15); }
   }
+  :root.dl-on .dl .dl-skips { display: flex; flex-wrap: wrap; gap: 4px 20px; }
   .dl-skip { margin-top: 12px; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; width: max-content; }
   :root.dl-on .dl .dl-tally { display: flex; gap: 30px; margin-top: 24px; }
   :root.dl-on .dl .dl-tally[hidden] { display: none; }

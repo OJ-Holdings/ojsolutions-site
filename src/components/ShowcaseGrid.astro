@@ -1,0 +1,412 @@
+---
+// The six showcase builds, all on screen at once. One card at a time runs the
+// real site in a small frame and scrolls it by itself; the rest show a still.
+// A visitor can type a business name and see it on every build (it stays in
+// their browser's sessionStorage, nothing is sent). A tap opens the full site,
+// and the card grows into it where the browser supports view transitions.
+// Reduced motion, data saver or no JavaScript: stills and plain links.
+import { Image } from "astro:assets";
+import { SHOWCASE } from "../data/showcase";
+
+interface Props {
+  id?: string;
+}
+const { id = "showcase" } = Astro.props;
+const shots = import.meta.glob<{ default: ImageMetadata }>("../assets/work/showcase-*.jpg", { eager: true });
+const shot = (slug: string, phone = false) => shots[`../assets/work/showcase-${slug}${phone ? "-phone" : ""}.jpg`].default;
+---
+
+<section id={id} class="on-navy sg py-16 sm:py-24" aria-labelledby={`${id}-title`} data-sg>
+  <div class="container-page">
+    <div class="sg-top">
+      <div class="max-w-3xl">
+        <h2 id={`${id}-title`} class="display-2">Six trades. <span class="tone">Six working sites.</span></h2>
+        <p class="text-soft mt-5 max-w-2xl text-lg sm:text-xl">
+          Showcase builds we made to show what your site could look like. Each one is a real, working page. Tap one to open it.
+        </p>
+      </div>
+      <form class="sg-name" data-sg-form>
+        <label for={`${id}-name`} class="sg-name-label">Put your business name on them</label>
+        <input id={`${id}-name`} class="sg-name-input" type="text" maxlength="40" autocomplete="organization" placeholder="Your business name" data-sg-name />
+        <p class="sg-name-note">Stays in your browser. Nothing is sent.</p>
+      </form>
+    </div>
+
+    <ul role="list" class="sg-grid">
+      {SHOWCASE.map((s) => (
+        <li class="sg-card" data-sg-card={s.slug}>
+          <div class="sg-frame" data-sg-frame>
+            <span class="sg-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="sg-screen" data-sg-screen>
+              <Image src={shot(s.slug, true)} alt="" widths={[240, 390]} sizes="46vw" class="sg-still sg-still-phone" loading="lazy" decoding="async" />
+              <Image src={shot(s.slug)} alt="" widths={[420, 720]} sizes="24rem" class="sg-still sg-still-wide" loading="lazy" decoding="async" />
+              <span class="sg-stamp" data-sg-stamp hidden></span>
+            </span>
+          </div>
+          <a href={`/showcase/${s.slug}`} class="sg-link" data-sg-link>
+            <span class="sg-title">{s.name}</span>
+            <span class="sg-kind">{s.trade} website <span class="sg-tag">Showcase build</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script is:inline>
+  // Coming back from a build: name its card before the first paint so the page shrinks back into it.
+  try {
+    const last = sessionStorage.getItem("oj-last-build");
+    const frame = last && document.querySelector(`[data-sg-card="${CSS.escape(last)}"] [data-sg-frame]`);
+    if (frame) frame.style.viewTransitionName = "sc-build";
+  } catch {}
+</script>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-sg]");
+  if (root) {
+    const cards = [...root.querySelectorAll<HTMLElement>("[data-sg-card]")];
+    const input = root.querySelector<HTMLInputElement>("[data-sg-name]")!;
+    const store = {
+      get: (k: string) => { try { return sessionStorage.getItem(k) || ""; } catch { return ""; } },
+      set: (k: string, v: string) => { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch {} },
+    };
+
+    // Open: remember the card so the grow (and the way back) lands on it.
+    for (const card of cards) {
+      card.querySelector("[data-sg-link]")!.addEventListener("click", () => {
+        for (const c of cards) c.querySelector<HTMLElement>("[data-sg-frame]")!.style.viewTransitionName = "";
+        card.querySelector<HTMLElement>("[data-sg-frame]")!.style.viewTransitionName = "sc-build";
+        store.set("oj-last-build", card.dataset.sgCard!);
+      });
+    }
+
+    // One live frame, moved to whichever card is active.
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator as any).connection?.saveData;
+    const frame = document.createElement("iframe");
+    frame.className = "sg-live";
+    frame.tabIndex = -1;
+    frame.setAttribute("aria-hidden", "true");
+    frame.setAttribute("inert", "");
+    frame.title = "";
+    let active: HTMLElement | null = null;
+    let y = 0;
+    let hold = 0;
+    let last = 0;
+    let visible = false;
+
+    const name = () => input.value.trim().slice(0, 40);
+    const paint = () => {
+      const n = name();
+      for (const card of cards) {
+        const stamp = card.querySelector<HTMLElement>("[data-sg-stamp]")!;
+        stamp.textContent = n;
+        stamp.hidden = !n || card === active;
+      }
+      try { (frame.contentWindow as any)?.ojBiz?.(n); } catch {}
+    };
+
+    const fit = () => {
+      if (!active) return;
+      const screen = active.querySelector<HTMLElement>("[data-sg-screen]")!;
+      const wide = matchMedia("(min-width: 60rem)").matches;
+      const w = wide ? 1280 : 390;
+      const scale = screen.clientWidth / w;
+      frame.style.width = w + "px";
+      frame.style.height = Math.ceil(screen.clientHeight / scale) + "px";
+      frame.style.transform = `scale(${scale})`;
+    };
+
+    const activate = (card: HTMLElement | null) => {
+      if (card === active) return;
+      active?.removeAttribute("data-live");
+      active = card;
+      frame.remove();
+      frame.removeAttribute("data-ready");
+      if (!card) return paint();
+      y = 0;
+      hold = 0;
+      card.querySelector("[data-sg-screen]")!.append(frame);
+      fit();
+      frame.src = `/showcase/${card.dataset.sgCard}`;
+      paint();
+    };
+    frame.addEventListener("load", () => {
+      if (!active) return;
+      paint();
+      frame.setAttribute("data-ready", "");
+      active.setAttribute("data-live", "");
+    });
+
+    const tick = (now: number) => {
+      const dt = Math.min(now - last, 64);
+      last = now;
+      const win = frame.contentWindow;
+      if (visible && active && frame.hasAttribute("data-ready") && win) {
+        try {
+          const doc = win.document.documentElement;
+          const max = doc.scrollHeight - win.innerHeight;
+          if (hold > 0) hold -= dt;
+          else {
+            y += dt * (win.innerWidth > 800 ? 0.14 : 0.09);
+            if (y >= max) {
+              y = 0;
+              hold = 1600;
+            }
+          }
+          win.scrollTo({ top: y, behavior: "instant" as ScrollBehavior });
+        } catch {}
+      }
+      requestAnimationFrame(tick);
+    };
+
+    const nearest = () => {
+      const mid = innerHeight / 2;
+      let best: HTMLElement | null = null;
+      let gap = Infinity;
+      for (const card of cards) {
+        const r = card.getBoundingClientRect();
+        const d = Math.abs(r.top + r.height / 2 - mid);
+        if (d < gap) (gap = d), (best = card);
+      }
+      return best;
+    };
+
+    if (!calm) {
+      const hover = matchMedia("(hover: hover)").matches;
+      let queued = false;
+      const pick = () => {
+        queued = false;
+        if (visible && (!hover || !active)) activate(hover ? cards[0] : nearest());
+      };
+      new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        if (visible) pick();
+        else activate(null);
+      }, { rootMargin: "-10% 0px" }).observe(root);
+      addEventListener("scroll", () => { if (!queued && !hover) (queued = true), requestAnimationFrame(pick); }, { passive: true });
+      addEventListener("resize", fit);
+      if (hover) for (const card of cards) {
+        card.addEventListener("pointerenter", () => activate(card));
+        card.addEventListener("focusin", () => activate(card));
+      }
+      requestAnimationFrame(tick);
+    }
+
+    input.value = store.get("oj-biz");
+    input.addEventListener("input", () => {
+      store.set("oj-biz", name());
+      paint();
+    });
+    root.querySelector("[data-sg-form]")!.addEventListener("submit", (e) => e.preventDefault());
+    paint();
+  }
+</script>
+
+<style is:global>
+  .sg-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .sg-name {
+    width: min(100%, 22rem);
+  }
+  .sg-name-label {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+  .sg-name-input {
+    margin-top: 0.6rem;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0 1rem;
+    border: 2px solid var(--color-gold);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    color: var(--color-navy);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  .sg-name-input::placeholder {
+    color: var(--color-muted);
+    font-weight: 400;
+  }
+  .sg-name-note {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: rgb(255 255 255 / 0.7);
+  }
+  .sg-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 0.875rem;
+    margin-top: 2.5rem;
+  }
+  .sg-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+  .sg-frame {
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    border-radius: var(--radius-lg);
+    background: #06101e;
+    transition:
+      border-color 200ms var(--ease-out),
+      transform 200ms var(--ease-out);
+  }
+  .sg-card[data-live] .sg-frame,
+  .sg-card:focus-within .sg-frame {
+    border-color: var(--color-gold);
+  }
+  .sg-card:active .sg-frame {
+    transform: scale(0.985);
+  }
+  .sg-bar {
+    display: flex;
+    gap: 5px;
+    padding: 7px 9px;
+    border-bottom: 1px solid rgb(255 255 255 / 0.14);
+  }
+  .sg-bar i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.3);
+  }
+  .sg-screen {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 39 / 62;
+  }
+  .sg-still {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+  .sg-live {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 0;
+    transform-origin: 0 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 300ms ease;
+  }
+  .sg-live[data-ready] {
+    opacity: 1;
+  }
+  .sg-stamp {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    max-width: 88%;
+    padding: 0.35em 0.7em;
+    border-radius: var(--radius-sm);
+    background: var(--color-gold);
+    color: var(--color-navy);
+    font-family: var(--font-heading);
+    font-size: clamp(0.95rem, 3.4vw, 1.5rem);
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    line-height: 1.1;
+    text-align: center;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    transform: translate(-50%, -50%) rotate(-4deg);
+  }
+  .sg-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    outline: none;
+  }
+  /* The whole card is the link. */
+  .sg-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .sg-title {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+  .sg-kind {
+    font-size: 0.875rem;
+    color: rgb(255 255 255 / 0.75);
+  }
+  .sg-tag {
+    display: inline-block;
+    margin-left: 0.35rem;
+    padding: 0.05rem 0.4rem;
+    border: 1px solid var(--color-gold);
+    border-radius: var(--radius-sm);
+    color: var(--color-gold);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .sg-still-wide {
+    display: none;
+  }
+  @media (min-width: 60rem) {
+    .sg-still-wide {
+      display: block;
+    }
+    .sg-still-phone {
+      display: none;
+    }
+    .sg-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.5rem 1.75rem;
+    }
+    .sg-screen {
+      aspect-ratio: 16 / 10;
+    }
+    .sg-title {
+      font-size: 1.375rem;
+    }
+    .sg-stamp {
+      font-size: 1.5rem;
+    }
+  }
+
+  /* A tapped card grows into its site, and the site shrinks back into the card. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+    ::view-transition-group(sc-build) {
+      animation-duration: 420ms;
+      animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    ::view-transition-old(sc-build),
+    ::view-transition-new(sc-build) {
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 0;
+    }
+  }
+</style>

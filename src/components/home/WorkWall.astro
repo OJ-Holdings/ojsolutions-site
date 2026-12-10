@@ -5,14 +5,11 @@
 // tagged "Showcase build". Screenshots live in src/assets/work.
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import { SHOWCASE } from "../../data/showcase";
 import { mediaAvailable } from "../../lib/media";
 import extSite from "../../assets/work/ojexteriorcare-desktop.jpg";
 import essSite from "../../assets/work/ojessentials-desktop.jpg";
 import thisSite from "../../assets/work/ojsolutions-desktop.jpg";
 
-const shots = import.meta.glob<{ default: ImageMetadata }>("../../assets/work/showcase-*.jpg", { eager: true });
-const shot = (slug: string) => shots[`../../assets/work/showcase-${slug}.jpg`].default;
 const poster = mediaAvailable("/media/commercial-hero-poster.webp") ? "/media/commercial-hero-poster.webp" : "/media/commercial-30-poster.webp";
 
 type Job = { name: string; kind: string; tag: string; href: string; external?: boolean; image?: ImageMetadata; alt: string };
@@ -21,23 +18,15 @@ const jobs: Job[] = [
   { name: "OJ Exterior Care", kind: "Video ad", tag: "Our company", href: "/commercials", alt: "Our OJ Exterior Care ad, shot on real jobs" },
   { name: "OJ Essentials", kind: "Online store", tag: "Our store", href: "https://ojessentials.store", external: true, image: essSite, alt: "The OJ Essentials online store" },
   { name: "OJ Solutions", kind: "Website", tag: "This site", href: "/", image: thisSite, alt: "The OJ Solutions website" },
-  ...SHOWCASE.map((s) => ({
-    name: s.name,
-    kind: `${s.trade} website`,
-    tag: "Showcase build",
-    href: `/showcase/${s.slug}`,
-    image: shot(s.slug),
-    alt: `${s.name}, a showcase ${s.trade.toLowerCase()} website`,
-  })),
 ];
 ---
 
 <section id="work" class="on-navy py-16 sm:py-24" aria-labelledby="work-title" data-wall>
   <div class="container-page flex flex-wrap items-end justify-between gap-6">
     <div class="max-w-3xl">
-      <h2 id="work-title" class="display-2">Jobs on <span class="tone">the board.</span></h2>
+      <h2 id="work-title" class="display-2">Built for <span class="tone">our own companies.</span></h2>
       <p class="text-soft mt-5 max-w-2xl text-lg sm:text-xl">
-        Sites and ads we built for our own companies, and showcase builds for other trades. Every one is live. Open any of them.
+        The sites, the store and the ad we made for our own businesses. Every one is live. Open any of them.
       </p>
     </div>
     <div class="wall-arrows" data-wall-arrows hidden>
