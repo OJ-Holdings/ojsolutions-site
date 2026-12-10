@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../dist/", import.meta.url));
 // The demo line can be switched off in src/config.ts (PHONE = ""); then no page may link it.
 const lineOn = /export const PHONE: string = "[^"]+";/.test(readFileSync(fileURLToPath(new URL("../src/config.ts", import.meta.url)), "utf8"));
-const demoLine = (page, message) => lineOn ? assert.match(page, /tel:\+12624010826/, message) : assert.doesNotMatch(page, /href="tel:|401-0826/, "Demo line is off but still shown");
+const demoLine = (page, message) => lineOn ? assert.match(page, /tel:\+12629240951/, message) : assert.doesNotMatch(page, /href="tel:|401-0826/, "Demo line is off but still shown");
 const routes = [
   "index", "book", "services", "demo", "about", "ai-receptionist",
   "websites", "commercials", "calls-and-data",

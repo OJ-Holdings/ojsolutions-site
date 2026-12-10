@@ -25,9 +25,9 @@ export const EMAIL: string = "ojsolutionshq@gmail.com";
 
 // Format it the way you want it shown, e.g. "(555) 123-4567".
 // Approved live AI demonstration number. Do not show a personal or Exterior Care business line.
-// Empty while the demo line is down (December 2026): every "Call our AI" button and line
-// hides, and Request a call takes the lead. Set it back to "(262) 401-0826" when it answers.
-export const PHONE: string = "";
+// Set to "" if the line goes down: every "Call our AI" button and line hides, and Request a
+// call takes the lead. The old number (262) 401-0826 is dead; never show it.
+export const PHONE: string = "(262) 924-0951";
 
 // The tel: link for PHONE, or "" when there is no number.
 export const PHONE_TEL: string = PHONE.trim() ? "tel:+1" + PHONE.replace(/\D/g, "").slice(-10) : "";
