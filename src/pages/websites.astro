@@ -4,13 +4,13 @@ import Section from "../components/Section.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import IconGrid from "../components/IconGrid.astro";
 import PricingOptions from "../components/PricingOptions.astro";
-import HeroDevices from "../components/websites/HeroDevices.astro";
 import PhoneCompare from "../components/websites/PhoneCompare.astro";
 import BuildCards from "../components/websites/BuildCards.astro";
 import ProcessSteps from "../components/websites/ProcessSteps.astro";
 import WashScene from "../components/showcase/WashScene.astro";
 import ShowcaseGrid from "../components/ShowcaseGrid.astro";
 import BookButton from "../components/BookButton.astro";
+import { showcasePhones, showcaseDesktops, turned } from "../lib/wall";
 import { PRICING, money } from "../data/pricing";
 
 const web = PRICING.website;
@@ -162,16 +162,13 @@ const faq = [
   subhead="We build fast, phone-first sites that make it easy to call or book you. See your own homepage before you pay."
   problemHeading="Most people find you on their phone."
   faq={faq}
+  wall={[{ shots: showcasePhones }, { shots: showcaseDesktops }, { shots: turned(showcasePhones, 3) }]}
   ctaHeading="Let's look at"
   ctaAccent="your site."
   ctaLine="Pick a time for a short call. We'll go over what you have, then build your homepage for you to see before you pay."
 >
-  <HeroDevices slot="hero-aside" />
-
   <p slot="hero-note" class="text-soft mt-6 max-w-xl">
-    See our work:{" "}
-    <a href="https://ojexteriorcare.com" target="_blank" rel="noopener" class="link py-3">ojexteriorcare.com<span class="sr-only"> (opens in a new tab)</span></a>{" "}
-    and the site you're on now.
+    Example builds for six trades. <a href="#showcase" class="font-semibold text-white underline decoration-gold underline-offset-4">Open any of them.</a>
   </p>
 
   <Fragment slot="problem">

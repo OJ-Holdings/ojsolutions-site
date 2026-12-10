@@ -13,6 +13,7 @@
 // and add the service to SERVICES in src/lib/site.ts.
 import BaseLayout from "./BaseLayout.astro";
 import Hero from "../components/Hero.astro";
+import WallHero, { type WallColumn } from "../components/WallHero.astro";
 import Section from "../components/Section.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import FaqSection, { type FaqItem } from "../components/FaqSection.astro";
@@ -37,6 +38,9 @@ interface Props {
   ctaLine?: string;
   /** Lead the hero and final call to action with the live AI demo line. */
   callFirst?: boolean;
+  /** Three columns of pictures for a full-height wall hero (WallHero). The
+      hero-aside slot then sits in front of the wall. */
+  wall?: WallColumn[];
 }
 
 const {
@@ -52,16 +56,25 @@ const {
   ctaAccent,
   ctaLine,
   callFirst = false,
+  wall,
 } = Astro.props;
 const hasProblemAside = Astro.slots.has("problem-aside");
 ---
 
 <BaseLayout title={title} description={description} service={service}>
-  <Hero title={heading} highlight={highlight} subhead={subhead} service={service} callFirst={callFirst}>
-    <slot name="hero-secondary" slot="secondary" />
-    <slot name="hero-note" slot="note" />
-    {Astro.slots.has("hero-aside") && <Fragment slot="aside"><slot name="hero-aside" /></Fragment>}
-  </Hero>
+  {wall ? (
+    <WallHero title={heading} highlight={highlight} subhead={subhead} service={service} callFirst={callFirst} columns={wall} front={Astro.slots.has("hero-aside")}>
+      <slot name="hero-secondary" slot="secondary" />
+      <slot name="hero-note" slot="note" />
+      {Astro.slots.has("hero-aside") && <Fragment slot="front"><slot name="hero-aside" /></Fragment>}
+    </WallHero>
+  ) : (
+    <Hero title={heading} highlight={highlight} subhead={subhead} service={service} callFirst={callFirst}>
+      <slot name="hero-secondary" slot="secondary" />
+      <slot name="hero-note" slot="note" />
+      {Astro.slots.has("hero-aside") && <Fragment slot="aside"><slot name="hero-aside" /></Fragment>}
+    </Hero>
+  )}
 
   <slot name="after-hero" />
 
