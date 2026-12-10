@@ -9,6 +9,7 @@ import Ticket from "../components/world/Ticket.astro";
 import { RECEPTIONIST_FAQ } from "../lib/receptionist-offer";
 import { TRADES } from "../data/trade-calls.js";
 import { PHONE_TEL } from "../config";
+import { TRADE_WEBSITES } from "../data/trade-websites";
 
 import { trades, type Trade } from "../data/industries";
 interface Props { trade: Trade; }
@@ -27,6 +28,7 @@ const stories = TRADES as unknown as Record<string, { calls: [string, string, st
 const calls = stories[({ electricians: "electrical", "water-damage-restoration": "water-damage" } as Record<string, string>)[short] ?? short].calls;
 // The same calls as tiles in the opener's rings.
 const wallCalls = calls.map(([, , result, , lines]) => ({ trade: trade.name, ask: lines[0], answer: lines[1], result }));
+const site4 = TRADE_WEBSITES.find((t) => t.receptionist === trade.slug);
 const faq = [
   {
     q: `What does the AI ask a ${tradeLower} caller?`,
@@ -102,7 +104,7 @@ const tradeJsonLd = {
           </li>
         ))}
       </ul>
-      <p class="mt-7 text-muted">Services, availability, integrations, and approvals are configured for each business. <a href="/ai-receptionist" class="link">See what's included and the price</a>.</p>
+      <p class="mt-7 text-muted">Services, availability, integrations, and approvals are configured for each business. <a href="/ai-receptionist" class="link">See what's included and the price</a>.{site4 && <>{" "}Need a site too? <a href={`/${site4.slug}`} class="link">Websites for {site4.trade} businesses</a>.</>}</p>
     </div>
   </section>
   <section class="border-t border-line py-16 sm:py-20" aria-labelledby="calls-title">

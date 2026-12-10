@@ -12,6 +12,7 @@ import ShowcaseGrid from "../components/ShowcaseGrid.astro";
 import BookButton from "../components/BookButton.astro";
 import { showcasePhones, turned } from "../lib/wall";
 import { PRICING, money } from "../data/pricing";
+import { TRADE_WEBSITES } from "../data/trade-websites";
 
 const web = PRICING.website;
 const plan = web.monthlyPlan;
@@ -217,6 +218,7 @@ const faq = [
     />
     <ProcessSteps steps={offerSteps} />
     <p class="mt-10"><BookButton service="website" size="lg" label="Get my homepage" /></p>
+    <p class="mt-8 text-muted">By trade:{" "}{TRADE_WEBSITES.map((t, i) => <>{i > 0 && ", "}<a href={`/${t.slug}`} class="link">{t.trade}</a></>)}.</p>
   </Section>
 
   <ShowcaseGrid />
