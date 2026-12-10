@@ -18,6 +18,7 @@ import WorkShowcase from "../components/commercials/WorkShowcase.astro";
 import type { IconName } from "../components/Icon.astro";
 import { PRICING, money } from "../data/pricing";
 import { mediaAvailable } from "../lib/media";
+import { adFrames, turned } from "../lib/wall";
 
 const hasV2Full = mediaAvailable("/media/OJ_Solutions_Commercial_v2_hero30.mp4");
 const hasV2Short = mediaAvailable("/media/OJ_Solutions_Commercial_v2_cut15.mp4");
@@ -93,13 +94,14 @@ const faq = [
   subhead="Send us your idea and the clips you already have. We turn them into a scroll-stopping ad for Reels, TikTok, Facebook and your website."
   problemHeading="If you're not on video, you're easy to miss."
   faq={faq}
+  wall={[{ shots: adFrames, frame: true }, { shots: turned(adFrames, 2), frame: true }, { shots: turned(adFrames, 4), frame: true }]}
   ctaHeading="Got clips?"
   ctaAccent="Let's make an ad."
   ctaLine="Pick a time for a short call and tell us the idea."
 >
   <Button slot="hero-secondary" href="#our-work" variant="outline" size="lg">See the example</Button>
 
-  <figure slot="hero-aside" class="mx-auto w-full max-w-[20rem] lg:mr-0">
+  <figure slot="hero-aside" class="w-full">
     <EditMonitor
       src={fullCut.src}
       poster={fullCut.poster}

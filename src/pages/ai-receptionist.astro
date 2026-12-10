@@ -56,7 +56,7 @@ const hasStats = /^https?:\/\//i.test(STATS_SOURCE_URL.trim());
         const t = d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
         if (t === shown) return;
         shown = t;
-        h1.innerHTML = "It's " + t + ". <span class='mark-gold'>Who's answering your phone?</span>";
+        h1.innerHTML = "It's " + t + ".<br class='rc-br'> <span class='mark-gold'>Who's answering your phone?</span>";
         // Before 6 AM is still last night's sky.
         let hr = d.getHours() + d.getMinutes() / 60;
         if (hr < 6) hr += 24;
@@ -136,6 +136,23 @@ const hasStats = /^https?:\/\//i.test(STATS_SOURCE_URL.trim());
 <style is:global>
   .rc-top {
     position: relative;
+  }
+  .rc-br {
+    display: none;
+  }
+  /* On wide screens the top fills the first screen, and the time gets its own line. */
+  @media (min-width: 64rem) {
+    .rc-top {
+      display: flex;
+      min-height: calc(100svh - 4rem - 1px);
+      align-items: center;
+    }
+    .rc-top > .container-page {
+      width: 100%;
+    }
+    .rc-br {
+      display: block;
+    }
   }
   .rc-top > :not(.rc-sky) {
     position: relative;
