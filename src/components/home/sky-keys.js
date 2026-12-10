@@ -1,0 +1,4 @@
+// The sky through a day, shared by the homepage story and the receptionist
+// page's clock sky. Each key: hour, sky top, sky low, far hills, houses, near
+// house, ground, window glow, stars.
+export const K = [[6,'#1a2550','#f0a47a','#363f63','#272e4d','#181d36','#121629',.55,.35],[7.5,'#5a8fd0','#f7cfa2','#7690b3','#55688a','#323f58','#232c3d',.1,0],[9,'#78b2ea','#d6ecfb','#93b1cf','#6d84a2','#3d4c66','#293445',0,0],[13,'#6fb0ea','#cfe8fa','#96b4d2','#6f87a5','#3c4d66','#2a3647',0,0],[16.5,'#7aa9dc','#f5dcae','#8ea3c0','#66779a','#38435e','#272f42',0,0],[18.3,'#2f3f73','#f08c5c','#4f5675','#383f5e','#22283f','#181c2d',.6,.05],[19.6,'#16214a','#3f4d78','#29325c','#1d2546','#121831','#0e1225',.95,.4],[21,'#0d1636','#28345f','#202a52','#171f40','#0e142b','#0a0e20',1,.85],[24,'#060b1d','#162046','#18204a','#10173a','#0a0f26','#070a1a',.4,1]];
