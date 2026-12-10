@@ -29,6 +29,10 @@ The work-order redesign (pull requests 31 to 36, December 2026) added these clai
    - Where: /llms.txt (src/pages/llms.txt.ts), read by AI assistants
    - Confirm: both stay true for every customer setup.
 
+9. **"See your homepage before you pay": "We build your homepage first and send you the link. If you don't want it, you owe nothing."**
+   - Where: /websites, the offer section, the hero line and the first question (src/pages/websites.astro)
+   - Confirm: you will build a homepage for a prospect before any payment, for the six showcase trades, and charge nothing if they pass.
+
 ## October 2026 audit
 
 Every factual claim the site makes today, from the claims audit run in October 2026 on the redesign branch. Confirm each one is true before the redesign ships. Nothing here has been acted on yet.

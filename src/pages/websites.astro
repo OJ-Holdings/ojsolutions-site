@@ -8,6 +8,9 @@ import HeroDevices from "../components/websites/HeroDevices.astro";
 import PhoneCompare from "../components/websites/PhoneCompare.astro";
 import BuildCards from "../components/websites/BuildCards.astro";
 import ProcessSteps from "../components/websites/ProcessSteps.astro";
+import WashScene from "../components/showcase/WashScene.astro";
+import ShowcaseGrid from "../components/ShowcaseGrid.astro";
+import BookButton from "../components/BookButton.astro";
 import { PRICING, money } from "../data/pricing";
 
 const web = PRICING.website;
@@ -87,7 +90,26 @@ const steps = [
   },
 ];
 
+const offerSteps = [
+  {
+    title: "Send us three things",
+    body: "Your business name, your trade and a few photos of your work.",
+  },
+  {
+    title: "We build your homepage",
+    body: "On one of our trade builds, with your name, your services and your photos. You get a link.",
+  },
+  {
+    title: "You decide",
+    body: `Like it? It's ${money(web.build.price)} once or ${money(plan.monthly)} a month and we finish the site. Don't? You owe nothing.`,
+  },
+];
+
 const faq = [
+  {
+    q: "Do I pay before I see anything?",
+    a: "No. We build your homepage first and send you the link. If you don't want it, you owe nothing.",
+  },
   {
     q: "Can you redo my current site?",
     a: "Yes. We can rebuild what you have or start fresh.",
@@ -137,12 +159,12 @@ const faq = [
   description="Fast, phone-first websites with click-to-call and booking built in. New sites or rebuilds, designed, built, launched, and hosted for you."
   heading="Your website should be bringing you customers."
   highlight="customers."
-  subhead="We build fast, phone-first sites that make it easy to call or book you."
+  subhead="We build fast, phone-first sites that make it easy to call or book you. See your own homepage before you pay."
   problemHeading="Most people find you on their phone."
   faq={faq}
   ctaHeading="Let's look at"
   ctaAccent="your site."
-  ctaLine="Pick a time for a short call. We'll go over what you have and what we'd change."
+  ctaLine="Pick a time for a short call. We'll go over what you have, then build your homepage for you to see before you pay."
 >
   <HeroDevices slot="hero-aside" />
 
@@ -166,10 +188,46 @@ const faq = [
     <PhoneCompare />
   </Fragment>
 
+  <WashScene
+    id="old-to-new"
+    scene="site"
+    focus={0}
+    labelledby="old-to-new-title"
+    alt="An example roofing company's new website: dark, bold headline, one clear quote button."
+  >
+    <div class="ws-copy container-page">
+      <h2 id="old-to-new-title" class="display-1">
+        <span class="ws-before">The site <span class="mark-gold">you have.</span></span>
+        <span class="ws-after">The site <span class="mark-gold">you could have.</span></span>
+      </h2>
+      <p class="ws-hint" aria-hidden="true">Scroll to rebuild it</p>
+      <p class="ws-note">Example. Steep Pitch Roofing Co. is not a real business.</p>
+    </div>
+  </WashScene>
+  <script is:inline>
+    // Armed before first paint, so the new site never flashes up first.
+    if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      document.getElementById("old-to-new").classList.add("is-armed");
+    }
+  </script>
+
+  <Section id="offer" labelledby="offer-title" border={false}>
+    <SectionHeading
+      id="offer-title"
+      title="See your homepage"
+      accent="before you pay."
+      intro="We have builds ready for pressure washing, HVAC, roofing, plumbing, landscaping and electrical. Another trade? Ask on the call."
+    />
+    <ProcessSteps steps={offerSteps} />
+    <p class="mt-10"><BookButton service="website" size="lg" label="Get my homepage" /></p>
+  </Section>
+
+  <ShowcaseGrid />
+
   <Section id="our-builds" labelledby="our-builds-title" tone="navy">
     <SectionHeading
       id="our-builds-title"
-      title="Our builds"
+      title="Our own sites"
       intro="Two sites we built for our own businesses. Open them on your phone."
       tone="navy"
     />
@@ -197,3 +255,61 @@ const faq = [
     options={pricingOptions}
   />
 </ServiceLayout>
+
+<script>
+  const scene = document.querySelector<HTMLElement>("#old-to-new");
+  if (scene?.classList.contains("is-armed")) {
+    // If the motion code can't load, the scene falls back to the new site.
+    import("../components/showcase/wash")
+      .then((m) => m.mountWash([scene]))
+      .catch(() => scene.classList.remove("is-armed"));
+  }
+</script>
+
+<style is:global>
+  /* Pinned under the sticky header (4rem + 1px), so the top of each site shows. */
+  #old-to-new.is-armed .wash-stage {
+    top: 4.0625rem;
+    height: calc(100svh - 4.0625rem);
+  }
+  .ws-copy {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: clamp(2rem, 7svh, 4.5rem);
+  }
+  .ws-copy h2 {
+    display: grid;
+  }
+  .ws-before,
+  .ws-after {
+    grid-area: 1 / 1;
+  }
+  .ws-before,
+  .ws-hint {
+    display: none;
+  }
+  .wash.is-armed .ws-before {
+    display: block;
+    opacity: calc(1 - var(--t, 0) * 3);
+  }
+  .wash.is-armed .ws-after {
+    opacity: var(--done, 0);
+    transform: translateY(calc((1 - var(--done, 0)) * 0.35em));
+  }
+  .wash.is-armed .ws-hint {
+    display: block;
+    margin-top: 1rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: calc(1 - var(--t, 0) * 6);
+  }
+  .ws-note {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    color: rgb(255 255 255 / 0.8);
+  }
+</style>
