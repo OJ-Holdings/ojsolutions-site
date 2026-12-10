@@ -11,6 +11,7 @@ import Steps from "../Steps.astro";
 import BookButton from "../BookButton.astro";
 import Icon from "../Icon.astro";
 import { MORE_SERVICES, SERVICES } from "../../lib/site";
+import { showcasePhones, adFrames, turned } from "../../lib/wall";
 import type { MoreService } from "../../data/more-services";
 
 interface Props {
@@ -35,6 +36,7 @@ const related = [
   faq={s.faq}
   ctaHeading={s.ctaHeading}
   ctaLine={s.ctaLine}
+  wall={[{ shots: showcasePhones }, { shots: adFrames }, { shots: turned(showcasePhones, 3) }]}
 >
   <p slot="problem" class="mt-6 max-w-2xl text-lg text-muted">{s.problem}</p>
   <div slot="problem-aside"><slot name="aside" /></div>

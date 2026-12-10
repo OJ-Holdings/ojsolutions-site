@@ -1,13 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import BookButton from "../components/BookButton.astro";
+import WallHero from "../components/WallHero.astro";
+import { showcasePhones, turned } from "../lib/wall";
 import { PACKS } from "../data/pricing";
 import FaqSection from "../components/FaqSection.astro";
 import RequestForm from "../components/RequestForm.astro";
 import Ticket from "../components/world/Ticket.astro";
 import { RECEPTIONIST_FAQ } from "../lib/receptionist-offer";
 import { TRADES } from "../data/trade-calls.js";
-import { PHONE, PHONE_TEL } from "../config";
+import { PHONE_TEL } from "../config";
 
 import { trades, type Trade } from "../data/industries";
 interface Props { trade: Trade; }
@@ -24,6 +25,8 @@ const tradeLower = trade.name === trade.name.toUpperCase() ? trade.name : trade.
 const short = trade.slug.replace("ai-receptionist-for-", "");
 const stories = TRADES as unknown as Record<string, { calls: [string, string, string, number, string[]][] }>;
 const calls = stories[({ electricians: "electrical", "water-damage-restoration": "water-damage" } as Record<string, string>)[short] ?? short].calls;
+// The same calls as tiles in the opener's rings.
+const wallCalls = calls.map(([, , result, , lines]) => ({ trade: trade.name, ask: lines[0], answer: lines[1], result }));
 const faq = [
   {
     q: `What does the AI ask a ${tradeLower} caller?`,
@@ -69,31 +72,21 @@ const tradeJsonLd = {
   title={`AI Receptionist for ${trade.name} | OJ Solutions`}
   description={`An AI receptionist for ${tradeLower} businesses. It answers your calls, gathers the details, and books estimates while you are on the job.`}
 >
-  <section class="on-navy" data-trade-page={trade.slug}>
-    <div class="container-page grid gap-12 py-16 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:py-24">
-      <div>
-        <h1 class="display-1">{trade.title}</h1>
-        <p class="text-soft mt-6 max-w-2xl text-lg">{trade.situation} OJ Solutions configures its AI front desk around the work you actually do.</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          {PHONE_TEL && <a href={PHONE_TEL} data-demo-call class="inline-flex min-h-14 items-center rounded-lg bg-gold px-6 text-lg font-bold text-navy">Call our AI: {PHONE}</a>}
-          <BookButton variant="gold" size="lg" service="receptionist" label="Request a 15-min call"/>
-          {pack && <a href="/packages#packs-title" class="inline-flex min-h-12 items-center font-bold text-gold underline underline-offset-4">See the {pack.name} package</a>}
-        </div>
-        {PHONE_TEL ? <p class="text-soft mt-4 text-sm">Try the demo using a fake name, address and job description. Calls may be recorded.</p> : <p class="text-soft mt-4 text-sm"><a href="/demo" class="font-semibold text-white underline decoration-gold underline-offset-4">Listen to a recorded call with our AI.</a></p>}
+  <div data-trade-page={trade.slug}>
+    <WallHero
+      title={trade.title}
+      subhead={`${trade.situation} OJ Solutions configures its AI front desk around the work you actually do.`}
+      service="receptionist"
+      callFirst
+      columns={[{ calls: wallCalls }, { shots: showcasePhones }, { shots: turned(showcasePhones, 3) }]}
+    >
+      {pack && <a slot="secondary" href="/packages#packs-title" class="inline-flex min-h-12 items-center font-bold text-gold underline underline-offset-4">See the {pack.name} package</a>}
+      <div slot="note">
+      {PHONE_TEL ? <p class="text-soft mt-4 text-sm">Try the demo using a fake name, address and job description. Calls may be recorded.</p> : <p class="text-soft mt-4 text-sm"><a href="/demo" class="font-semibold text-white underline decoration-gold underline-offset-4">Listen to a recorded call with our AI.</a></p>}
+      <p class="text-soft mt-2 text-sm">The calls shown are for illustration. Example call. Not a customer recording.</p>
       </div>
-      <Ticket
-        number="0400"
-        title="Incoming call"
-        fields={[
-          { label: "Trade", value: trade.name },
-          { label: "Caller", value: `"${trade.example}"` },
-          { label: "AI", value: "Taking the details" },
-        ]}
-        caption="Example call. Not a customer recording."
-        live
-      />
-    </div>
-  </section>
+    </WallHero>
+  </div>
   <section class="container-page grid gap-12 py-16 lg:grid-cols-[.85fr_1.15fr] lg:py-24">
     <div>
       <h2 class="display-2">Capture the information before the lead disappears.</h2>
