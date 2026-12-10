@@ -1,11 +1,10 @@
 ---
-// Homepage hero: "A day on the line". Scrolling runs one example working day
-// (6 AM to midnight) on a contractor's phone over a drawn street whose light
-// follows the sun, while four made-up calls ring in and the AI takes each one.
-// The story turns on before first paint unless the visitor asked for reduced
-// motion. Without it (reduced motion or no JavaScript) this is the static hero
-// with the animated example call beside it. Script: ./day-on-the-line.js.
-import CallDemo from "./CallDemo.astro";
+// "A day on the line", on the receptionist page under its hero. Scrolling runs
+// one example working day (6 AM to midnight) on a contractor's phone over a
+// drawn street whose light follows the sun, while four made-up calls ring in
+// and the AI takes each one. The story turns on before first paint unless the
+// visitor asked for reduced motion; without it (reduced motion or no
+// JavaScript) the section is hidden. Script: ./day-on-the-line.js.
 import { bookingHref } from "../../lib/site";
 import { PHONE, PHONE_TEL } from "../../config";
 
@@ -146,10 +145,10 @@ const bookClass =
       <div class="dl-copy">
         <div class="dl-clock" id="dl-clk" aria-hidden="true">6:00<small>AM</small></div>
         <div id="dl-intro">
-          <p class="dl-eyebrow mb-5 text-sm font-bold tracking-widest text-gold uppercase">AI receptionists · Websites · Video ads</p>
-          <h1 id="hero-title" class="display-1 max-w-[13ch] sm:max-w-none lg:max-w-[12ch]">
+          <p class="dl-eyebrow mb-5 text-sm font-bold tracking-widest text-gold uppercase">One example day</p>
+          <h2 id="hero-title" class="display-1 max-w-[13ch] sm:max-w-none lg:max-w-[12ch]">
             You're on the job. <span class="mark-gold">Your phone still gets answered.</span>
-          </h1>
+          </h2>
           <p class="dl-sub text-soft mt-6 max-w-xl text-lg sm:mt-8 sm:text-xl">
             <span class="dl-long">An AI receptionist that answers your calls, captures the lead and books the estimate while you're doing the work.</span>
             <span class="dl-only dl-inl">{" "}Scroll through an example day on <span class="dl-tsel"><span id="dl-who">a roofer's</span><select id="dl-tsel" aria-label="Pick your trade"></select></span> phone.</span>
@@ -167,7 +166,7 @@ const bookClass =
               Want to hear it first? <a href="/demo" class="font-semibold text-white underline decoration-gold underline-offset-4">Listen to a recorded call with our AI.</a>
             </p>
           )}
-          <p class="dl-only dl-skips"><a class="dl-skip" href="#showcase">See example sites</a><a class="dl-skip" href="#dl-end">Skip the day</a></p>
+          <p class="dl-only dl-skips"><a class="dl-skip" href="#dl-end">Skip the day</a></p>
         </div>
         <div id="dl-capw" hidden>
           <p class="dl-cap" id="dl-cap"></p>
@@ -189,7 +188,6 @@ const bookClass =
         </div>
       </div>
       <div class="dl-rail" id="dl-rail"><div class="dl-track"></div><div class="dl-fill" id="dl-fill"></div></div>
-      <div id="demo" class="dl-static scroll-mt-24"><CallDemo /></div>
     </div>
   </div>
   <div class="dl-only dl-calls container-page">
@@ -209,6 +207,11 @@ const bookClass =
     display: none;
   }
   .dl-tsel select {
+    display: none;
+  }
+  /* Without the story (reduced motion, no JavaScript) the section is not shown:
+     the page hero above it already carries the headline and the example call. */
+  :root:not(.dl-on) .dl {
     display: none;
   }
 

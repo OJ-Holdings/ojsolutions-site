@@ -27,7 +27,8 @@ const html = (path) => {
 for (const path of routes) html(path);
 
 const home = html("index");
-assert.match(home, /You're on the job/, "Missing approved operator-first hero");
+assert.match(home, /We run[\s\S]{0,80}the front office\./, "Missing front-office opener");
+assert.equal((home.match(/data-desk/g) || []).length, 3, "Opener must show three desks");
 assert.match(home, /Big Shoulders Display/, "Display face not loaded");
 assert.match(home, /Public Sans/, "Body face not loaded");
 assert.doesNotMatch(home, /Inter Tight|Instrument Serif|JetBrains Mono|"Inter"/, "Old faces still shipped");
@@ -35,9 +36,6 @@ demoLine(home, "Missing live demo call link");
 assert.match(home, /id=["']proof["'][\s\S]*?We run a service business too\./, "Missing operator proof section");
 assert.match(home, /id=["']proof["'][\s\S]*?21 Google reviews[\s\S]*?Google review of OJ Exterior Care/, "Proof must attribute reviews to OJ Exterior Care");
 assert.match(home, /href=["']\/services["']/, "Full services link missing");
-assert.match(home, /data-call-demo/, "Animated phone demo was removed");
-assert.match(home, /id=["']dl-tsel["']/, "Trade picker missing from the story");
-assert.match(home, /Example calls\./, "Story example label missing");
 assert.ok(existsSync(new URL("../src/data/trade-calls.js", import.meta.url)), "Shared trade data missing");
 assert.match(home, /id=["']proof["']/, "Operator proof and commercial section missing");
 assert.match(home, /data-featured-video/, "Commercial preview video missing");
@@ -73,6 +71,10 @@ const receptionistSetup = price(/receptionist:\s*\{[\s\S]*?setup:\s*(\d+)/, "the
 const websiteBuild = price(/website:\s*\{[\s\S]*?build:\s*\{[\s\S]*?price:\s*(\d+)/, "the website build price");
 const videoSingle = price(/video:\s*\{[\s\S]*?single:\s*(\d+)/, "the single video ad price");
 const aiLanding = html("ai-receptionist");
+assert.match(aiLanding, /data-call-demo/, "Animated phone demo was removed");
+assert.match(aiLanding, /id=["']dl-tsel["']/, "Trade picker missing from the story");
+assert.match(aiLanding, /Example calls\./, "Story example label missing");
+assert.equal((aiLanding.match(/<h1\b/g) || []).length, 1, "Receptionist page must have one h1");
 for (const [path, page] of [["homepage", home], ["receptionist", aiLanding]]) {
   assert.ok(page.includes(receptionistMonthly), path + " missing the AI Receptionist price " + receptionistMonthly);
   assert.ok(page.includes(receptionistSetup) && /setup/i.test(page), path + " missing the AI Receptionist setup price " + receptionistSetup);
