@@ -33,13 +33,13 @@ const shot = (slug: string, phone = false) => shots[`../assets/work/showcase-${s
     </div>
 
     <ul role="list" class="sg-grid">
-      {SHOWCASE.map((s) => (
-        <li class="sg-card" data-sg-card={s.slug}>
+      {SHOWCASE.map((s, i) => (
+        <li class:list={["sg-card", i === 0 && "sg-lead"]} data-sg-card={s.slug}>
           <div class="sg-frame" data-sg-frame>
             <span class="sg-bar" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="sg-screen" data-sg-screen>
               <Image src={shot(s.slug, true)} alt="" widths={[240, 390]} sizes="46vw" class="sg-still sg-still-phone" loading="lazy" decoding="async" />
-              <Image src={shot(s.slug)} alt="" widths={[420, 720]} sizes="24rem" class="sg-still sg-still-wide" loading="lazy" decoding="async" />
+              <Image src={shot(s.slug)} alt="" widths={i === 0 ? [720, 1200] : [420, 720]} sizes={i === 0 ? "60vw" : "30vw"} class="sg-still sg-still-wide" loading="lazy" decoding="async" />
               <span class="sg-stamp" data-sg-stamp hidden></span>
             </span>
           </div>
@@ -378,9 +378,24 @@ const shot = (slug: string, phone = false) => shots[`../assets/work/showcase-${s
     .sg-still-phone {
       display: none;
     }
+    /* The grid runs wider than the text column, and the first build leads at four times the size. */
     .sg-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 2.5rem 1.75rem;
+      margin-inline: min(0px, calc((100% - min(100vw - 5rem, 100rem)) / 2));
+    }
+    .sg-lead {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    .sg-lead .sg-frame {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+    .sg-lead .sg-screen {
+      flex: 1;
+      aspect-ratio: auto;
     }
     .sg-screen {
       aspect-ratio: 16 / 10;
