@@ -1,0 +1,290 @@
+---
+// Homepage opener: the front office behind a trade business. Three desks work
+// at once, one per service, and each links to its page: a call being answered
+// (example), a site on screen (our roofing showcase build) and an ad being cut
+// (frames from our own Exterior Care ad). Motion is CSS only and stops for
+// reduced motion, where every desk shows its finished state.
+import { Image } from "astro:assets";
+import Hero from "../Hero.astro";
+import site from "../../assets/showcase/wash-site-tall-clean.jpg";
+import ad1 from "../../assets/commercials/frame-1.jpg";
+import ad2 from "../../assets/commercials/frame-2.jpg";
+import ad3 from "../../assets/commercials/frame-4.jpg";
+import { PHONE_TEL } from "../../config";
+
+const chat = [
+  ["c", "Do you fix roof leaks?"],
+  ["a", "Yes. I can book a free inspection. Thursday at 10?"],
+  ["c", "That works."],
+];
+---
+
+<Hero
+  title="You do the work. We run the front office."
+  highlight="the front office."
+  subhead="We answer your phone, build your website and make your video ads."
+  callFirst
+>
+  <a slot="secondary" href="#showcase" class="font-semibold text-white underline decoration-gold decoration-2 underline-offset-4 py-3">See example sites</a>
+  {!PHONE_TEL && (
+    <p slot="note" class="text-soft mt-4 max-w-lg text-sm">
+      Want to hear the receptionist first? <a href="/demo" class="font-semibold text-white underline decoration-gold underline-offset-4">Listen to a recorded call with our AI.</a>
+    </p>
+  )}
+  <ul slot="aside" role="list" class="fo">
+    <li>
+      <a href="/ai-receptionist" class="fo-desk" data-desk>
+        <span class="fo-screen fo-call" aria-hidden="true">
+          <span class="fo-tag">Example call</span>
+          {chat.map(([who, text]) => <span class:list={["fo-bub", who === "a" && "fo-ai"]}>{text}</span>)}
+          <span class="fo-booked">Booked: Thu 10 AM</span>
+        </span>
+        <span class="fo-status">On a call</span>
+        <strong>Phones</strong>
+        <span class="fo-line">Answered and booked.</span>
+      </a>
+    </li>
+    <li>
+      <a href="/websites" class="fo-desk" data-desk>
+        <span class="fo-screen fo-site" aria-hidden="true">
+          <Image src={site} alt="" widths={[200, 360]} sizes="(min-width: 64rem) 10rem, 30vw" loading="eager" />
+          <span class="fo-tag">Example build</span>
+        </span>
+        <span class="fo-status">Building a site</span>
+        <strong>Websites</strong>
+        <span class="fo-line">Built to get the call.</span>
+      </a>
+    </li>
+    <li>
+      <a href="/commercials" class="fo-desk" data-desk>
+        <span class="fo-screen fo-ad" aria-hidden="true">
+          {[ad1, ad2, ad3].map((f) => <Image src={f} alt="" widths={[200, 360]} sizes="(min-width: 64rem) 10rem, 30vw" loading="eager" />)}
+          <span class="fo-cut"><i></i></span>
+        </span>
+        <span class="fo-status">Cutting an ad</span>
+        <strong>Video ads</strong>
+        <span class="fo-line">Made from your clips.</span>
+      </a>
+    </li>
+  </ul>
+</Hero>
+
+<style>
+  .fo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  @media (min-width: 40rem) {
+    .fo {
+      gap: 1.25rem;
+    }
+  }
+  .fo-desk {
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+  }
+  .fo-screen {
+    position: relative;
+    display: block;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, #fff 22%, var(--color-navy));
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, #fff 6%, var(--color-navy));
+    transition: border-color 160ms var(--ease-out);
+  }
+  .fo-desk:hover .fo-screen,
+  .fo-desk:focus-visible .fo-screen {
+    border-color: var(--color-gold);
+  }
+  .fo-status {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+  .fo-status::before {
+    content: "";
+    flex: none;
+    width: 0.4rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .fo-desk strong {
+    margin-top: 0.25rem;
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 5.5vw, 1.75rem);
+    line-height: 1.05;
+    text-transform: uppercase;
+    text-decoration: underline transparent 2px;
+    text-underline-offset: 4px;
+  }
+  .fo-desk:hover strong {
+    text-decoration-color: var(--color-gold);
+  }
+  .fo-line {
+    display: none;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: color-mix(in srgb, #fff 78%, var(--color-navy));
+  }
+  @media (min-width: 40rem) {
+    .fo-line {
+      display: block;
+    }
+  }
+  .fo-tag {
+    position: absolute;
+    left: 0.375rem;
+    bottom: 0.375rem;
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+    background: rgb(11 31 58 / 0.85);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  /* Phones: an example call, one line at a time. */
+  .fo-call {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding: 0.5rem;
+    background: #fff;
+  }
+  .fo-call .fo-tag {
+    position: static;
+    align-self: flex-start;
+  }
+  .fo-bub {
+    align-self: flex-end;
+    max-width: 92%;
+    padding: 0.3rem 0.45rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    font-size: clamp(0.5625rem, 2.6vw, 0.75rem);
+    line-height: 1.25;
+    color: var(--color-navy);
+  }
+  .fo-ai {
+    align-self: flex-start;
+    border-color: var(--color-navy);
+    background: var(--color-navy);
+    color: #fff;
+  }
+  .fo-booked {
+    margin-top: auto;
+    padding: 0.3rem 0.4rem;
+    border-radius: 0.375rem;
+    background: var(--color-gold);
+    font-size: clamp(0.5625rem, 2.6vw, 0.75rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-navy);
+  }
+
+  /* Websites: the build scrolls itself. The shot is twice as tall as it is wide. */
+  .fo-site img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Video ads: three frames cut together, with a playhead. */
+  .fo-ad img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .fo-ad img:not(:first-of-type) {
+    opacity: 0;
+  }
+  .fo-cut {
+    position: absolute;
+    inset: auto 0.375rem 0.375rem;
+    height: 3px;
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.3);
+  }
+  .fo-cut i {
+    display: block;
+    height: 100%;
+    border-radius: 2px;
+    background: var(--color-gold);
+    transform-origin: left;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fo-status::before {
+      animation: fo-pulse 1.6s ease-in-out infinite;
+    }
+    .fo-bub,
+    .fo-booked {
+      animation: fo-say 10s var(--ease-out) infinite both;
+    }
+    .fo-bub:nth-of-type(3) { animation-name: fo-say2; }
+    .fo-bub:nth-of-type(4) { animation-name: fo-say3; }
+    .fo-booked { animation-name: fo-say4; }
+    .fo-site img {
+      animation: fo-scroll 9s ease-in-out infinite alternate;
+    }
+    .fo-ad img:nth-of-type(2) { animation: fo-f2 9s linear infinite; }
+    .fo-ad img:nth-of-type(3) { animation: fo-f3 9s linear infinite; }
+    .fo-cut i {
+      animation: fo-play 9s linear infinite;
+    }
+  }
+  @keyframes fo-pulse {
+    50% { opacity: 0.35; }
+  }
+  /* Each line of the call lands in turn, holds, then the call starts over. */
+  @keyframes fo-say {
+    0%, 4% { opacity: 0; transform: translateY(6px); }
+    8%, 94% { opacity: 1; transform: none; }
+    100% { opacity: 0; }
+  }
+  @keyframes fo-say2 {
+    0%, 22% { opacity: 0; transform: translateY(6px); }
+    26%, 94% { opacity: 1; transform: none; }
+    100% { opacity: 0; }
+  }
+  @keyframes fo-say3 {
+    0%, 44% { opacity: 0; transform: translateY(6px); }
+    48%, 94% { opacity: 1; transform: none; }
+    100% { opacity: 0; }
+  }
+  @keyframes fo-say4 {
+    0%, 60% { opacity: 0; transform: scale(0.95); }
+    64%, 94% { opacity: 1; transform: none; }
+    100% { opacity: 0; }
+  }
+  @keyframes fo-scroll {
+    0%, 12% { transform: translateY(0); }
+    88%, 100% { transform: translateY(-25%); }
+  }
+  @keyframes fo-f2 {
+    0%, 30% { opacity: 0; }
+    34%, 100% { opacity: 1; }
+  }
+  @keyframes fo-f3 {
+    0%, 63% { opacity: 0; }
+    67%, 100% { opacity: 1; }
+  }
+  @keyframes fo-play {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+</style>

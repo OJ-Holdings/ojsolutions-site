@@ -11,6 +11,7 @@ import BuiltFor from "../components/receptionist/BuiltFor.astro";
 import { PHONE_TEL, STATS_SOURCE_URL } from "../config";
 import { RECEPTIONIST_CORE, RECEPTIONIST_FAQ } from "../lib/receptionist-offer";
 import { K } from "../components/home/sky-keys.js";
+import DayOnTheLine from "../components/home/DayOnTheLine.astro";
 
 // hour, sky top, sky low, stars: all the clock sky needs.
 const sky = K.map((k) => [k[0], k[1], k[2], k[8]]);
@@ -77,6 +78,8 @@ const hasStats = /^https?:\/\//i.test(STATS_SOURCE_URL.trim());
       setInterval(paint, 5000);
     })();
   </script>
+  <DayOnTheLine slot="after-hero" />
+
   <p slot="hero-note" class="text-soft mt-4 max-w-lg text-sm">
     {PHONE_TEL ? "It identifies itself as AI and walks through a pretend estimate request. Use a fake name and address. Calls may be recorded." : <a href="#hear-first-title" class="font-semibold text-white underline decoration-gold underline-offset-4">Listen to a recorded call with our AI.</a>}
   </p>
