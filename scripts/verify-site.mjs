@@ -180,8 +180,11 @@ for (const file of readdirSync(root).filter((f) => f.endsWith(".html"))) {
 // Work wall: ten jobs, every showcase build tagged. Showcase pages say the
 // business is not real, stay noindex and out of the sitemap, and never send.
 const wall = home.match(/<section[^>]*id="work"[\s\S]*?<\/section>/)?.[0] ?? "";
-assert.equal((wall.match(/class="wall-card"/g) || []).length, 10, "Work wall should show 10 jobs");
-assert.equal((wall.match(/>Showcase build</g) || []).length, 6, "Every showcase card needs its Showcase build tag");
+assert.equal((wall.match(/class="wall-card"/g) || []).length, 4, "Work wall should show our own 4 jobs");
+const grid = home.match(/<section[^>]*id="showcase"[\s\S]*?<\/section>/)?.[0] ?? "";
+assert.equal((grid.match(/data-sg-card=/g) || []).length, 6, "Showcase grid should show 6 builds");
+assert.equal((grid.match(/>Showcase build</g) || []).length, 6, "Every showcase card needs its Showcase build tag");
+assert.ok(home.indexOf('id="showcase"') < home.indexOf('id="services"'), "Showcase grid belongs above the services");
 assert.doesNotMatch(readFileSync(join(root, "sitemap-0.xml"), "utf8"), /\/showcase\//, "Showcase builds must stay out of the sitemap");
 const showcasePages = readdirSync(join(root, "showcase"));
 assert.equal(showcasePages.length, 6, "Expected six showcase builds");
