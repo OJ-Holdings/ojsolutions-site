@@ -1,7 +1,7 @@
 ---
-// A first screen with weight: a tilted wall of drifting columns (screenshots,
+// A first screen with weight: three slowly turning 3D rings of tiles (screenshots,
 // ad frames or example calls) beside the headline on wide screens and above it
-// on phones. Used by the homepage opener and the service pages. Optional desk
+// on phones. A sideways drag spins them. Used by the homepage opener and the service pages. Optional desk
 // labels sit on the wall's lower edge; an optional "front" slot puts a live
 // piece (a player) in front of the wall. Motion is CSS only and stops for
 // reduced motion, where the wall is a still.
@@ -14,7 +14,7 @@ import type { BookingKey } from "../lib/site";
 export type WallCall = { trade: string; ask: string; answer: string; result: string };
 export type WallColumn =
   | { calls: WallCall[] }
-  /** frame: crop every picture to a 9:16 video frame. */
+  /** frame is no longer used: every tile is a 9:16 frame. */
   | { shots: ImageMetadata[]; frame?: boolean };
 
 interface Props {
@@ -37,32 +37,41 @@ const before = at >= 0 ? title.slice(0, at) : title;
 const marked = at >= 0 ? highlight : "";
 const after = at >= 0 ? title.slice(at + (highlight?.length ?? 0)) : "";
 const hasFront = front;
-const sizes = "(min-width: 64rem) 18vw, 38vw";
+const sizes = "(min-width: 64rem) 12vw, 25vw";
+// Three rings of twelve tiles, the columns dealt in turn so each ring mixes all three.
+type Tile = { call: WallCall } | { shot: ImageMetadata };
+const lists: Tile[][] = columns.map((col) => ("calls" in col ? col.calls.map((call) => ({ call })) : col.shots.map((shot) => ({ shot }))));
+const dealt: Tile[] = [];
+for (let i = 0; i < Math.max(...lists.map((l) => l.length)); i++) for (const l of lists) if (l[i]) dealt.push(l[i]);
+const ring = (from: number) => Array.from({ length: 12 }, (_, i) => dealt[(from + i) % dealt.length]);
+const rings = [0, 1, 2].map((r) => ring(Math.floor((r * dealt.length) / 3) + r));
 ---
 
 <section class:list={["wh on-navy", hasFront && "wh-has-front", desks.length === 0 && "wh-full"]} aria-labelledby="page-title">
   <div class="wh-wall">
-    <div class="wh-tilt" aria-hidden="true">
-      {columns.map((col, i) => (
-        <div class="wh-col">
-          <div class:list={["wh-strip", i === 1 && "wh-down"]}>
-            {[0, 1].map(() =>
-              "calls" in col
-                ? col.calls.map((c) => (
+    <div class="wh-stage" aria-hidden="true" data-ring>
+      <div class="wh-rig">
+        {rings.map((tiles, r) => (
+          <div class:list={["wh-ring", r === 1 && "wh-ring-b"]} style={`--row:${r - 1}`}>
+            <div class="wh-spin">
+              {tiles.map((t, i) => (
+                <div class="wh-tile" style={`--i:${i}`}>
+                  {"call" in t ? (
                     <div class="wh-card">
-                      <span class="wh-card-head">{c.trade}<small>Example call</small></span>
-                      <span class="wh-bub">{c.ask}</span>
-                      <span class="wh-bub wh-ai">{c.answer}</span>
-                      <span class="wh-result">{c.result}</span>
+                      <span class="wh-card-head">{t.call.trade}<small>Example call</small></span>
+                      <span class="wh-bub">{t.call.ask}</span>
+                      <span class="wh-bub wh-ai">{t.call.answer}</span>
+                      <span class="wh-result">{t.call.result}</span>
                     </div>
-                  ))
-                : col.shots.map((src) => (
-                    <Image src={src} alt="" widths={[200, 320, 480]} sizes={sizes} loading="eager" class:list={["wh-shot", col.frame && "wh-frame"]} />
-                  )),
-            )}
+                  ) : (
+                    <Image src={t.shot} alt="" widths={[200, 320]} sizes={sizes} loading="eager" class="wh-shot" />
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
     {desks.length > 0 && (
       <ul role="list" class="wh-desks">
@@ -95,6 +104,41 @@ const sizes = "(min-width: 64rem) 18vw, 38vw";
   {hasFront && <div class="wh-front"><slot name="front" /></div>}
 </section>
 
+<script>
+  // Drag sideways to spin the rings; they coast to a stop. The slow turn itself is CSS.
+  for (const stage of document.querySelectorAll<HTMLElement>("[data-ring]")) {
+    let x: number | null = null;
+    let turn = 0;
+    let speed = 0;
+    let raf = 0;
+    const paint = () => stage.style.setProperty("--turn", turn.toFixed(2) + "deg");
+    const coast = () => {
+      speed *= 0.9;
+      turn += speed;
+      paint();
+      raf = Math.abs(speed) > 0.02 && x === null ? requestAnimationFrame(coast) : 0;
+    };
+    stage.addEventListener("pointerdown", (e) => {
+      x = e.clientX;
+      speed = 0;
+    });
+    stage.addEventListener("pointermove", (e) => {
+      if (x === null) return;
+      speed = (e.clientX - x) * 0.18;
+      turn += speed;
+      x = e.clientX;
+      paint();
+    });
+    const drop = () => {
+      if (x === null) return;
+      x = null;
+      if (!raf) raf = requestAnimationFrame(coast);
+    };
+    addEventListener("pointerup", drop);
+    addEventListener("pointercancel", drop);
+  }
+</script>
+
 <style>
   .wh {
     position: relative;
@@ -109,54 +153,79 @@ const sizes = "(min-width: 64rem) 18vw, 38vw";
     min-height: 17rem;
     overflow: hidden;
   }
-  .wh-tilt {
+  /* Three rings of tiles, the middle one turning the other way, seen from just outside
+     the near edge. Only the near half of each ring faces the visitor. */
+  .wh-stage {
+    --w: min(25vw, 12svh);
+    --r: calc(var(--w) * 2.06);
+    --turn: 0deg;
     position: absolute;
-    inset: -12% -6%;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(0.5rem, 1.4vw, 1.25rem);
-    transform: rotate(-6deg);
+    inset: 0;
+    perspective: 70rem;
+    perspective-origin: 50% 40%;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
     /* Fades out above the desk labels, so they sit on clean navy. */
-    -webkit-mask-image: linear-gradient(to bottom, transparent 4%, #000 20%, #000 54%, transparent 78%);
-    mask-image: linear-gradient(to bottom, transparent 4%, #000 20%, #000 54%, transparent 78%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 86%);
+    mask-image: linear-gradient(to bottom, #000 62%, transparent 86%);
   }
-  /* No desk labels: the wall runs to the bottom edge. */
-  .wh-full .wh-tilt {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 4%, #000 20%, #000 78%, transparent 96%);
-    mask-image: linear-gradient(to bottom, transparent 4%, #000 20%, #000 78%, transparent 96%);
+  .wh-stage:active {
+    cursor: grabbing;
   }
-  .wh-col {
+  .wh-full .wh-stage {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .wh-rig,
+  .wh-ring,
+  .wh-spin {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+  .wh-rig {
+    top: -16%;
+    transform: rotateX(-7deg) rotateZ(-4deg);
+  }
+  .wh-ring {
+    transform: translate3d(0, calc(var(--w) * 1.86 * var(--row)), calc(var(--r) * -1)) rotateY(calc(var(--row) * 10deg + var(--turn)));
+  }
+  /* The middle ring turns the other way. */
+  .wh-ring-b {
+    transform: translate3d(0, 0, calc(var(--r) * -1)) rotateY(calc(15deg - var(--turn)));
+  }
+  .wh-tile {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--w);
+    aspect-ratio: 9 / 16;
+    margin: calc(var(--w) * -0.889) 0 0 calc(var(--w) * -0.5);
+    overflow: hidden;
     container-type: inline-size;
-    min-width: 0;
-  }
-  .wh-strip {
-    display: flex;
-    flex-direction: column;
-    gap: 5cqi;
-  }
-  .wh-shot,
-  .wh-card {
-    display: block;
-    width: 100%;
-    margin-bottom: 0;
     border: 1px solid color-mix(in srgb, #fff 20%, var(--color-navy));
-    border-radius: 3.5cqi;
+    border-radius: calc(var(--w) * 0.05);
+    background: var(--color-navy);
+    transform: rotateY(calc(var(--i) * 30deg)) translateZ(var(--r));
+    backface-visibility: hidden;
   }
   .wh-shot {
-    height: auto;
-  }
-  .wh-frame {
-    aspect-ratio: 9 / 16;
+    display: block;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+    object-position: 50% 0;
+    -webkit-user-drag: none;
   }
   .wh-card {
     display: flex;
     flex-direction: column;
     gap: 3cqi;
+    height: 100%;
     padding: 5cqi;
-    border-color: transparent;
     background: #fff;
-    font-size: 5.6cqi;
+    font-size: 6.6cqi;
     line-height: 1.3;
     color: var(--color-navy);
   }
@@ -194,6 +263,7 @@ const sizes = "(min-width: 64rem) 18vw, 38vw";
     color: #fff;
   }
   .wh-result {
+    margin-top: auto;
     padding: 2.5cqi 3.5cqi;
     border-radius: 2cqi;
     background: var(--color-gold);
@@ -283,28 +353,35 @@ const sizes = "(min-width: 64rem) 18vw, 38vw";
       width: 50%;
       height: auto;
     }
-    .wh-tilt {
-      inset: -14% -4% -14% 4%;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 6%, #000 20%, #000 64%, transparent 80%), linear-gradient(to right, transparent 2%, #000 16%);
+    .wh-stage {
+      --w: min(12.5vw, 21svh);
+      -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 84%), linear-gradient(to right, transparent 0, #000 14%);
       -webkit-mask-composite: source-in;
-      mask-image: linear-gradient(to bottom, transparent 6%, #000 20%, #000 64%, transparent 80%), linear-gradient(to right, transparent 2%, #000 16%);
+      mask-image: linear-gradient(to bottom, #000 66%, transparent 84%), linear-gradient(to right, transparent 0, #000 14%);
       mask-composite: intersect;
     }
-    .wh-full .wh-tilt {
-      -webkit-mask-image: linear-gradient(to bottom, transparent 6%, #000 20%, #000 80%, transparent 96%), linear-gradient(to right, transparent 2%, #000 16%);
-      mask-image: linear-gradient(to bottom, transparent 6%, #000 20%, #000 80%, transparent 96%), linear-gradient(to right, transparent 2%, #000 16%);
+    .wh-full .wh-stage {
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%);
+      mask-image: linear-gradient(to right, transparent 0, #000 14%);
+    }
+    .wh-rig {
+      top: -12%;
     }
     .wh-desks {
       inset: auto 0 4.5rem 12%;
       padding: 0 2rem 0 0;
     }
+    /* The copy block spans the section, so only its text takes clicks:
+       the rings and the desk links beside it stay reachable. */
     .wh-copy {
       width: 100%;
       padding-top: 4rem;
       padding-bottom: 4.5rem;
+      pointer-events: none;
     }
     .wh-text {
       max-width: 47%;
+      pointer-events: auto;
     }
     /* A player or other live piece sits in front of the wall, which dims. */
     .wh-front {
@@ -315,7 +392,7 @@ const sizes = "(min-width: 64rem) 18vw, 38vw";
       padding: 0;
       translate: 50% -50%;
     }
-    .wh-has-front .wh-tilt {
+    .wh-has-front .wh-stage {
       opacity: 0.4;
     }
     .wh-h1 {
@@ -324,21 +401,19 @@ const sizes = "(min-width: 64rem) 18vw, 38vw";
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .wh-strip {
-      animation: wh-drift 70s linear infinite;
+    .wh-spin {
+      animation: wh-turn 120s linear infinite;
     }
-    .wh-down {
+    .wh-ring-b .wh-spin {
       animation-direction: reverse;
-      animation-duration: 90s;
     }
     .wh-status::before {
       animation: wh-pulse 1.6s ease-in-out infinite;
     }
   }
-  /* Two copies of each strip, so half its height (plus half a gap) is one loop. */
-  @keyframes wh-drift {
+  @keyframes wh-turn {
     to {
-      transform: translateY(calc(-50% - 2.5cqi));
+      transform: rotateY(360deg);
     }
   }
   @keyframes wh-pulse {
