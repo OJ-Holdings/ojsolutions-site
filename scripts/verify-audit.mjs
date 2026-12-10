@@ -75,7 +75,9 @@ for (const path of pages) {
 for(const expected of ["index.html","book.html","demo.html","about.html","services.html","ai-receptionist.html","commercials.html"]) {
   assert.ok(existsSync(join(dist,expected)), "Missing core route "+expected);
 }
-assert.ok(navTargets.size>=12, "Too few pages with the authorized demo line");
+// With the demo line switched off in src/config.ts, no page carries a tel: link.
+const lineOn = /export const PHONE: string = "[^"]+";/.test(readFileSync(new URL("../src/config.ts", import.meta.url), "utf8"));
+assert.ok(lineOn ? navTargets.size>=12 : navTargets.size===0, lineOn ? "Too few pages with the authorized demo line" : "Demo line is off but a page still links a phone number");
 for(const f of ["robots.txt","sitemap-index.xml","og-image.png"]) {
   assert.ok(existsSync(join(dist,f)), "Missing SEO/asset file "+f);
 }

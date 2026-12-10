@@ -5,6 +5,7 @@
 // right under the button on phones.
 import BookButton from "./BookButton.astro";
 import CallButton from "./CallButton.astro";
+import { PHONE_TEL } from "../config";
 import type { BookingKey } from "../lib/site";
 
 interface Props {
@@ -40,7 +41,7 @@ const hasAside = Astro.slots.has("aside");
       <p class="text-soft mt-5 max-w-2xl text-lg sm:mt-7 sm:text-xl">{subhead}</p>
       <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-9">
         {callFirst && <CallButton />}
-        <BookButton service={service} variant={callFirst ? "outline" : "gold"} size="lg" />
+        <BookButton service={service} variant={callFirst && PHONE_TEL ? "outline" : "gold"} size="lg" />
         <slot name="secondary" />
       </div>
       <slot name="note" />

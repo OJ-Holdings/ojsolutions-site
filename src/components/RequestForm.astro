@@ -4,6 +4,7 @@
 // the calendar grid. On success the order gets stamped "Request received"; on
 // failure every value stays and the message offers the phone number.
 import { trades } from "../data/industries";
+import { PHONE, PHONE_TEL } from "../config";
 import { REQUEST_SUBMIT_URL, SLOTS, shortTime } from "../scripts/request";
 import type { BookingKey } from "../lib/site";
 
@@ -32,12 +33,12 @@ const services = [
     <div>
       <h2 id="request-title" class="display-1">{heading ? <>{heading}{accent && <> <span class="tone">{accent}</span></>}</> : <>You do the work. <span class="tone">We get the phone.</span></>}</h2>
       <p class="text-soft mt-6 max-w-xl text-lg sm:text-xl">
-        {line} Want to hear the AI first? Call the live demo at{" "}
-        <a href="tel:+12624010826" data-demo-call class="link whitespace-nowrap">(262) 401-0826</a>.
+        {line}{PHONE_TEL && <>{" "}Want to hear the AI first? Call the live demo at{" "}
+        <a href={PHONE_TEL} data-demo-call class="link whitespace-nowrap">{PHONE}</a>.</>}
       </p>
     </div>
 
-    <form class="ticket request" data-request-form data-submit-url={REQUEST_SUBMIT_URL} novalidate>
+    <form class="ticket request" data-phone={PHONE} data-request-form data-submit-url={REQUEST_SUBMIT_URL} novalidate>
       <div class="ticket-head">
         <span class="field-label">Request a call</span>
         <span class="ticket-no">15 minutes</span>
@@ -95,7 +96,7 @@ const services = [
       <button type="submit" class="request-send" data-request-send>Send the request</button>
       <p class="stamp request-stamp" data-stamp hidden>Request received</p>
       <p class="mt-4 text-sm text-muted">
-        Rather talk now? <a href="tel:+12624010826" class="link font-semibold">Call (262) 401-0826</a>. Sending a request
+        {PHONE_TEL && <>Rather talk now? <a href={PHONE_TEL} class="link font-semibold">Call {PHONE}</a>.{" "}</>}Sending a request
         doesn't sign you up for marketing messages.
       </p>
     </form>
@@ -257,7 +258,7 @@ const services = [
         alertBox.textContent = "Request received. We'll contact you to confirm the time.";
         return;
       }
-      alertBox.textContent = result.preview ? result.error : result.error + " Or call us at (262) 401-0826.";
+      alertBox.textContent = result.preview ? result.error : result.error + (form.dataset.phone ? " Or call us at " + form.dataset.phone + "." : " Or email us at ojsolutionshq@gmail.com.");
     });
     day.addEventListener("input", () => day.setCustomValidity(""));
   }

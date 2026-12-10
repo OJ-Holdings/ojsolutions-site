@@ -3,22 +3,29 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CallDemo from "../components/home/CallDemo.astro";
 import BookButton from "../components/BookButton.astro";
 import RecordedCall from "../components/demo/RecordedCall.astro";
+import AudioPlayer from "../components/AudioPlayer.astro";
+import { DEMO_AUDIO_SRC, PHONE, PHONE_TEL } from "../config";
 ---
-<BaseLayout title="Try the AI Receptionist Demo | OJ Solutions" description="Hear OJ Solutions' AI receptionist by calling the live demo number. See a clearly labeled example conversation before calling.">
+<BaseLayout title={PHONE_TEL ? "Try the AI Receptionist Demo | OJ Solutions" : "Hear the AI Receptionist | OJ Solutions"} description={PHONE_TEL ? "Hear OJ Solutions' AI receptionist by calling the live demo number. See a clearly labeled example conversation before calling." : "Hear a recorded call with OJ Solutions' AI receptionist, and see a clearly labeled example conversation."}>
   <section class="on-navy" aria-labelledby="demo-title">
     <div class="container-page grid gap-10 py-16 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:py-24">
       <div>
         <h1 id="demo-title" class="display-1">Hear the AI pick up <span class="mark-gold">for yourself.</span></h1>
-        <p class="text-soft mt-6 max-w-xl text-lg">The animated phone shows an example conversation with sample scheduling details. The phone number below connects you to our live AI demonstration, not to the animation.</p>
+        <p class="text-soft mt-6 max-w-xl text-lg">{PHONE_TEL ? "The animated phone shows an example conversation with sample scheduling details. The phone number below connects you to our live AI demonstration, not to the animation." : "The animated phone shows an example conversation with sample scheduling details. The recording below is a full call with our AI."}</p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="tel:+12624010826" data-demo-call class="inline-flex min-h-14 items-center justify-center rounded-lg bg-gold px-6 text-lg font-bold text-navy">Call (262) 401-0826</a>
+          {PHONE_TEL && <a href={PHONE_TEL} data-demo-call class="inline-flex min-h-14 items-center justify-center rounded-lg bg-gold px-6 text-lg font-bold text-navy">Call {PHONE}</a>}
           <BookButton variant="gold" size="lg" service="receptionist" label="Request a 15-min call"/>
         </div>
-        <div class="mt-7 max-w-xl border-l-2 border-gold pl-5">
+        {!PHONE_TEL && DEMO_AUDIO_SRC.trim() && <div class="ticket mt-7 max-w-xl p-5 sm:p-6">
+          <h2 class="font-heading text-xl font-bold">Hear a full call with our AI.</h2>
+          <AudioPlayer src={DEMO_AUDIO_SRC.trim()} name="the demo call" class="mt-3" />
+          <p class="mt-2 text-sm text-muted">Recorded on our demo line with a test caller.</p>
+        </div>}
+        {PHONE_TEL && <div class="mt-7 max-w-xl border-l-2 border-gold pl-5">
           <h2 class="text-lg font-bold">What to expect</h2>
           <p class="text-soft mt-2">The AI introduces itself, asks what service you need, and walks through an example estimate request. Use a fake name, address and job details. Demo calls may be recorded and transcribed. Don't provide real customer or sensitive information.</p>
           <p class="text-soft mt-2">When you're finished, hang up. No account or contract is needed to try the line.</p>
-        </div>
+        </div>}
       </div>
       <CallDemo />
     </div>

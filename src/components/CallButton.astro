@@ -1,7 +1,7 @@
 ---
 // The live AI demo line as a solid gold button: "Call our AI: (262) 401-0826".
 // Use it on navy sections, where gold buttons belong.
-import { PHONE } from "../config";
+import { PHONE, PHONE_TEL } from "../config";
 
 interface Props {
   size?: "md" | "lg";
@@ -9,10 +9,10 @@ interface Props {
 }
 
 const { size = "lg", class: className = "" } = Astro.props;
-const tel = "tel:+1" + PHONE.replace(/\D/g, "").slice(-10);
+const tel = PHONE_TEL;
 ---
 
-<a
+{tel && <a
   href={tel}
   data-demo-call
   class:list={[
@@ -22,4 +22,4 @@ const tel = "tel:+1" + PHONE.replace(/\D/g, "").slice(-10);
   ]}
 >
   Call our AI: {PHONE}
-</a>
+</a>}

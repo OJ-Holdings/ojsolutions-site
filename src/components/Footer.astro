@@ -89,7 +89,7 @@ const linkClass =
         <ul class="mt-3">
           <li><a href="/services" class:list={["inline-flex min-h-11 items-center", linkClass]}>All services</a></li>
           <li><a href="/packages" class:list={["inline-flex min-h-11 items-center", linkClass]}>Packages and pricing</a></li>
-          <li><a href="/demo" class:list={["inline-flex min-h-11 items-center", linkClass]}>Try the AI demo</a></li>
+          <li><a href="/demo" class:list={["inline-flex min-h-11 items-center", linkClass]}>{telHref ? "Try the AI demo" : "Hear the AI demo"}</a></li>
           <li><a href="/about" class:list={["inline-flex min-h-11 items-center", linkClass]}>About us</a></li>
           <li><a href="/book" data-book class:list={["inline-flex min-h-11 items-center", linkClass]}>Request a call</a></li>
         </ul>

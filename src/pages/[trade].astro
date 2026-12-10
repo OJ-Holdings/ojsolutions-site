@@ -7,6 +7,7 @@ import RequestForm from "../components/RequestForm.astro";
 import Ticket from "../components/world/Ticket.astro";
 import { RECEPTIONIST_FAQ } from "../lib/receptionist-offer";
 import { TRADES } from "../data/trade-calls.js";
+import { PHONE, PHONE_TEL } from "../config";
 
 import { trades, type Trade } from "../data/industries";
 interface Props { trade: Trade; }
@@ -74,11 +75,11 @@ const tradeJsonLd = {
         <h1 class="display-1">{trade.title}</h1>
         <p class="text-soft mt-6 max-w-2xl text-lg">{trade.situation} OJ Solutions configures its AI front desk around the work you actually do.</p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="tel:+12624010826" data-demo-call class="inline-flex min-h-14 items-center rounded-lg bg-gold px-6 text-lg font-bold text-navy">Call our AI: (262) 401-0826</a>
+          {PHONE_TEL && <a href={PHONE_TEL} data-demo-call class="inline-flex min-h-14 items-center rounded-lg bg-gold px-6 text-lg font-bold text-navy">Call our AI: {PHONE}</a>}
           <BookButton variant="gold" size="lg" service="receptionist" label="Request a 15-min call"/>
           {pack && <a href="/packages#packs-title" class="inline-flex min-h-12 items-center font-bold text-gold underline underline-offset-4">See the {pack.name} package</a>}
         </div>
-        <p class="text-soft mt-4 text-sm">Try the demo using a fake name, address and job description. Calls may be recorded.</p>
+        {PHONE_TEL ? <p class="text-soft mt-4 text-sm">Try the demo using a fake name, address and job description. Calls may be recorded.</p> : <p class="text-soft mt-4 text-sm"><a href="/demo" class="font-semibold text-white underline decoration-gold underline-offset-4">Listen to a recorded call with our AI.</a></p>}
       </div>
       <Ticket
         number="0400"

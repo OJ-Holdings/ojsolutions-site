@@ -6,6 +6,9 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../dist/", import.meta.url));
+// The demo line can be switched off in src/config.ts (PHONE = ""); then no page may link it.
+const lineOn = /export const PHONE: string = "[^"]+";/.test(readFileSync(fileURLToPath(new URL("../src/config.ts", import.meta.url)), "utf8"));
+const demoLine = (page, message) => lineOn ? assert.match(page, /tel:\+12624010826/, message) : assert.doesNotMatch(page, /href="tel:|401-0826/, "Demo line is off but still shown");
 const routes = [
   "index", "book", "services", "demo", "about", "ai-receptionist",
   "websites", "commercials", "calls-and-data",
@@ -28,7 +31,7 @@ assert.match(home, /You're on the job/, "Missing approved operator-first hero");
 assert.match(home, /Big Shoulders Display/, "Display face not loaded");
 assert.match(home, /Public Sans/, "Body face not loaded");
 assert.doesNotMatch(home, /Inter Tight|Instrument Serif|JetBrains Mono|"Inter"/, "Old faces still shipped");
-assert.match(home, /tel:\+12624010826/, "Missing live demo call link");
+demoLine(home, "Missing live demo call link");
 assert.match(home, /id=["']proof["'][\s\S]*?We run a service business too\./, "Missing operator proof section");
 assert.match(home, /id=["']proof["'][\s\S]*?21 Google reviews[\s\S]*?Google review of OJ Exterior Care/, "Proof must attribute reviews to OJ Exterior Care");
 assert.match(home, /href=["']\/services["']/, "Full services link missing");
@@ -53,7 +56,7 @@ for (const name of ["name", "email", "phone", "business", "trade", "date", "time
 }
 assert.match(requestForm, /type="tel"[^>]*autocomplete="tel"|autocomplete="tel"[^>]*type="tel"/, "Phone field must be type tel");
 assert.match(requestForm, /role="alert"/, "Request form needs an alert region");
-assert.match(requestForm, /href="tel:\+12624010826"/, "Request form needs the phone fallback");
+demoLine(requestForm, "Request form needs the phone fallback");
 assert.match(requestForm, /oj-solutions-consultations/, "Request form must post to the booking function");
 
 
@@ -139,7 +142,7 @@ assert.doesNotMatch(readFileSync(join(root, "sitemap-0.xml"), "utf8"), /\/previe
 
 const demo = html("demo");
 assert.match(demo, /Example conversation/);
-assert.match(demo, /tel:\+12624010826/);
+demoLine(demo, "Demo page needs the demo line");
 
 // Every trade page: real length, the four example calls, FAQ and breadcrumb
 // schema, and the request form with its trade picked.

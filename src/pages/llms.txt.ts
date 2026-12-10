@@ -14,7 +14,7 @@ export const GET: APIRoute = ({ site }) => {
     "",
     "> AI receptionists that answer and book calls for service businesses, websites, and video ads made from the business's own clips. Prices are public. Run by the founders of OJ Exterior Care, an exterior cleaning company.",
     "",
-    `Phone: ${PHONE}. The AI receptionist identifies itself as AI on every call.`,
+    `${PHONE.trim() ? `Phone: ${PHONE}. ` : ""}The AI receptionist identifies itself as AI on every call.`,
     "",
     "## Services",
     "",

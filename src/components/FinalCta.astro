@@ -2,6 +2,7 @@
 // Full-width navy close at the bottom of each main page.
 import BookButton from "./BookButton.astro";
 import CallButton from "./CallButton.astro";
+import { PHONE_TEL } from "../config";
 import type { BookingKey } from "../lib/site";
 
 interface Props {
@@ -26,7 +27,7 @@ const { heading, line, service, callFirst = false } = Astro.props;
           </div>
           <div class="flex flex-col gap-3 sm:flex-row lg:flex-col">
             {callFirst && <CallButton />}
-            <BookButton variant={callFirst ? "outline" : "gold"} size="lg" service={service} />
+            <BookButton variant={callFirst && PHONE_TEL ? "outline" : "gold"} size="lg" service={service} />
           </div>
         </div>
       </div>

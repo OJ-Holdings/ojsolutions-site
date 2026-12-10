@@ -28,7 +28,7 @@ export const GET: APIRoute = () => {
     "",
     ...TERMS.map((t) => `- ${t}`),
     "",
-    `Questions: call ${PHONE} or request a 15-minute call at /book.`,
+    PHONE.trim() ? `Questions: call ${PHONE} or request a 15-minute call at /book.` : "Questions: request a 15-minute call at /book.",
     "",
   ];
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/markdown; charset=utf-8" } });
