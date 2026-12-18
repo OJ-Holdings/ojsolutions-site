@@ -198,6 +198,17 @@ for (const file of showcasePages) {
   assert.doesNotMatch(page, /<form[^>]*\saction=/, file + " showcase form must not post anywhere");
   assert.match(page, /<button[^>]*type="submit"[^>]*disabled/, file + " showcase submit button must be disabled");
 }
+// Private client previews (/for/<client>-<random>): a redesign of a real
+// prospect's site, reached only by the link we send them. They stay noindex,
+// out of the sitemap, say they are an OJ Solutions demo, and never send.
+assert.doesNotMatch(readFileSync(join(root, "sitemap-0.xml"), "utf8"), /\/for\//, "Client previews must stay out of the sitemap");
+for (const file of readdirSync(join(root, "for")).filter((f) => f.endsWith(".html"))) {
+  const page = readFileSync(join(root, "for", file), "utf8");
+  assert.match(file, /-[a-z0-9]{6}\.html$/, file + " client preview needs a random suffix");
+  assert.match(page, /<meta name="robots" content="noindex/, file + " client preview must be noindex");
+  assert.match(page, /demo by OJ Solutions/, file + " client preview must say it is an OJ Solutions demo");
+  assert.doesNotMatch(page, /<form[^>]*\saction=|fetch\(|sendBeacon|XMLHttpRequest/, file + " client preview must not send anything");
+}
 const output = routes.map(p => html(p)).join("\n");
 assert.doesNotMatch(output, /SUPABASE_SERVICE_ROLE_KEY/, "Possible secret name accidentally exposed");
 assert.doesNotMatch(output, /PLACEHOLDER:/, "A placeholder has reached a built page");

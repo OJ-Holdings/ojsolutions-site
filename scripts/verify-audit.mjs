@@ -29,6 +29,9 @@ const navTargets=new Set();
 for (const path of pages) {
   const text=readFileSync(path,"utf8");
   const where=humanPath(path);
+  // Private client previews (/for/) are the client's own site with their own
+  // number; verify-site checks them instead.
+  if (where.replace(/\\/g,"/").startsWith("/for/")) continue;
   const h1=duplicate(text,/<h1\b/gi);
   if (h1!==1) failures.push(where+": expected one h1, saw "+h1);
   if (!/<html\s[^>]*\blang=["']en["']/i.test(text)) failures.push(where+": html lang=en missing");
