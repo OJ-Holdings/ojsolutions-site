@@ -207,6 +207,10 @@ for (const file of readdirSync(join(root, "for")).filter((f) => f.endsWith(".htm
   assert.match(file, /-[a-z0-9]{6}\.html$/, file + " client preview needs a random suffix");
   assert.match(page, /<meta name="robots" content="noindex/, file + " client preview must be noindex");
   assert.match(page, /demo by OJ Solutions/, file + " client preview must say it is an OJ Solutions demo");
+  // We send these links by text and DM, so they need a preview card, not a gray link.
+  const ogImage = page.match(/<meta property="og:image" content="https:\/\/ojsolutions\.org(\/for\/[^"]+)"/)?.[1];
+  assert.ok(ogImage && existsSync(join(root, ogImage)), file + " client preview needs an og:image that exists");
+  assert.match(page, /<meta property="og:title"/, file + " client preview needs an og:title");
   assert.doesNotMatch(page, /<form[^>]*\saction=|fetch\(|sendBeacon|XMLHttpRequest/, file + " client preview must not send anything");
 }
 const output = routes.map(p => html(p)).join("\n");
