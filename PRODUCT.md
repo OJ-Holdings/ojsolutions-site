@@ -23,7 +23,7 @@ The founders, Jacob and Oscar, run a real exterior cleaning company, OJ Exterior
 ## Operating Context
 
 - Visitors read on a phone first, often between jobs. Lighthouse 95+ on mobile is a standing target.
-- The AI demo line is tel:+12624010826, shown as (262) 401-0826. Whether it answers today depends on the replacement voice platform (Retell) going live.
+- The AI demo line is tel:+12629240951, shown as (262) 924-0951 (PHONE in `src/config.ts`). The old line (262) 401-0826 is dead; never show it. Whether it answers today depends on the replacement voice platform (Retell) going live.
 - Prices live only in src/data/pricing.ts.
 
 ## Capabilities and Constraints
