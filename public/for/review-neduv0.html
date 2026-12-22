@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Advantage Exterior Cleaning">
 <meta property="og:site_name" content="OJ Solutions">
-<meta property="og:description" content="Explore the new website preview, from the crew’s videos to interactive before-and-after photos.">
-<meta property="og:image" content="https://ojsolutions.org/for/review-neduv0/advantage-sms.jpg">
+<meta property="og:description" content="Try the pressure washer and choose holiday lights on a Rhode Island home.">
+<meta property="og:image" content="https://ojsolutions.org/for/review-neduv0/advantage-wash.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Advantage Exterior Cleaning">
 <meta name="twitter:description" content="A private website preview by OJ Solutions.">
-<meta name="twitter:image" content="https://ojsolutions.org/for/review-neduv0/advantage-sms.jpg">
+<meta name="twitter:image" content="https://ojsolutions.org/for/review-neduv0/advantage-wash.jpg">
 <meta name="twitter:image:alt" content="An Advantage crew member pressure washing a concrete walkway.">
 <link rel="apple-touch-icon" href="/for/review-neduv0/advantage-icon.png">
 <link rel="icon" href="/for/review-neduv0/advantage-icon.png" type="image/png">
@@ -54,7 +54,7 @@ iframe{display:block;position:fixed;inset:0;width:100%;height:100%;border:0;back
     const key=await crypto.subtle.importKey('raw',bytes(fragment.replace(/-/g,'+').replace(/_/g,'/')+'='),'AES-GCM',false,['decrypt']);
     await new Promise((resolve,reject)=>{
       const payload=document.createElement('script');
-      payload.src='/for/review-neduv0/content.js';
+      payload.src='/for/review-neduv0/content.js?v=3';
       payload.onload=resolve;
       payload.onerror=reject;
       document.head.append(payload);
