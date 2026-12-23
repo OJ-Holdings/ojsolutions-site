@@ -20,7 +20,8 @@
 
   const id = crypto.randomUUID(), acts = new Set(), demo = /^\/(for|showcase)\//.test(location.pathname);
   let secs = 0, deep = 0, last = "", view = window;
-  const look = () => { const h = view.document.documentElement.scrollHeight; deep = Math.max(deep, Math.min(100, Math.round((view.scrollY + view.innerHeight) / h * 100) || 0)); };
+  // Not readable once a link inside a locked demo went to another site.
+  const look = () => { try { deep = Math.max(deep, Math.min(100, Math.round((view.scrollY + view.innerHeight) / view.document.documentElement.scrollHeight * 100) || 0)); } catch {} };
   const send = () => {
     if (secs < 2) return;
     look();

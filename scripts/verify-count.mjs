@@ -18,7 +18,7 @@ const PHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKi
 // A locked demo of our own, sealed the same way, so the check never needs a real link's key.
 const raw = webcrypto.getRandomValues(new Uint8Array(32)), iv = webcrypto.getRandomValues(new Uint8Array(12)), KEY = Buffer.from(raw).toString("base64url");
 const aes = await webcrypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt"]);
-const inside = '<!doctype html><title>Sample</title><body><a id="call" href="tel:+15555550100">Call us</a><div style="height:4000px"></div><p>End</p></body>';
+const inside = '<!doctype html><title>Sample</title><body><a id="call" href="tel:+15555550100">Call us</a><a id="ours" href="https://ojsolutions.org/privacy">Ours</a><a id="away" href="https://away.example.com/">Away</a><div style="height:4000px"></div><p>End</p></body>';
 const sealed = Buffer.concat([iv, Buffer.from(await webcrypto.subtle.encrypt({ name: "AES-GCM", iv }, aes, gzipSync(inside)))]).toString("base64");
 
 const browser = await chromium.launch({ channel: "chrome", args: ["--disable-blink-features=AutomationControlled",
@@ -136,6 +136,19 @@ const checks = {
     assert.deepEqual([last.p, last.c, last.a, last.d], [LOCKED, "a1b2c3d4", ["in_demo_call"], 100]);
     assert.ok(!v.calls.some(c => (c.url() + c.postData() + JSON.stringify(c.headers())).includes(KEY)), "the key is never sent");
     assert.deepEqual(v.errors, []);
+  },
+  "a link pressed inside a locked demo does not stop its time or count it twice": async () => {
+    for (const link of ["#ours", "#away"]) {
+      const v = await visitor();
+      await v.go(`${LOCKED}#${KEY}`);
+      const from = Date.now();
+      await v.page.frameLocator("iframe").locator(link).click();
+      await wait(v.page, 5000);
+      await v.leave();
+      const real = (Date.now() - from) / 1000, { t } = v.sent.at(-1);
+      assert.ok(t >= 4 && t <= real + 2, `${link}: ${t} s counted of ${real} s`);
+      assert.deepEqual([v.errors, ids(v.sent)], [[], 1]);
+    }
   },
   "our own buttons: Book, a tap to call, and an opened demo that is open to all": async () => {
     const v = await visitor();

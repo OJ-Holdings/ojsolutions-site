@@ -70,7 +70,7 @@ iframe{display:block;position:fixed;inset:0;width:100%;height:100%;border:0;back
     frame.allow='clipboard-write; fullscreen';
     frame.referrerPolicy='no-referrer';
     frame.src=page;
-    frame.onload=()=>{ window.ojOpened=frame; window.ojCount?.(frame); };
+    frame.addEventListener('load',()=>{ window.ojOpened=frame; window.ojCount?.(frame); },{once:true});
     document.body.replaceChildren(frame);
   }catch{
     status.textContent='This preview could not open. Check the full link and try again in an up-to-date browser.';

@@ -204,6 +204,7 @@ const pages = readdirSync(root, { recursive: true }).map(String).filter(f => f.e
 for (const file of pages) assert.equal((readFileSync(join(root, file), "utf8").match(/<script src="\/count\.js" defer/g) || []).length, 1, file + " needs the visit counter, once");
 assert.doesNotMatch(readFileSync(join(root, "404.html"), "utf8"), /count\.js/, "A mistyped address is not a visit");
 assert.match(readFileSync(join(root, "privacy.html"), "utf8"), /count visits to our pages and demos ourselves, without cookies/, "The privacy page must say we count visits");
+assert.match(readFileSync(join(root, "privacy.html"), "utf8"), /what was looked at\s+and pressed in that visit/, "The privacy page must say what a personal link shows us");
 // Private client previews (/for/<client>-<random>): a redesign of a real
 // prospect's site, reached only by the link we send them. They stay noindex,
 // out of the sitemap, say they are an OJ Solutions demo, and send nothing

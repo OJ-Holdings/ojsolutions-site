@@ -281,7 +281,7 @@ Every factual claim the site makes today, from the claims audit run in October 2
    - Confirm: The host is Vercel. Confirm Vercel Web Analytics and Speed Insights are off; the code has no analytics package. If you add analytics, a Meta pixel or GA, update this section.
    - Since 2026-12-23 we count visits ourselves (public/count.js), see the next claim.
 
-47b. **"We count visits to our pages and demos ourselves, without cookies ... We don't save your IP address with these counts or send anything you type, and we delete them after 13 months. If your browser sends the Global Privacy Control signal, you are not counted."**
+47b. **"We count visits to our pages and demos ourselves, without cookies ... If we sent you a personal link or made a demo for you, we can see that it was opened, and what was looked at and pressed in that visit. We don't save your IP address with these counts or send anything you type, and we delete them after 13 months. If your browser sends the Global Privacy Control signal, you are not counted."**
    - Where: /privacy "Visit counts" (src/pages/privacy.astro)
    - Type: privacy
    - Backed by: public/count.js, scripts/verify-count.mjs (run in CI), and the workspace database file RUN-ME-2026-12-23-site-visits.sql with its tests. Change the words when any of them changes.
