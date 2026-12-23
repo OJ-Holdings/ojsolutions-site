@@ -29,6 +29,8 @@ jobs:
         run: node scripts/verify-site.mjs
       - name: Verify final audit guardrails and homepage initial load budget
         run: node scripts/verify-audit.mjs
+      - name: Check the visit counter in Chrome
+        run: node scripts/verify-count.mjs
 
   lighthouse:
     runs-on: ubuntu-latest
