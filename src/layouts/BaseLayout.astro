@@ -94,6 +94,8 @@ const ogImage = new URL("/og-image.png", site).href;
       )
     }
     <slot name="head" />
+    {/* Counts visits, without cookies (public/count.js). A mistyped address is not a visit. */}
+    {path !== "/404" && <script is:inline src="/count.js" defer></script>}
   </head>
   <body class="flex min-h-dvh flex-col">
     <a

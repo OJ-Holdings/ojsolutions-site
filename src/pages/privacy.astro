@@ -8,7 +8,7 @@ import LegalContact from "../components/LegalContact.astro";
 import { BUSINESS_NAME, EMAIL, GA4_ID, LEGAL_ENTITY, PHONE } from "../config";
 import { filled } from "../lib/site";
 
-const LAST_UPDATED = "October 25, 2026";
+const LAST_UPDATED = "December 23, 2026";
 const entity = filled(LEGAL_ENTITY) ? LEGAL_ENTITY.trim() : BUSINESS_NAME;
 const named = entity === BUSINESS_NAME ? entity : `${entity} ("${BUSINESS_NAME}")`;
 const hasContact = filled(EMAIL) || filled(PHONE);
@@ -41,6 +41,15 @@ const hasContact = filled(EMAIL) || filled(PHONE);
           <li>
             <strong>Basic technical information.</strong> Like most websites, our hosting provider may log basic details
             such as your IP address, browser type, and the pages you visit, to keep the site running and secure.
+          </li>
+          <li>
+            <strong>Visit counts.</strong> We count visits to our pages and demos ourselves, without cookies: which page,
+            how long it was in view, how far down it was read, which buttons were pressed, what site you came from, and
+            whether it was a phone or a computer. A random number links the pages you open in one tab until you close it.
+            If we sent you a personal link or made a demo for you, we can see that it was opened, and what was looked at
+            and pressed in that visit. We don't save your IP
+            address with these counts or send anything you type, and we delete them after 13 months. If your browser sends the Global
+            Privacy Control signal, you are not counted.
           </li>
           {filled(GA4_ID) && (
             <li>
