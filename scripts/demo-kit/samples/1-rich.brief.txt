@@ -1,0 +1,11 @@
+Build a website for Kettle & Pine Exterior Washing in Alder Falls, WI.
+Trade: Pressure washing and house washing
+Owner: Dana Whitlock
+Their site now: https://kettleandpine.example.com
+Reviews and what we found: 4.9 stars from 38 Google reviews. Site has no photos of real jobs, just a stock picture of a hose. "They got ten years of green off the north side of our house." - Priya M.
+The problem to fix: You can't see any of their work on the site, only stock photos.
+What they said:
+- Most of the good photos are sitting on their phone
+- They don't do windows anymore
+- House washing is what they want more of
+We promised: before and after photos, a quote form, tap to call
