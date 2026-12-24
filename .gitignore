@@ -33,3 +33,6 @@ __pycache__/
 # Claude Code personal settings
 .claude/settings.local.json
 .superpowers/
+
+# Lead briefs, facts and photos for scripts/demo-kit. This repo is public.
+scripts/demo-kit/leads/

@@ -1,0 +1,6 @@
+Build a website for Three Brothers and a Ladder Window Cleaning and Gutter Company of Greater Pine Hollow in Pine Hollow, OH.
+Trade: Window cleaning, gutter cleaning
+Owner: Marcus, Eli and Tobias Renner
+The problem to fix: The site doesn't say which towns they cover, so they get calls from two hours away.
+What they said:
+- Storefronts on Mondays, houses the rest of the week

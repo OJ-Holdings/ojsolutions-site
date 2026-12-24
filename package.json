@@ -10,7 +10,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "astro": "astro"
+    "astro": "astro",
+    "demo": "node scripts/demo-kit/make.mjs",
+    "demo:test": "node scripts/demo-kit/test.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
@@ -25,7 +27,15 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/rokkitt": "^5.3.1",
+    "@fontsource-variable/urbanist": "^5.3.1",
+    "@fontsource/caprasimo": "^5.3.1",
+    "@fontsource/kanit": "^5.3.1",
+    "@fontsource/young-serif": "^5.3.1",
     "playwright-core": "^1.66.1",
+    "sharp": "^0.35.5",
     "typescript": "^6.0.3"
   }
 }
