@@ -34,7 +34,8 @@ export const MOTIFS = [
 /** What the drawn scenes should look out on, from the name and the towns. */
 export function sceneFor(biz) {
   const text = `${biz.name} ${biz.town}`, more = biz.area.join(" "), water = /\b(bay|beach|harbou?r|port|island|isle|coast\w*|cove|shores?|lake|sea\w*|marina|ocean|tide\w*|tidal|river|sound|point)\b/i, hills = /\b(mount|mt|mountains?|ridge|hills?|hollow|pines?|forest|woods?|valley|peak|falls|canyon|summit|glen|timber\w*)\b/i;
-  return { land: water.test(text) ? "water" : hills.test(text) ? "hills" : water.test(more) ? "water" : hills.test(more) ? "hills" : "street", night: /moon|night|\bstars?\b|midnight|twilight|\bdusk|lantern/i.test(biz.name) };
+  const peaks = /\b(mount|mt|mountains?|peak|summit|canyon|alpine|cascade|rocky)\b/i.test(text + more);
+  return { peaks, land: water.test(text) ? "water" : hills.test(text) ? "hills" : water.test(more) ? "water" : hills.test(more) ? "hills" : "street", night: /moon|night|\bstars?\b|midnight|twilight|\bdusk|lantern/i.test(biz.name) };
 }
 export function motifFor(name) {
   const hit = MOTIFS.find(([, re]) => re.test(name));

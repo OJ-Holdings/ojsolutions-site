@@ -2,7 +2,10 @@
 export const SERVICES = {
   house: { label: "House washing", trade: "pressure", is: /\b(house|home|siding|vinyl|exterior|stucco|brick)\b.*\b(wash|clean)|\bsoft ?wash|\bhouse ?wash|\bsiding\b/i },
   driveway: { label: "Driveways", trade: "pressure", is: /\b(drive ?ways?|concrete|side ?walks?|walk ?ways?|flat ?work|garage floors?|parking)\b/i },
-  deck: { label: "Decks and patios", trade: "pressure", is: /\b(decks?|patios?|porch(es)?|pavers?|pool)\b/i },
+  pool: { label: "Pool decks", trade: "pressure", is: /\bpool\b/i },
+  pavers: { label: "Pavers", trade: "pressure", is: /\bpavers?\b/i },
+  deck: { label: "Decks and patios", trade: "pressure", is: /\b(decks?|porch(es)?)\b/i },
+  patio: { label: "Patios", trade: "pressure", is: /\bpatios?\b/i },
   fence: { label: "Fences", trade: "pressure", is: /\bfenc(e|es|ing)\b/i },
   graffiti: { label: "Graffiti removal", trade: "pressure", is: /\bgraffiti\b/i },
   rust: { label: "Rust and stain removal", trade: "pressure", is: /\b(rust|oil|stains?)\b/i },
@@ -28,7 +31,7 @@ export const SERVICES = {
   commercial: { label: "Commercial", trade: "other", is: /\bcommercial\b/i },
 };
 // Most telling first: "gutter guards" is guards, "Christmas light takedown" is takedown.
-const ORDER = ["guards", "brighten", "downspout", "takedown", "storage", "garland", "hardwater", "solar", "screens", "graffiti", "skylights", "lights", "gutters", "roof", "skylights", "inside", "storefront", "windows", "deck", "fence", "driveway", "house", "rust", "pressure", "trees", "snow", "commercial"];
+const ORDER = ["guards", "brighten", "downspout", "takedown", "storage", "garland", "hardwater", "solar", "screens", "graffiti", "skylights", "lights", "gutters", "roof", "skylights", "inside", "storefront", "windows", "pool", "deck", "pavers", "patio", "fence", "driveway", "house", "rust", "pressure", "trees", "snow", "commercial"];
 export const serviceKey = text => ORDER.find(k => SERVICES[k].is.test(text)) ?? "";
 
 const TRADES = {

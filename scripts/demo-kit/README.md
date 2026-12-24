@@ -40,11 +40,14 @@ Fact: Insured
 | Name | What it is | Good for |
 | --- | --- | --- |
 | `washed` | A dirty slab you wash clean to find their name | Pressure washing |
-| `pane` | A window on a street, with a squeegee | Window cleaning |
-| `house` | The page is a house, roof to lawn | Gutters and roofs |
+| `pane` | A window with a squeegee. The view is a street, a harbor or hills, by day or night, from their name and towns | Window cleaning |
+| `house` | The page is a house, roof to lawn, with a downspout down the side | Gutters |
+| `ridge` | Looking up a roof, half washed, with a form shaped like a house | Roof washing |
 | `dusk` | A house at night, and you pick the lights | Holiday lighting |
 | `van` | Their name and number on a work van | Any trade, loud colours, "nobody can find our number" |
 | `album` | Led by their photos | Anyone with two or more good photos |
+
+**Their name.** With no logo, the kit looks for a picture in the name (a ladder, a half moon, a flamingo) and draws it by the name. Give it their real logo and the drawing goes away.
 
 **Change one later.** `--replace <page name>` rebuilds it at the same link. It only touches pages this kit made.
 

@@ -16,7 +16,9 @@ export function parts(ctx) {
   const photoAlt = p => p.label ? say(UI.photoAlt, { ...v, label: p.label }) : say(UI.photoPlain, v);
   const call = (cls = "btn", text = UI.callNumber) => biz.phone ? `<a class="${cls}" href="${biz.phone.href}">${handset}<span>${t(text)}</span></a>` : "";
   const quote = (cls = "btn", text = UI.quote) => `<a class="${cls}" href="#quote"><span>${t(text)}</span>${arrow}</a>`;
-  const serviceLine = (s, i) => { const l = SERVICE_LINES[s.key]; if (!l) return ""; const before = biz.services.slice(0, i).filter(x => x.key === s.key).length; return before < l.length ? l[before] : ""; };
+  const serviceLine = (s, i) => { const l = SERVICE_LINES[s.key]; if (!l) return ""; const before = biz.services.slice(0, i).filter(x => x.key === s.key).length; return before < l.length ? l[((ctx.seed >>> 5) + before) % l.length] : ""; };
+  // Where a line comes in more than one wording, the lead picks which.
+  const pick = x => Array.isArray(x) ? x[(ctx.seed >>> 9) % x.length] : x;
   const services = biz.services.map((s, i) => ({ ...s, line: serviceLine(s, i), i }));
   const wordmark = (cls = "mark") => logo ? `<a class="${cls} has-logo" href="#top"><img src="${url(logo.file)}" width="${logo.w}" height="${logo.h}" alt="${t(UI.logoAlt)}"></a>` : `<a class="${cls}${biz.short.length > 26 ? " long" : ""}${biz.short.length > 52 ? " longer" : ""}" href="#top">${ctx.motif ? ctx.motif.draw("currentColor", "var(--m2,currentColor)") : ""}<span>${esc(biz.short)}</span></a>`;
   const strip = `<p class="demo-strip">${UI.strip}</p>`;
@@ -56,7 +58,7 @@ ${biz.services.length ? `<p class="field"><label for="${id}-more">${F.more}</lab
   const thin = [biz.services.length > 1, photos.length + pairs.length, biz.reviews.length, biz.area.length || biz.areaPhrase, biz.about].filter(Boolean).length < 2;
   const contact = [biz.phone && `<li><a href="${biz.phone.href}">${esc(biz.phone.show)}</a></li>`, biz.email && `<li><a href="mailto:${esc(biz.email)}">${esc(biz.email)}</a></li>`, biz.place && `<li>${esc(biz.place)}</li>`].filter(Boolean).join("");
   const hours = biz.hours.length ? `<ul class="hours">${biz.hours.map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : "";
-  return { answer, where, t, url, arrow, handset, img, photoAlt, call, quote, services, wordmark, strip, credit, compare, review, ratingLine, form, dock, contact, hours, areaTowns, areaAsk, thin, photos, pairs };
+  return { answer, where, t, url, arrow, handset, img, photoAlt, call, quote, services, wordmark, strip, credit, compare, review, ratingLine, form, dock, contact, hours, areaTowns, areaAsk, thin, pick, photos, pairs };
 }
 
 /** Styles the shared bits need to work at all. Looks belong to the design. */

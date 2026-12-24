@@ -64,7 +64,7 @@ export async function build({ brief, facts = "", photosDir = "", factsDir = ".",
   const answer = biz.answers.find(a => !(a in can) || can[a]) ?? "any";
   if (biz.answers[0] && biz.answers[0] !== answer) needs.unshift({ photos: "The problem is that nobody can see their work, and there are no photos here to answer it. This is the one to chase.", reviews: "The problem is about reviews, and none were given. Paste two or three real ones as \"Review: ...\" lines.", call: "The problem is about the phone number, and there is none on the page." }[biz.answers[0]] ?? `The page could not answer "${biz.answers[0]}" with the facts given.`);
   const v = slots(biz), headline = headlineFor(biz, v, answer, media, rand);
-  const sub = biz.intro || ANSWERS[answer].map(l => say(l, answer === "photos" && !can.photos ? {} : v)).find(Boolean) || ANSWERS.any[0];
+  const sub = biz.intro || (biz.trade === "lights" && ["nosite", "any", "photos"].includes(answer) ? ANSWERS.lights : ANSWERS[answer]).map(l => say(l, answer === "photos" && !can.photos ? {} : v)).find(Boolean) || ANSWERS.any[0];
   const kind = biz.trades.length > 2 ? "many" : biz.trade;
 
   const pick = choose({ biz, media, answer, main: pair.main, seed, wanted: wanted || biz.design });

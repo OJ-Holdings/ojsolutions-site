@@ -3,13 +3,14 @@ import washed from "../designs/washed.mjs";
 import pane from "../designs/pane.mjs";
 import house from "../designs/house.mjs";
 import dusk from "../designs/dusk.mjs";
+import ridge from "../designs/ridge.mjs";
 import van from "../designs/van.mjs";
 import album from "../designs/album.mjs";
 import { oklch } from "./colour.mjs";
 
-export const DESIGNS = { washed, pane, house, dusk, van, album };
+export const DESIGNS = { washed, pane, house, ridge, dusk, van, album };
 const TRADE = {
-  washed: { pressure: 6, roof: 2 }, pane: { windows: 7 }, house: { gutters: 6, roof: 6, pressure: 3, windows: 1, other: 2 },
+  washed: { pressure: 6 }, pane: { windows: 7 }, ridge: { roof: 8, gutters: 3, pressure: 2 }, house: { gutters: 6, roof: 4, pressure: 3, windows: 1, other: 2 },
   dusk: { lights: 9 }, van: { pressure: 3, windows: 3, gutters: 3, roof: 3, lights: 2, other: 5 }, album: { pressure: 3, windows: 3, gutters: 2, roof: 3, lights: 4, other: 3 },
 };
 export function choose({ biz, media, answer, main, seed, wanted }) {
