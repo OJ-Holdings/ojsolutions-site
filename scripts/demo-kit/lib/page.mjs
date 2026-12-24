@@ -18,7 +18,7 @@ export function parts(ctx) {
   const quote = (cls = "btn", text = UI.quote) => `<a class="${cls}" href="#quote"><span>${t(text)}</span>${arrow}</a>`;
   const serviceLine = (s, i) => { const l = SERVICE_LINES[s.key]; if (!l) return ""; const before = biz.services.slice(0, i).filter(x => x.key === s.key).length; return before < l.length ? l[before] : ""; };
   const services = biz.services.map((s, i) => ({ ...s, line: serviceLine(s, i), i }));
-  const wordmark = (cls = "mark") => logo ? `<a class="${cls} has-logo" href="#top"><img src="${url(logo.file)}" width="${logo.w}" height="${logo.h}" alt="${t(UI.logoAlt)}"></a>` : `<a class="${cls}${biz.name.length > 26 ? " long" : ""}${biz.name.length > 52 ? " longer" : ""}" href="#top">${esc(biz.name)}</a>`;
+  const wordmark = (cls = "mark") => logo ? `<a class="${cls} has-logo" href="#top"><img src="${url(logo.file)}" width="${logo.w}" height="${logo.h}" alt="${t(UI.logoAlt)}"></a>` : `<a class="${cls}${biz.short.length > 26 ? " long" : ""}${biz.short.length > 52 ? " longer" : ""}" href="#top">${ctx.motif ? ctx.motif.draw("currentColor", "var(--m2,currentColor)") : ""}<span>${esc(biz.short)}</span></a>`;
   const strip = `<p class="demo-strip">${UI.strip}</p>`;
   const credit = `<p class="credit"><span>${UI.credit}.</span> <span>${UI.creditMore}</span></p>`;
   const areaTowns = biz.area.length ? biz.area : [];
@@ -31,12 +31,12 @@ export function parts(ctx) {
   const review = (r, cls = "review") => `<blockquote class="${cls}"><p>${esc(r.text)}</p><footer>${esc(r.name || UI.customer)}${r.source ? `<span> ${esc(say(UI.onSource, { source: r.source }))}</span>` : ""}</footer></blockquote>`;
   const ratingLine = !biz.rating ? "" : v.count && v.source ? t(UI.ratingFrom) : v.source ? t(UI.ratingOn) : v.count ? t(UI.ratingPlain) : t(UI.stars);
   const F = UI.form;
-  const form = (id = "f") => `<form class="ask" data-ask autocomplete="on">
-${!biz.services.length ? `<p class="field"><label for="${id}-job">${F.title[kind] ?? F.title.other}</label><textarea id="${id}-job" name="job" rows="2"></textarea></p>` : `<fieldset class="picks"><legend>${F.title[kind] ?? F.title.other}</legend><div>${[...biz.services.map(s => s.name), F.else].map((s, i) => `<label><input type="checkbox" name="job" value="${esc(s)}"${i === 0 && biz.services.length === 1 ? " checked" : ""}><span>${esc(s)}</span></label>`).join("")}</div></fieldset>`}
+  const form = (id = "f", extra = "") => `<form class="ask" data-ask autocomplete="on">
+${!biz.services.length ? `<p class="field"><label for="${id}-job">${F.title[kind] ?? F.title.other}</label><textarea id="${id}-job" name="job" rows="2" placeholder="${F.hint[biz.trade] ?? F.hint.other}"></textarea></p>` : `<fieldset class="picks"><legend>${F.title[kind] ?? F.title.other}</legend><div>${[...biz.services.map(s => s.name), F.else].map((s, i) => `<label><input type="checkbox" name="job" value="${esc(s)}"${i === 0 && biz.services.length === 1 ? " checked" : ""}><span>${esc(s)}</span></label>`).join("")}</div></fieldset>`}${extra}
 <p class="field f-where"><label for="${id}-where">${F.where}</label><input id="${id}-where" name="where" type="text" autocomplete="street-address" placeholder="${F.whereHint}"></p>
 <p class="field half"><label for="${id}-name">${F.name}</label><input id="${id}-name" name="who" type="text" autocomplete="name"></p>
 <p class="field half"><label for="${id}-phone">${F.phone}</label><input id="${id}-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="${id}-err"></p>
-<p class="field"><label for="${id}-more">${F.more}</label><textarea id="${id}-more" name="more" rows="2"></textarea></p>
+${biz.services.length ? `<p class="field"><label for="${id}-more">${F.more}</label><textarea id="${id}-more" name="more" rows="2"></textarea></p>` : ""}
 <p class="err" id="${id}-err" role="alert"></p>
 <button class="btn send" type="submit" disabled>${F.send}</button><noscript><p class="err">${F.noscript}</p></noscript></form>
 <div class="sent" data-sent hidden tabindex="-1" role="status"><p class="sent-title">${F.done}</p><p>${t(F.would)}</p><dl></dl><button class="again" type="button" data-again>${F.again}</button></div>`;
@@ -51,16 +51,19 @@ ${!biz.services.length ? `<p class="field"><label for="${id}-job">${F.title[kind
   }[ctx.answer] ?? "";
   const where = [biz.tradeLabel, biz.place].filter(Boolean).join(", ");
   const dock = `<nav class="dock" aria-label="${UI.contact}">${biz.phone ? call("dock-call", UI.callUs) : ""}<a class="dock-quote" href="#quote">${UI.quote}</a></nav>`;
+  const areaAsk = UI.areaAsk[ctx.seed % UI.areaAsk.length];
+  // General tips are padding. Only a page with next to nothing on it gets them.
+  const thin = [biz.services.length > 1, photos.length + pairs.length, biz.reviews.length, biz.area.length || biz.areaPhrase, biz.about].filter(Boolean).length < 2;
   const contact = [biz.phone && `<li><a href="${biz.phone.href}">${esc(biz.phone.show)}</a></li>`, biz.email && `<li><a href="mailto:${esc(biz.email)}">${esc(biz.email)}</a></li>`, biz.place && `<li>${esc(biz.place)}</li>`].filter(Boolean).join("");
   const hours = biz.hours.length ? `<ul class="hours">${biz.hours.map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : "";
-  return { answer, where, t, url, arrow, handset, img, photoAlt, call, quote, services, wordmark, strip, credit, compare, review, ratingLine, form, dock, contact, hours, areaTowns, photos, pairs };
+  return { answer, where, t, url, arrow, handset, img, photoAlt, call, quote, services, wordmark, strip, credit, compare, review, ratingLine, form, dock, contact, hours, areaTowns, areaAsk, thin, photos, pairs };
 }
 
 /** Styles the shared bits need to work at all. Looks belong to the design. */
 const BASE_CSS = `*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}body,h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote,fieldset{margin:0;padding:0}ul,ol{list-style:none}fieldset{border:0;min-width:0}img,svg,canvas{display:block;max-width:100%}img{height:auto}a{color:inherit}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}h1,h2,h3,p,li,a,dd,figcaption,blockquote{overflow-wrap:break-word}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}body{-webkit-font-smoothing:antialiased;overflow-x:clip}
 .sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip:focus{position:fixed;z-index:99;left:12px;top:12px;padding:12px 16px;background:#fff;color:#111}.ico{width:1.15em;height:1.15em;flex:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;text-decoration:none;border:0;touch-action:manipulation}
-.demo-strip{text-align:center;padding:8px 16px;font-size:13px;line-height:1.35}
+.mark,.mark span,.services strong,.street li,.towns li,.hero-list li,.picks span,.sent dd,.foot-name{overflow-wrap:anywhere;min-width:0}.mark:has(.motif){display:flex;align-items:center;gap:.42em}.mark .motif{width:1.5em;height:1.5em;flex:none}.demo-strip{text-align:center;padding:8px 16px;font-size:13px;line-height:1.35}
 .compare .frame{position:relative;aspect-ratio:var(--ratio);overflow:hidden;--at:55%;touch-action:pan-y;user-select:none}.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.compare .under{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--at)) 0 0)}.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}.compare .grip{position:absolute;top:0;bottom:0;left:var(--at);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}.compare .grip svg{position:absolute;top:50%;left:50%;width:48px;height:48px;padding:11px;translate:-50% -50%;background:#fff;color:#111;border-radius:50%}.compare input:focus-visible~.grip svg,.compare .frame:has(input:focus-visible) .grip svg{outline:3px solid #111;outline-offset:2px}
 .tag{position:absolute;bottom:12px;background:#111;color:#fff;font-size:14px;line-height:1;padding:8px 10px;pointer-events:none}.tag.b{left:12px}.tag.a{right:12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}.pair>div{position:relative;aspect-ratio:calc(var(--ratio)*.86);overflow:hidden}.pair img{width:100%;height:100%;object-fit:cover}.pair .tag{left:12px}.pair figcaption{grid-column:1/-1}
 .ask{display:grid;grid-template-columns:1fr 1fr;gap:16px}.ask>*{grid-column:1/-1}.ask>.half{grid-column:span 1}.ask legend,.ask .field label{display:block;margin-bottom:8px;padding:0}.picks div{display:flex;flex-wrap:wrap;gap:8px}.picks label{position:relative;display:block}.picks input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.picks span,li,strong{overflow-wrap:anywhere}.picks span{display:block;min-height:44px;padding:10px 14px;line-height:24px;border:2px solid}.ask .field input,.ask .field textarea{display:block;width:100%;min-height:52px;padding:12px 14px;border:2px solid;border-radius:0;font-size:16px;line-height:1.5}.ask textarea{resize:vertical}.ask .err{min-height:0;font-weight:700}.ask .err:empty{display:none}.send{width:100%}.send[disabled]{opacity:1}
@@ -75,7 +78,7 @@ const BASE_JS = `(()=>{const d=document,$=(s,r=d)=>r.querySelector(s),$$=(s,r=d)
 $$('[data-compare]').forEach(c=>{const f=$('.frame',c),i=$('input',c);i.addEventListener('input',()=>f.style.setProperty('--at',i.value+'%'))});
 $$('[data-ask]').forEach(f=>{const out=f.nextElementSibling,b=$('.send',f),err=$('.err',f);b.disabled=false;
 f.addEventListener('submit',e=>{e.preventDefault();const v=new FormData(f),ph=(v.get('phone')||'').trim();if(ph.replace(/\\D/g,'').length<7){err.textContent=F.missing;f.elements.phone.setAttribute('aria-invalid','true');f.elements.phone.focus();return}
-err.textContent='';f.elements.phone.removeAttribute('aria-invalid');const dl=$('dl',out);dl.replaceChildren();for(const[k,x]of[['what',v.getAll('job').join(', ')],['where',v.get('where')],['who',v.get('who')],['phone',ph],['more',v.get('more')]]){if(!x&&k==='more')continue;const t=d.createElement('dt'),q=d.createElement('dd');t.textContent=F.sum[k];q.textContent=(x||'').trim()||F.blank;dl.append(t,q)}
+err.textContent='';f.elements.phone.removeAttribute('aria-invalid');const dl=$('dl',out);dl.replaceChildren();for(const[k,x]of[['what',v.getAll('job').join(', ')],['count',v.get('count')],['where',v.get('where')],['who',v.get('who')],['phone',ph],['more',v.get('more')]]){if(!x&&(k==='more'||k==='count'))continue;const t=d.createElement('dt'),q=d.createElement('dd');t.textContent=F.sum[k];q.textContent=(x||'').trim()||F.blank;dl.append(t,q)}
 f.hidden=true;out.hidden=false;out.focus()});
 $('[data-again]',out).addEventListener('click',()=>{f.reset();out.hidden=true;f.hidden=false;f.elements.where.focus()})});
 const pick=n=>$$('.picks input').forEach(x=>{if(x.value===n)x.checked=true});$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>pick(a.dataset.pick)));
@@ -109,4 +112,4 @@ ${body.trim()}
 `;
 }
 /** A tab icon out of the first letter. */
-export const iconFor = (name, colour) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="${colour}"/><text x="16" y="23" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="${ink(colour)}">${esc((name.match(/[A-Za-z0-9]/) ?? ["?"])[0].toUpperCase())}</text></svg>`;
+export const iconFor = (name, colour, motif) => motif ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="${colour}"/><g transform="translate(5 5) scale(.22)">${motif.art(ink(colour), ink(colour))}</g></svg>` : `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="${colour}"/><text x="16" y="23" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="${ink(colour)}">${esc((name.match(/[A-Za-z0-9]/) ?? ["?"])[0].toUpperCase())}</text></svg>`;

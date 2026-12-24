@@ -185,7 +185,7 @@ export function readLead(briefText, factsText = "", today = new Date()) {
     const id = words(s.name);
     if (seen.has(id)) return false;
     seen.add(id);
-    if (s.key && refused.has(s.key)) { conflicts.push(`Services: "${s.name}" is listed, but in "What they said" they don't do it. Left off the page.`); return false; }
+    if (s.key && (refused.has(s.key) || refused.has("windows") && ["skylights", "inside", "storefront"].includes(s.key))) { conflicts.push(`Services: "${s.name}" is listed, but in "What they said" they don't do it. Left off the page.`); return false; }
     return true;
   });
   const trades = [...new Set([...tradeKeys(tradeText), ...listed.flatMap(tradeKeys), ...(tradeText || listed.length ? [] : tradeKeys(name))])].filter(t => !refused.has(t));
@@ -238,6 +238,11 @@ export function readLead(briefText, factsText = "", today = new Date()) {
     colourText, logo: one("logo", "Logo", [], s => s.toLowerCase()), design: one("design", "Design").toLowerCase(), answers, noSite, site,
     problem, promised: all("promised"), said, found: all("found"),
   };
+  // Only a name to go on, and the name says the trade: "Tidewrack Power Wash" washes things.
+  if (!biz.tradeLabel && !services.length && /wash|clean/i.test(name)) biz.tradeLabel = { pressure: "Pressure washing", windows: "Window cleaning", gutters: "Gutter cleaning", roof: "Roof cleaning" }[trade] ?? "";
+  // A name too long for the top of a phone goes by its first half there: "Three Brothers and a Ladder".
+  const first = name.split(/\s+(?=(?:window|gutter|pressure|power|exterior|soft|house|roof|holiday|christmas|cleaning|washing)\b)/i)[0];
+  biz.short = name.length > 34 && first.split(" ").length > 1 && first.length >= 8 ? first : name;
   // Dashes the house style doesn't allow, in anything we show as copy.
   for (const k of ["headline", "intro", "about"]) biz[k] = biz[k].replace(/\s*[—–]\s*/g, ", ");
   biz.facts = biz.facts.map(f => f.replace(/\s*[—–]\s*/g, ", "));

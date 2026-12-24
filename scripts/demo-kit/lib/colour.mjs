@@ -61,6 +61,6 @@ export function brandPair(found) {
 }
 /** Nothing given: a starting colour per trade, so two demos in one trade still differ. */
 export const FALLBACK = {
-  pressure: ["#1d6fa5", "#c1521b", "#2d6a4f", "#b3261e"], windows: ["#1878b8", "#0f7c80", "#5668c9", "#d98324"], gutters: ["#a63d2f", "#2f5d50", "#335c81", "#8a5a19"],
+  pressure: ["#1d6fa5", "#c1521b", "#2d6a4f", "#1f4fa8"], windows: ["#1878b8", "#0f7c80", "#5668c9", "#d98324"], gutters: ["#a63d2f", "#2f5d50", "#335c81", "#8a5a19"],
   roof: ["#335c81", "#7a3b2e", "#2f5d50", "#4d5a86"], lights: ["#3b2f7a", "#1f4d3a", "#7a1f3d", "#1f3f6d"], other: ["#2d5d8a", "#2d6a4f", "#a63d2f", "#5a4fa0"],
 };

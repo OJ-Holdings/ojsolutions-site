@@ -7,7 +7,8 @@ import { tmpdir, availableParallelism } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { stage } from "./lib/stage.mjs";
-import { validate } from "./lib/validate.mjs";
+import { validate, CLAIMS } from "./lib/validate.mjs";
+import { allLines } from "./lib/copy.mjs";
 import { DESIGNS } from "./lib/choose.mjs";
 
 const arg = n => { const i = process.argv.indexOf("--" + n); return i > 0 ? process.argv[i + 1] : ""; }, only = arg("only").split(",").filter(Boolean), shots = arg("shots"), photos = arg("photos"), every = process.argv.includes("--every");
@@ -62,5 +63,7 @@ if (good && !only.length && !every) {
   });
   const caught = results.filter(Boolean).length; failed += results.length - caught; console.log(`${caught === results.length ? "pass" : "FAIL"} the gate caught ${caught} of ${results.length} deliberate mistakes`);
 }
+// Every approved line, used today or not: no claim the business never made, no long dashes. "Since" only prints a year we were given.
+const risky = allLines().filter(x => x !== "Since {since}" && x.replace(/\{[^}]*\}/g, "").match(CLAIMS) || /[\u2013\u2014]/.test(x)); if (risky.length) { failed++; console.log(`FAIL approved lines that make a claim: ${risky.join(" / ")}`); }
 await Promise.all(chromes.map(b => b.close())); rmSync(tmp, { recursive: true, force: true });
 console.log(`${failed ? failed + " FAILED" : "All passed"} in ${Math.round((Date.now() - started) / 1000)}s`); process.exitCode = failed ? 1 : 0;

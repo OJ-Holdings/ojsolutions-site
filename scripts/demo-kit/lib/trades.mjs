@@ -10,6 +10,9 @@ export const SERVICES = {
   solar: { label: "Solar panel cleaning", trade: "windows", is: /\bsolar\b/i },
   screens: { label: "Screens", trade: "windows", is: /\bscreens?\b/i },
   hardwater: { label: "Hard water stains", trade: "windows", is: /\bhard ?water\b/i },
+  skylights: { label: "Skylights", trade: "windows", is: /\bsky ?lights?\b/i },
+  inside: { label: "Inside windows", trade: "windows", is: /\b(inside|interior)\b(?!.*\b(out|outside|exterior)\b).*\b(windows?|glass)\b/i },
+  storefront: { label: "Storefronts", trade: "windows", is: /\bstore ?fronts?\b/i },
   windows: { label: "Window cleaning", trade: "windows", is: /\bwindows?\b|\bglass\b|\bstorefronts?\b/i },
   guards: { label: "Gutter guards", trade: "gutters", is: /\bgutter (guards?|covers?|screens?)\b|\bguards\b/i },
   brighten: { label: "Gutter brightening", trade: "gutters", is: /\bgutter (brighten|whiten|face|wash)\w*/i },
@@ -25,7 +28,7 @@ export const SERVICES = {
   commercial: { label: "Commercial", trade: "other", is: /\bcommercial\b/i },
 };
 // Most telling first: "gutter guards" is guards, "Christmas light takedown" is takedown.
-const ORDER = ["guards", "brighten", "downspout", "takedown", "storage", "garland", "hardwater", "solar", "screens", "graffiti", "lights", "gutters", "roof", "windows", "deck", "fence", "driveway", "house", "rust", "pressure", "trees", "snow", "commercial"];
+const ORDER = ["guards", "brighten", "downspout", "takedown", "storage", "garland", "hardwater", "solar", "screens", "graffiti", "skylights", "lights", "gutters", "roof", "skylights", "inside", "storefront", "windows", "deck", "fence", "driveway", "house", "rust", "pressure", "trees", "snow", "commercial"];
 export const serviceKey = text => ORDER.find(k => SERVICES[k].is.test(text)) ?? "";
 
 const TRADES = {

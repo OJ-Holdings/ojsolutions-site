@@ -17,7 +17,7 @@ const plain = s => String(s).normalize("NFKC").toLowerCase().replace(/[’‘]/g
 const digits = s => String(s).replace(/\D/g, "");
 const short = s => `"${s.length > 80 ? s.slice(0, 80) + "..." : s}"`;
 // Words that promise something. Only allowed when the owner's own words use them.
-const CLAIMS = /\b(licen[sc]ed|insured|bonded|certified|accredited|guarantee\w*|warrant\w*|free|cheap\w*|affordable|low(?:est)? price\w*|discount\w*|best|top[- ]rated|number one|#1|award\w*|trusted|experienced|experts?|professionals?|family[- ]owned|locally[- ]owned|veteran\w*|same[- ]day|next[- ]day|24\/7|emergency|satisf\w*|eco[- ]friendly|years?|since|thousands|hundreds|dozens|happy customers|five[- ]star|5[- ]star)\b/gi;
+export const CLAIMS = /\b(licen[sc]ed|insured|bonded|certified|accredited|guarantee\w*|warrant\w*|free|cheap\w*|affordable|low(?:est)? price\w*|discount\w*|best|top[- ]rated|number one|#1|award\w*|trusted|experienced|experts?|professionals?|family[- ]owned|locally[- ]owned|veteran\w*|same[- ]day|next[- ]day|24\/7|emergency|satisf\w*|eco[- ]friendly|years?|since|thousands|hundreds|dozens|happy customers|five[- ]star|5[- ]star)\b/gi;
 const BANNED = /—|–|\b(leverag\w*|seamless\w*|cutting[- ]edge|revolutioni[sz]\w*|game[- ]changer|unlock\w*|elevat\w*|supercharg\w*)\b|in today's fast-paced world/i;
 
 /** Serve the staged folder to Chrome on a made-up address, and catch anything the page tries to send or load from outside. */

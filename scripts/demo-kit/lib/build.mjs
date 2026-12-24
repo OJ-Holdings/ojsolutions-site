@@ -8,6 +8,7 @@ import { HEADLINES, ANSWERS, UI, slots, say } from "./copy.mjs";
 import { coloursFrom, brandPair, FALLBACK, isGrey } from "./colour.mjs";
 import { readPhotos, readLogo, mulberry } from "./photos.mjs";
 import { page, parts, iconFor } from "./page.mjs";
+import { motifFor, sceneFor } from "./motif.mjs";
 import { DESIGNS, choose } from "./choose.mjs";
 
 const FONT = {
@@ -69,10 +70,12 @@ export async function build({ brief, facts = "", photosDir = "", factsDir = ".",
   const pick = choose({ biz, media, answer, main: pair.main, seed, wanted: wanted || biz.design });
   if (pick.error) return { error: pick.error };
   const design = DESIGNS[pick.id], id = fixed || `${slugOf(biz.name)}-${suffix()}`, base = `/for/${id}`;
-  const ctx = { biz, v, slug: id, base, photos: media.photos, pairs: media.pairs, logo, pair, answer, headline, sub, kind, rand, seed, files, card: [biz.name, headline.join(" ")].join(". "), coloursAre };
+  const motif = logo ? null : motifFor(biz.name);
+  if (motif) notes.push(`Drew a ${motif.name} from their name. Swap in their real logo when you have it.`);
+  const ctx = { biz, v, motif, scene: sceneFor(biz), slug: id, base, photos: media.photos, pairs: media.pairs, logo, pair, answer, headline, sub, kind, rand, seed, files, card: [biz.name, headline.join(" ")].join(". "), coloursAre };
   ctx.p = parts(ctx);
   const made = await design.render(ctx);
-  ctx.icon = iconFor(biz.name, made.icon ?? pair.main);
+  ctx.icon = iconFor(biz.name, made.icon ?? pair.main, motif);
   const fonts = made.fonts.map((f, i) => ({ ...FONT[f], preload: i === 0 }));
   for (const f of fonts) files[f.as] = readFileSync(join(modules, f.from));
   files["font-licences.txt"] = Buffer.from(fonts.map(f => `${f.family}\n\n${readFileSync(join(modules, f.from.split("/files/")[0], "LICENSE"), "utf8")}`).join("\n\n----\n\n"));
