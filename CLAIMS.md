@@ -346,6 +346,11 @@ Every factual claim the site makes today, from the claims audit run in October 2
    - Type: deliverable
    - Confirm: List only your own real projects. Does the pressure washing company have a website and commercials you made? If so, adding them would back up the "built for our own business first" claim.
 
+60. **Claims shown inside the OJ Exterior Care sample ads: house washes from $300 / $400 / $500; "We never charge more than we quote."; "Free quote. Usually the same day."; 10% off spring 2027 booked by Feb 28; "No deposit."; "Most driveways take 1 to 2 hours."; "Same wall. Same day."; "99 seconds on one filthy walkway."; "5.0 on Google" with Danielle K.'s Google review**
+   - Where: /commercials samples (public/media/ads, described in src/data/ad-samples.ts)
+   - Type: pricing/terms and deliverable, for OJ Exterior Care
+   - Confirm: Founders confirm each is true today. Swap or drop the price and seasonal ads after February 28, 2027.
+
 ## Writing-rule notes from the same audit
 
 - Borderline, the 100% rule: "answers every call 24/7" / "AI Receptionist That Answers Every Call" appears in the /ai-receptionist <title> and OG title (src/pages/ai-receptionist.astro:92), meta description (:93), hero subhead (:97) and What's included (:49). CLAUDE.md's business description uses "answers every call 24/7", but its writing rules say never claim the AI answers 100% of calls. The same page also says "If a call does get missed, the caller gets a text back" (:57). Related absolute: "Every caller is saved as a contact" (:61).

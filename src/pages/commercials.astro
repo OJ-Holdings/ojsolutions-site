@@ -1,146 +1,70 @@
 ---
-// Video ads. We don't film: the client sends the idea and their own clips,
-// and we edit them into a finished ad in every format. The page is built
-// like an editing suite: monitors with timecode, a pinned timeline where
-// the clips become an ad, and a film strip of our own commercial.
-import ServiceLayout from "../layouts/ServiceLayout.astro";
+// Video ads. We don't film: the client sends phone clips and we edit them into
+// finished ads. First screen: what it is, the price, one button and an ad whose
+// opening you can swap. Then nine samples, what to send, pricing, FAQ, request
+// form. Sample files and where they are described: src/data/ad-samples.ts.
+import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import Steps from "../components/Steps.astro";
-import IconGrid from "../components/IconGrid.astro";
-import Button from "../components/Button.astro";
-import CommercialExamples from "../components/CommercialExamples.astro";
+import FaqSection from "../components/FaqSection.astro";
+import RequestForm from "../components/RequestForm.astro";
 import PricingOptions from "../components/PricingOptions.astro";
-import EditMonitor from "../components/commercials/EditMonitor.astro";
-import FormatFrames from "../components/commercials/FormatFrames.astro";
-import ClipsToAd from "../components/commercials/ClipsToAd.astro";
-import WorkShowcase from "../components/commercials/WorkShowcase.astro";
-import type { IconName } from "../components/Icon.astro";
-import { PRICING, money } from "../data/pricing";
-import { mediaAvailable } from "../lib/media";
-import { adFrames, turned } from "../lib/wall";
-
-const hasV2Full = mediaAvailable("/media/OJ_Solutions_Commercial_v2_hero30.mp4");
-const hasV2Short = mediaAvailable("/media/OJ_Solutions_Commercial_v2_cut15.mp4");
-const fullCut = {
-  src: hasV2Full ? "/media/OJ_Solutions_Commercial_v2_hero30.mp4" : "/media/commercial-30.mp4",
-  poster: hasV2Full && mediaAvailable("/media/commercial-hero-poster.webp") ? "/media/commercial-hero-poster.webp" : "/media/commercial-30-poster.webp",
-  duration: hasV2Full ? 32.1 : 34,
-};
-const shortCut = {
-  src: hasV2Short ? "/media/OJ_Solutions_Commercial_v2_cut15.mp4" : "/media/commercial-15.mp4",
-  poster: hasV2Short && mediaAvailable("/media/commercial-v2-cut15-poster.webp") ? "/media/commercial-v2-cut15-poster.webp" : "/media/commercial-15-poster.webp",
-  duration: hasV2Short ? 16.4 : 16.8,
-};
-
-const video = PRICING.video;
-
-const pricingOptions = [
-  {
-    name: "Single ad",
-    price: money(video.single),
-    unit: "per ad",
-    points: [...video.singleFeatures],
-  },
-  {
-    name: "Monthly content plan",
-    price: money(video.contentPlan.monthly),
-    unit: "/month",
-    points: [...video.contentPlan.features],
-  },
-];
-
-const included: { icon: IconName; title: string; body: string }[] = [
-  { icon: "bulb", title: "Hook and concept", body: "We shape your idea into an opener that stops the scroll." },
-  { icon: "scissors", title: "Edited from your clips", body: "Phone footage works." },
-  { icon: "captions", title: "Captions on every video", body: "Every line on screen, easy to read on a phone." },
-  { icon: "music", title: "Music and sound", body: "Music and sound timed to the cuts." },
-  { icon: "sparkle", title: "Motion graphics and text", body: "Titles, callouts and movement that keep eyes on the ad." },
-  {
-    icon: "formats",
-    title: "Every format",
-    body: "Vertical for Reels, TikTok and Shorts, square and wide for feeds, ads and your website.",
-  },
-];
-
-const steps = [
-  { title: "Tell us the idea", body: "A quick call or message about what the ad should say and who it's for." },
-  { title: "Send your clips", body: "Upload whatever you've got, rough is fine." },
-  { title: "We edit", body: "You get a first cut within 3 business days." },
-  { title: "Approve and post", body: "Two rounds of revisions, then every format, ready to post or run as an ad." },
-];
-
-const faq = [
-  { q: "Do you film?", a: "No. You send the clips and we handle everything after that. Phone footage works great." },
-  {
-    q: "What should I send?",
-    a: "Clips of your work, your team and your results. A few seconds of each is plenty, and we'll tell you if anything's missing.",
-  },
-  { q: "Who comes up with the idea?", a: "You bring the idea. We shape the hook and structure with you on a quick call." },
-  { q: "How fast is it?", a: "First cut within 3 business days." },
-  { q: "How many revisions do I get?", a: "Two rounds per video." },
-  { q: "Which platforms is it made for?", a: "Reels, TikTok, YouTube Shorts, Facebook, and a version for your website." },
-  { q: "Can you run the ads for me?", a: "We deliver ad-ready files. Running the ads isn't included." },
-  { q: "Do I own the videos?", a: "Yes. Every finished video is yours to use anywhere." },
-];
+import BookButton from "../components/BookButton.astro";
+import AdDialog from "../components/ads/AdDialog.astro";
+import AdWall from "../components/ads/AdWall.astro";
+import ClipsIn from "../components/ads/ClipsIn.astro";
+import HookPlayer from "../components/ads/HookPlayer.astro";
+import SlimCta from "../components/ads/SlimCta.astro";
+import { adPoster } from "../data/ad-samples";
+import { videoFaq, videoPricingOptions } from "../data/video-ads-copy";
+import { PRICING } from "../data/pricing";
 ---
-
-<ServiceLayout
-  service="commercial"
-  title="Video Ads for Your Business | OJ Solutions"
-  description="Send us your idea and the clips you already have. We edit them into a finished video ad for Reels, TikTok, Facebook and your website."
-  heading="People scroll past photos. They stop for video."
-  highlight="stop for video."
-  subhead="Send us your idea and the clips you already have. We turn them into a scroll-stopping ad for Reels, TikTok, Facebook and your website."
-  problemHeading="If you're not on video, you're easy to miss."
-  faq={faq}
-  wall={[{ shots: adFrames, frame: true }, { shots: turned(adFrames, 2), frame: true }, { shots: turned(adFrames, 4), frame: true }]}
-  ctaHeading="Got clips?"
-  ctaAccent="Let's make an ad."
-  ctaLine="Pick a time for a short call and tell us the idea."
->
-  <Button slot="hero-secondary" href="#our-work" variant="outline" size="lg">See the example</Button>
-
-  <figure slot="hero-aside" class="w-full">
-    <EditMonitor
-      src={fullCut.src}
-      poster={fullCut.poster}
-      name="OJ_EXTERIOR_CARE_AD"
-      label="Watch our commercial"
-      duration={fullCut.duration}
-    />
-    <figcaption class="text-soft mt-3">Our own commercial, shot on real OJ Exterior Care jobs.</figcaption>
-  </figure>
-
-  <Fragment slot="problem">
-    <p class="mt-6 max-w-xl text-lg text-muted">
-      If you're only posting photos, or not posting at all, you're invisible in the feed while your competitors show up.
-    </p>
-    <p class="mt-4 max-w-xl text-lg text-muted">Every ad we make comes in the shape each place asks for.</p>
-  </Fragment>
-
-  <FormatFrames slot="problem-aside" />
-
-  <ClipsToAd />
-
-  <CommercialExamples tone="white">
-    <WorkShowcase fullCut={fullCut} shortCut={shortCut} />
-  </CommercialExamples>
-
-  <Section id="included" labelledby="included-title" tone="navy">
-    <SectionHeading id="included-title" title="You send the clips." accent="We do the rest." tone="navy" />
-    <IconGrid items={included} tone="navy" />
+<BaseLayout title="Video Ads for Your Business | OJ Solutions" description="Send the clips on your phone. We cut them into finished video ads for Reels, TikTok, Facebook and your website." service="commercial">
+  <link slot="head" rel="preload" as="image" href={adPoster("hook-dirt")} type="image/webp" fetchpriority="high" />
+  <section class="va-hero on-navy" aria-labelledby="page-title">
+    <div class="container-page va-grid">
+      <div class="va-copy">
+        <h1 id="page-title" class="display-1">You send phone clips. <span class="tone">We send back the ad.</span></h1>
+        <p class="va-sub">Video ads for pressure washing and window cleaning. {PRICING.video.from}.</p>
+        <div class="va-cta-wide"><BookButton service="commercial" variant="gold" size="lg" label="Request a call" /><a class="link" href="#samples">See nine samples</a></div>
+      </div>
+      <HookPlayer><BookButton service="commercial" variant="gold" size="md" label="Request a call" class="va-cta-phone" /></HookPlayer>
+    </div>
+  </section>
+  <Section id="samples" labelledby="samples-title" border={false} class="va-samples">
+    <div class="va-head">
+      <SectionHeading id="samples-title" title="Nine ads." accent="Nine ways to get noticed." intro="All made for OJ Exterior Care, our own pressure washing and window cleaning company. Tap one to watch it with sound." />
+      <button type="button" class="va-toggle" data-previews-toggle hidden>Pause previews</button>
+    </div>
+    <AdWall />
   </Section>
-
-  <Section id="how-it-works" labelledby="how-title" border={false} class="border-b border-line">
-    <SectionHeading id="how-title" title="From your clips" accent="to a finished ad." />
-    <Steps steps={steps} />
+  <Section id="how-it-works" labelledby="how-title" tone="navy" border={false}>
+    <SectionHeading id="how-title" title="You send these." accent="We do the rest." tone="navy" intro="We don't film. Your phone already has what the ad needs." />
+    <ClipsIn />
   </Section>
-
-  <PricingOptions
-    service="commercial"
-    title="Pricing"
-    intro="Start with one ad, or keep the feed fed every month."
-    options={pricingOptions}
-  />
-</ServiceLayout>
+  <PricingOptions service="commercial" title="Pricing" intro="Start with one ad, or keep the feed full every month." options={videoPricingOptions} />
+  <FaqSection items={videoFaq} />
+  <RequestForm heading="Got clips?" accent="Let's make an ad." line="Pick a time for a short call and tell us the idea." service="commercial" />
+  <SlimCta />
+  <AdDialog />
+</BaseLayout>
+<script>import "../scripts/ads";</script>
+<style>
+  .va-hero { padding: 1.25rem 0 2rem; }
+  .va-grid { display: grid; gap: 1.1rem; }
+  .va-hero .display-1 { font-size: clamp(2.5rem, 1.1rem + 6vw, 5.75rem); }
+  .va-sub { margin-top: 0.7rem; font-size: 1.0625rem; line-height: 1.4; }
+  .va-cta-wide { display: none; }
+  .va-hero :global(.va-cta-phone) { width: 100%; margin-top: auto; padding-inline: 0.5rem; }
+  .va-samples { padding-top: 3rem; }
+  .va-head { display: grid; gap: 1.25rem; margin-bottom: 1.75rem; }
+  .va-toggle { justify-self: start; min-height: 2.75rem; padding: 0 1rem; border: 1.5px solid var(--color-navy); border-radius: var(--radius-lg); font-weight: 600; }
+  @media (min-width: 64rem) {
+    .va-hero { padding: 3rem 0 3.5rem; }
+    .va-grid { grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; align-items: center; }
+    .va-sub { font-size: 1.375rem; margin-top: 1.5rem; max-width: 30rem; }
+    .va-cta-wide { display: flex; align-items: center; gap: 1.5rem; margin-top: 2rem; }
+    .va-hero :global(.va-cta-phone) { display: none; }
+    .va-head { grid-template-columns: 1fr auto; align-items: end; }
+  }
+</style>

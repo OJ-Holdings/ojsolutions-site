@@ -1,0 +1,42 @@
+---
+// The full-size player the sample tiles open. One per page.
+import BookButton from "../BookButton.astro";
+---
+
+<dialog class="ad-dialog on-navy" data-ad-dialog aria-labelledby="ad-dialog-title">
+  <div class="ad-dialog-in">
+    <video controls playsinline preload="none" data-ad-full></video>
+    <div class="ad-dialog-side">
+      <p id="ad-dialog-title" class="ad-dialog-title" aria-live="polite" data-ad-title></p>
+      <p class="text-soft" data-ad-use></p>
+      <details class="ad-dialog-says"><summary>What it shows</summary><p class="text-soft" data-ad-says></p></details>
+      <div class="ad-dialog-nav">
+        <button type="button" data-ad-prev>Previous</button>
+        <button type="button" data-ad-next>Next ad</button>
+      </div>
+      <BookButton service="commercial" variant="gold" label="Request a call" class="ad-dialog-cta" />
+    </div>
+    <button type="button" class="ad-dialog-close" data-ad-close aria-label="Close the ad">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5" fill="none"></path></svg>
+    </button>
+  </div>
+</dialog>
+
+<style>
+  .ad-dialog { margin: auto; padding: 0; border: 0; width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; color: var(--color-white); background: var(--color-navy); overflow: auto; overscroll-behavior: contain; }
+  .ad-dialog::backdrop { background: rgb(6 17 33 / 0.86); }
+  .ad-dialog-in { position: relative; display: grid; gap: 0.9rem; justify-items: center; align-content: start; padding: 0.75rem 1rem 1.25rem; }
+  .ad-dialog video { height: min(58dvh, 44rem); aspect-ratio: 9 / 16; max-width: 100%; border-radius: var(--radius-lg); background: #000; }
+  .ad-dialog-side { width: 100%; max-width: 24rem; display: grid; gap: 0.5rem; }
+  .ad-dialog-title { font-family: var(--font-heading); font-weight: 800; text-transform: uppercase; font-size: 2rem; line-height: 1; }
+  .ad-dialog-says summary { font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; padding: 0.35rem 0; }
+  .ad-dialog-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .ad-dialog-nav button { min-height: 2.75rem; border: 1.5px solid currentColor; border-radius: var(--radius-lg); font-weight: 600; }
+  .ad-dialog-nav button:active, .ad-dialog-close:active { transform: scale(0.97); }
+  .ad-dialog-close { position: absolute; top: 0.75rem; right: 0.75rem; width: 2.75rem; height: 2.75rem; padding: 0.6rem; border-radius: var(--radius-lg); background: var(--color-white); color: var(--color-navy); }
+  @media (min-width: 48rem) {
+    .ad-dialog { width: min(52rem, 94vw); height: auto; max-height: 94dvh; border-radius: var(--radius-lg); }
+    .ad-dialog-in { grid-template-columns: auto minmax(0, 1fr); gap: 2rem; padding: 1.5rem; align-items: end; justify-items: start; }
+    .ad-dialog video { height: min(82dvh, 42rem); }
+  }
+</style>

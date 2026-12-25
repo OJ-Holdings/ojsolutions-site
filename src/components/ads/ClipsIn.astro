@@ -1,0 +1,47 @@
+---
+// What the owner sends, what comes back, and when.
+import { adPoster } from "../../data/ad-samples";
+const send = [
+  { n: 1, title: "The dirty part", body: "Before you start." },
+  { n: 2, title: "You washing it", body: "Ten seconds is plenty." },
+  { n: 3, title: "Windows or detail", body: "Get close." },
+  { n: 4, title: "The clean result", body: "Same spot as the first." },
+];
+const steps = [
+  ["Send your clips", "Straight off your phone. Rough is fine."],
+  ["We cut the ad", "Hook, cuts, captions, music and motion graphics. First cut within 3 business days."],
+  ["You approve it", "Two rounds of changes, then every format. You own it."],
+];
+---
+
+<div class="ci">
+  <div class="ci-send">
+    <ol role="list" class="ci-clips">
+      {send.map((c) => (
+        <li>
+          <img src={adPoster(`clip-${c.n}`)} alt="" width="300" height="534" loading="lazy" decoding="async" />
+          <p><strong>{c.title}</strong><span class="text-soft">{c.body}</span></p>
+        </li>
+      ))}
+    </ol>
+    <p class="text-soft mt-4 text-sm">Clips from our own jobs at OJ Exterior Care. They're in the ad at the top of this page.</p>
+  </div>
+  <ol role="list" class="ci-steps">
+    {steps.map(([t, b], i) => (
+      <li><span class="ci-n" aria-hidden="true">{i + 1}</span><div><h3>{t}</h3><p class="text-soft">{b}</p></div></li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .ci { display: grid; gap: 2.25rem; margin-top: 2.25rem; }
+  .ci-clips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .ci-clips li { display: grid; gap: 0.5rem; align-content: start; }
+  .ci-clips img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-lg); }
+  .ci-clips strong, .ci-clips span { display: block; line-height: 1.3; }
+  .ci-steps { display: grid; }
+  .ci-steps li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.75rem; padding: 1rem 0; border-top: 1px dashed color-mix(in srgb, var(--color-white) 35%, var(--color-navy)); }
+  .ci-n { font-family: var(--font-heading); font-weight: 800; font-size: 2.75rem; line-height: 0.9; color: var(--color-gold); }
+  .ci-steps h3 { font-family: var(--font-heading); font-weight: 800; text-transform: uppercase; font-size: 1.625rem; line-height: 1.05; }
+  @media (min-width: 64rem) { .ci { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 4rem; } .ci-clips { grid-template-columns: repeat(4, minmax(0, 1fr)); } .ci-clips img { aspect-ratio: 9 / 14; } }
+</style>

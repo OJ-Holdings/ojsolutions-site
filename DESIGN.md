@@ -49,5 +49,5 @@ Six tokens in `src/styles/global.css`, and no others: navy `#0B1F3A`, gold `#C4A
 ## Media
 
 - Photos: optimized copies in `src/assets/`, served as responsive AVIF/WebP. Originals stay out of git.
-- Video: self-hosted in `public/media/`, muted preview only at 768px and wider with motion allowed, loaded on demand.
+- Video: self-hosted in `public/media/`, muted preview only at 768px and wider with motion allowed, loaded on demand. Exception: /commercials also plays muted previews on phones (two at most, each under 0.5 MB, loaded near the screen, never with reduced motion or data saver).
 - Only our own work and our own company's reviews are shown, each labelled. Example calls are labelled as examples.

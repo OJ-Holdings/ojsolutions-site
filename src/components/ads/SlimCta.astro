@@ -1,0 +1,19 @@
+---
+// Phone-only bar with the price and the one button. Hidden while another
+// Request a call button is on screen (src/scripts/ads.ts).
+import BookButton from "../BookButton.astro";
+import { PRICING } from "../../data/pricing";
+---
+
+<div class="slim on-navy" data-slim-cta inert>
+  <p>{PRICING.video.from}</p>
+  <BookButton service="commercial" variant="gold" size="sm" label="Request a call" />
+</div>
+
+<style>
+  .slim { position: fixed; inset: auto 0 0 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom)); transform: translateY(110%); visibility: hidden; transition: transform 220ms var(--ease-out), visibility 0s 220ms; }
+  .slim[data-show] { transform: none; visibility: visible; transition-delay: 0s; }
+  .slim p { font-family: var(--font-heading); font-weight: 800; font-size: 1.375rem; text-transform: uppercase; }
+  @media (min-width: 48rem) { .slim { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .slim { transition: none; } }
+</style>
