@@ -346,10 +346,11 @@ Every factual claim the site makes today, from the claims audit run in October 2
    - Type: deliverable
    - Confirm: List only your own real projects. Does the pressure washing company have a website and commercials you made? If so, adding them would back up the "built for our own business first" claim.
 
-60. **Claims shown inside the OJ Exterior Care sample ads: house washes from $300 / $400 / $500; "We never charge more than we quote."; "Free quote. Usually the same day."; 10% off spring 2027 booked by Feb 28; "No deposit."; "Most driveways take 1 to 2 hours."; "Same wall. Same day."; "99 seconds on one filthy walkway."; "5.0 on Google" with Danielle K.'s Google review**
+60. **Claims shown inside the OJ Exterior Care sample ads: house washes from $300 / $400 / $500; "We never charge more than we quote."; "Free quote. Usually within the hour."; 10% off spring 2027 booked by Feb 28; "Most driveways take 30 minutes to 2 hours."; "Same wall. Same day." (siding); "This deck is red. Same day." (deck); Danielle K.'s Google review**
    - Where: /commercials samples (public/media/ads, described in src/data/ad-samples.ts)
    - Type: pricing/terms and deliverable, for OJ Exterior Care
-   - Confirm: Founders confirm each is true today. Swap or drop the price and seasonal ads after February 28, 2027.
+   - Confirmed by Jacob 2026-12-24: house wash prices, "We never charge more than we quote.", quotes usually within the hour, driveways 30 minutes to 2 hours, 10% off by February 28. "No deposit" is not true (bigger jobs need one) and must not come back. The deck was photographed before and after on the same day, July 7, 2026, about three hours apart.
+   - Still to do: Swap or drop the price and seasonal ads after February 28, 2027.
 
 ## Writing-rule notes from the same audit
 

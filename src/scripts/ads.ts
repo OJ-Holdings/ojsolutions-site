@@ -125,7 +125,7 @@ if (hook) {
       picks.forEach((p) => p.setAttribute("aria-pressed", String(p === b)));
       v.poster = b.dataset.poster!;
       v.src = b.dataset.src!;
-      v.setAttribute("aria-label", `Sample ad for our own company, OJ Exterior Care. It opens with: ${b.dataset.line} Then concrete, siding and windows being washed, and Get a free quote.`);
+      v.setAttribute("aria-label", `Sample ad for our own company, OJ Exterior Care. It opens with: ${b.dataset.line} Then dirty siding and concrete wipe to clean, and it ends with Get a free quote.`);
       wanted = true;
       bar.style.transform = "scaleX(0)";
       start();

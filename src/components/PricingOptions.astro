@@ -26,9 +26,11 @@ interface Props {
   title?: string;
   intro?: string;
   options: PricingOption[];
+  /** Word in the corner of each card. Pass "" when the price is fixed. */
+  corner?: string;
 }
 
-const { service, title = "Pricing", intro, options } = Astro.props;
+const { service, title = "Pricing", intro, options, corner = "Estimate" } = Astro.props;
 ---
 
 <Section id="pricing" labelledby="pricing-title" border={false}>
@@ -39,7 +41,7 @@ const { service, title = "Pricing", intro, options } = Astro.props;
         <article class="ticket flex flex-col sm:p-7" data-estimate-sheet>
           <div class="ticket-head">
             <h3 class="field-label">{option.name}</h3>
-            <span class="ticket-no">Estimate</span>
+            {corner && <span class="ticket-no">{corner}</span>}
           </div>
           <p class="mt-5 font-heading text-6xl leading-none font-extrabold tabular-nums">
             {option.price}
