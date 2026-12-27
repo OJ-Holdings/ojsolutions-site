@@ -54,7 +54,7 @@ for (const path of pages) {
   for (const anchor of text.match(/<a\b[^>]*>/gi)||[]) {
     const href=tagAttr(anchor,"href");
     if(href && href.startsWith("tel:")) {
-      if (!["2629240951","12629240951"].includes(href.slice(4).replace(/\D/g,"")))
+      if (!["2629240951","12629240951","12625153083"].includes(href.slice(4).replace(/\D/g,"")))
         failures.push(where+": unapproved tel: link ("+href+")");
       navTargets.add(where);
     }
@@ -65,8 +65,8 @@ for (const path of pages) {
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ")
     .replace(/<[^>]+>/g," ");
   const phoneMatches = visible.match(/(?:\(\d{3}\)|\d{3})[\s.-]+\d{3}[\s.-]+\d{4}/g)||[];
-  // Jacob approved (262) 515-3083 for the phone mockup on /websites only.
-  const approvedHere = where.replace(/\\/g,"/")==="/websites.html" ? ["2625153083"] : [];
+  // Jacob approved his cell, (262) 515-3083, for every page on 2026-12-26 (CELL in src/config.ts).
+  const approvedHere = ["2625153083"];
   // Showcase builds (made-up businesses) may show fictional 555-01xx numbers.
   const showcase = where.replace(/\\/g,"/").startsWith("/showcase/");
   for(const value of phoneMatches) {
