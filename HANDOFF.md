@@ -14,16 +14,17 @@ Branch `feat/video-ads-v2`. Not merged, not deployed, nothing posted. No pull re
 - No code or video is half finished. The branch is waiting for the main ad choice and founder approval.
 - Not checked: sound by ear, normal-speed viewing (ads were checked as frames, five a second), a real iPhone, Safari, the Instagram and Facebook in-app browsers, Lighthouse. Six ads were compared with the studied videos before the last fixes, not after.
 
-## Exact next step
+## Exact next step (updated 2026-12-26)
 
-Open the review page, watch A, B and C with sound, and pick one.
+Jacob rewatches every ad on the page and approves or rejects each one. He had picked style A as the main ad and then asked to see them all again. The page uses A.
 
-- If A: no video change is needed.
+- If A stays: no video change is needed.
 - If B or C: the two other openings (`hook-question.mp4`, `hook-offer.mp4`) share the body of A, and `HOOK_LENGTH` (12) and `HOOK_ENDS` (3) in `src/data/ad-samples.ts` match it. B is 12 seconds and C is 14. Rebuild openings 2 and 3 on the chosen style with the kit scripts, export all three with their posters to `public/media/ads`, and update those two values.
+- The first line under the headline now says "any business" instead of only pressure washing and window cleaning, because the brand is not tied to one trade.
 
 ## Waiting on Jacob or Oscar
 
-1. Pick the main ad style (recommended: A).
+1. Approve every ad on the page, main ad included (recommended main ad: A).
 2. Approve water, foam, tools and window soap being added in the edit over real before and after photos.
 3. Confirm the person in profile in the funny ad, about 5 to 6 seconds in, is a founder.
 4. Approve the review ad: the jobs shown may not be that reviewer's job. The Google rating read 5.0 on 2026-12-24.
