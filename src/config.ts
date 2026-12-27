@@ -24,13 +24,18 @@ export const LEGAL_ENTITY: string = "";
 export const EMAIL: string = "ojsolutionshq@gmail.com";
 
 // Format it the way you want it shown, e.g. "(555) 123-4567".
-// Approved live AI demonstration number. Do not show a personal or Exterior Care business line.
+// Approved live AI demonstration number. Always label it as the AI where it is shown.
 // Set to "" if the line goes down: every "Call our AI" button and line hides, and Request a
 // call takes the lead. The old number (262) 401-0826 is dead; never show it.
 export const PHONE: string = "(262) 924-0951";
 
 // The tel: link for PHONE, or "" when there is no number.
 export const PHONE_TEL: string = PHONE.trim() ? "tel:+1" + PHONE.replace(/\D/g, "").slice(-10) : "";
+
+// Jacob's own cell, for people who want a person. Jacob approved showing it on 2026-12-26: in the
+// footer of every page and beside the request form, labeled "Personal cell". Set to "" to hide it.
+export const CELL: string = "(262) 515-3083";
+export const CELL_TEL: string = CELL.trim() ? "tel:+1" + CELL.replace(/\D/g, "").slice(-10) : "";
 
 // The canonical address used for the sitemap, search results, and share previews.
 // TODO(founders): Verify the configured domain against the approved website master brief.
