@@ -1,0 +1,6 @@
+Make a new website for J&R's GUTTER SVCS. 2 LLC in Dunmore Flats.
+Trade: gutter cleaning
+Their site now: jrgutters2.example.com
+The problem to fix: Phone number is buried at the bottom and you can't tap it. People give up and call someone else.
+What they said:
+- "I'm on a ladder all day, just have them call me"

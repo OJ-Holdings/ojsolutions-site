@@ -1,0 +1,7 @@
+Design a homepage for Halfmoon Window Co. in Port Ellery, WA.
+Trade: Window cleaning
+Owner: Renee Okafor
+Their site now: halfmoonwindow.example.com
+Reviews and what we found: 5.0 on Google from 17 reviews
+The problem to fix: There's no way to ask for a price online. You have to call, and nobody picks up when they're on a job.
+We promised: a quote form that works on a phone
