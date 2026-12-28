@@ -39,6 +39,7 @@ Offer approved 2026-12-17. Confirm each one before the first client signs.
 
 1. **"Back in full if no qualified interviews land on your calendar within 14 days of your ads going live."** Qualified means the applicant said yes to every must-have and booked a time.
    - Where: /hiring, prices and first question (src/data/more-services.ts, days in src/data/pricing.ts)
+   - Conditions, beside the promise in both places: the ads run all 14 days at the agreed budget, interview times stay open, the job, pay and must-haves stay the same, and the client emails within 7 days after.
    - Confirm: you will return the whole setup fee.
 2. **"Within 3 business days of getting your clips and ad access."**
    - Where: /hiring, How it works

@@ -38,6 +38,8 @@ function addon(name: string, label = name) {
 }
 
 const { hiring } = PRICING;
+/** Said wherever /hiring makes the setup-back promise. Keep it the same as the client agreement. */
+const promiseTerms = `if your ads run all ${hiring.promiseDays} days at the budget we agreed, your interview times stay open, and the job, pay and must-haves stay the same. To get it back, email us within 7 days after that.`;
 
 export const MORE: Record<MoreServiceKey, MoreService> = {
   // The setup-back promise is the one results promise on the site. It belongs on this page only (CLAUDE.md, 2026-12-17).
@@ -68,9 +70,9 @@ export const MORE: Record<MoreServiceKey, MoreService> = {
       { name: "Setup", price: `${money(hiring.setup)} once`, what: `Your hiring videos, job ads and job line. Back in full if no qualified interviews land on your calendar within ${hiring.promiseDays} days of your ads going live.` },
       { name: "While you're hiring", price: `${money(hiring.monthly)}/mo`, what: "Ads managed, every applicant screened, interviews booked and a Monday report." },
     ],
-    priceNote: "Ads run in your own Facebook ad account and you pay Facebook directly. We set the budget with you and never mark it up. No fee per hire.",
+    priceNote: `The setup-back promise holds ${promiseTerms} Ads run in your own Facebook ad account and you pay Facebook directly. We set the budget with you and never mark it up. No fee per hire.`,
     faq: [
-      { q: "What counts as a qualified interview?", a: `An applicant who answered yes to every must-have you set and booked a time on your calendar. If none land within ${hiring.promiseDays} days of your ads going live, your setup fee comes back.` },
+      { q: "What counts as a qualified interview?", a: `An applicant who answered yes to every must-have you set and booked a time on your calendar. If none land within ${hiring.promiseDays} days of your ads going live, your setup fee comes back. That holds ${promiseTerms}` },
       { q: "We already post on the job boards.", a: "Keep posting. Job boards reach people who are looking. These ads reach good techs who have a job and aren't looking." },
       { q: "Do you text applicants?", a: "No. Applicants call the job line or fill out a short form. The line only calls back people who ask it to." },
       { q: "Is the job line a real person?", a: "No. It's AI and it says so at the start of every call. The videos are your real crew, and you make every hiring decision." },

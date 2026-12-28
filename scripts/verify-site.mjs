@@ -234,6 +234,7 @@ for (const [pattern, label] of [[/hiring:\s*\{[^}]*?setup:\s*(\d+)/, "the hiring
   assert.ok(hiring.includes(price(pattern, label)), "/hiring is missing " + label);
 const promiseDays = pricingSource.match(/hiring:\s*\{[^}]*?promiseDays:\s*(\d+)/)?.[1];
 assert.ok(promiseDays && hiring.includes("within " + promiseDays + " days of your ads going live"), "/hiring must state the setup-back promise");
+assert.ok(hiring.split("if your ads run all " + promiseDays + " days at the budget we agreed").length > 2, "/hiring must give the promise's conditions under the price and in the questions");
 assert.match(hiring, /Example call, not a real applicant\./, "/hiring example call needs its label");
 const jobLine = configValue("HIRING_DEMO_LINE"), jobAd = configValue("HIRING_VIDEO_SRC");
 assert.ok(jobLine !== undefined && jobAd !== undefined, "The two /hiring settings are missing from src/config.ts");
