@@ -26,8 +26,8 @@ const tel = phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : "";
             Email us at <a href={`mailto:${email}`}>{email}</a>
           </>
         )}
-        {email && phone && " or call "}
-        {!email && phone && "Call us at "}
+        {email && phone && " or call our AI at "}
+        {!email && phone && "Call our AI at "}
         {phone && <a href={tel}>{phone}</a>}.
       </p>
     </>

@@ -1,7 +1,7 @@
 ---
 import Logo from "./Logo.astro";
 import Icon from "./Icon.astro";
-import { BUSINESS_NAME, EMAIL, PHONE, SOCIAL_LINKS } from "../config";
+import { BUSINESS_NAME, CELL, CELL_TEL, EMAIL, PHONE, SOCIAL_LINKS } from "../config";
 import { MORE_SERVICES, SERVICES, filled } from "../lib/site";
 import { trades } from "../data/industries";
 
@@ -23,7 +23,7 @@ const linkClass =
       <Logo tone="navy" />
       <p class="text-soft mt-4 max-w-xs">AI receptionists, websites and video ads for small businesses.</p>
       {
-        (filled(EMAIL) || telHref) && (
+        (filled(EMAIL) || telHref || CELL_TEL) && (
           <ul class="mt-5 space-y-2">
             {
               filled(EMAIL) && (
@@ -40,7 +40,17 @@ const linkClass =
                 <li>
                   <a href={telHref} class:list={["inline-flex min-h-11 items-center gap-2 font-semibold", linkClass]}>
                     <Icon name="phone" class="size-5 text-gold" />
-                    {PHONE}
+                    <span class="text-soft font-normal">AI</span> {PHONE}
+                  </a>
+                </li>
+              )
+            }
+            {
+              CELL_TEL && (
+                <li>
+                  <a href={CELL_TEL} class:list={["inline-flex min-h-11 items-center gap-2 font-semibold", linkClass]}>
+                    <Icon name="phone" class="size-5 text-gold" />
+                    <span class="text-soft font-normal">Personal cell</span> {CELL}
                   </a>
                 </li>
               )
