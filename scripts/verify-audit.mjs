@@ -51,10 +51,12 @@ for (const path of pages) {
   for (const tag of text.match(/<audio\b[^>]*>/gi)||[]) {
     if(/\sautoplay(?:[\s=>]|$)/i.test(tag)) failures.push(where+": autoplay audio is prohibited");
   }
+  // The demo job line (HIRING_DEMO_LINE in src/config.ts) is approved on /hiring and nowhere else.
+  const hiringLine = where.replace(/\\/g,"/")==="/hiring.html" ? ["2624042664"] : [];
   for (const anchor of text.match(/<a\b[^>]*>/gi)||[]) {
     const href=tagAttr(anchor,"href");
     if(href && href.startsWith("tel:")) {
-      if (!["2629240951","12629240951","12625153083"].includes(href.slice(4).replace(/\D/g,"")))
+      if (!["2629240951","12629240951","12625153083",...hiringLine.map(n=>"1"+n)].includes(href.slice(4).replace(/\D/g,"")))
         failures.push(where+": unapproved tel: link ("+href+")");
       navTargets.add(where);
     }
@@ -66,7 +68,7 @@ for (const path of pages) {
     .replace(/<[^>]+>/g," ");
   const phoneMatches = visible.match(/(?:\(\d{3}\)|\d{3})[\s.-]+\d{3}[\s.-]+\d{4}/g)||[];
   // Jacob approved his cell, (262) 515-3083, for every page on 2026-12-26 (CELL in src/config.ts).
-  const approvedHere = ["2625153083"];
+  const approvedHere = ["2625153083", ...hiringLine];
   // Showcase builds (made-up businesses) may show fictional 555-01xx numbers.
   const showcase = where.replace(/\\/g,"/").startsWith("/showcase/");
   for(const value of phoneMatches) {

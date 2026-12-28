@@ -1,0 +1,50 @@
+---
+import MoreServicePage from "../components/more/MoreServicePage.astro";
+import Icon from "../components/Icon.astro";
+import { MORE } from "../data/more-services";
+import { HIRING_DEMO_LINE, HIRING_DEMO_LINE_TEL, HIRING_VIDEO_SRC } from "../config";
+
+const lines: { who: "Job line" | "Caller"; text: string }[] = [
+  { who: "Job line", text: "Thanks for calling the Your Shop job line. I'm the AI assistant, and this call is recorded. Calling about the service tech job?" },
+  { who: "Caller", text: "Yeah, saw it on Facebook." },
+  { who: "Job line", text: "Great. Do you have a valid driver's license?" },
+  { who: "Caller", text: "Yep." },
+  { who: "Job line", text: "How many years have you been in the field?" },
+  { who: "Caller", text: "About six." },
+  { who: "Job line", text: "Good. Tuesday or Thursday at 7 AM for an interview?" },
+];
+---
+
+<MoreServicePage s={MORE.hiring}>
+  <div slot="aside">
+    <figure class="rounded-lg border border-line">
+      <ol role="list" class="space-y-3 p-5 text-[0.9375rem]">
+        {lines.map((l) => (
+          <li>
+            <p class="font-semibold">{l.who}</p>
+            <p>{l.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="border-t border-line px-5 py-3 font-semibold">Booked: Thursday, 7 AM. Answers sent to the owner.</p>
+      <figcaption class="border-t border-line px-5 py-3 text-sm text-muted">Example call, not a real applicant.</figcaption>
+    </figure>
+
+    {HIRING_DEMO_LINE_TEL && (
+      <div class="mt-5" data-track-location="hiring_demo">
+        <a href={HIRING_DEMO_LINE_TEL} class="flex min-h-14 items-center gap-3 rounded-lg border border-navy px-5 py-3 font-semibold hover:underline hover:decoration-gold hover:decoration-2 hover:underline-offset-4">
+          <Icon name="phone" class="size-5 shrink-0" />
+          <span>Call the demo line and play a tech: <span class="whitespace-nowrap">{HIRING_DEMO_LINE}</span></span>
+        </a>
+        <p class="mt-2 text-sm text-muted">Our AI answers as an example shop, and the call is recorded.</p>
+      </div>
+    )}
+
+    {HIRING_VIDEO_SRC && (
+      <figure class="mt-5">
+        <video controls muted playsinline preload="metadata" src={HIRING_VIDEO_SRC} poster={HIRING_VIDEO_SRC.replace(/\.mp4$/, ".jpg")} class="w-full rounded-lg" />
+        <figcaption class="mt-2 text-sm text-muted">Example: a hiring ad we cut from our own crew's clips.</figcaption>
+      </figure>
+    )}
+  </div>
+</MoreServicePage>

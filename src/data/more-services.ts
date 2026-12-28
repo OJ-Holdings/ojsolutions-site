@@ -1,12 +1,12 @@
-// Words for the smaller service pages (/google-business-profile, /reviews,
+// Words for the smaller service pages (/hiring, /google-business-profile, /reviews,
 // /quote-calculator, /website-chat, /email-campaigns, /brand-kit). Each page
 // is a short file in src/pages that passes one of these to MoreServicePage
-// and adds its own example panel. Prices come from ADDONS in pricing.ts;
+// and adds its own example panel. Prices come from ADDONS in pricing.ts (/hiring: PRICING.hiring);
 // a service with no price there says it is quoted on the call.
 import type { IconName } from "../components/Icon.astro";
 import type { FaqItem } from "../components/FaqSection.astro";
 import type { MoreServiceKey } from "../lib/site";
-import { ADDONS } from "./pricing";
+import { ADDONS, PRICING, money } from "./pricing";
 
 export interface MoreService {
   key: MoreServiceKey;
@@ -36,7 +36,48 @@ function addon(name: string, label = name) {
   return { name: label, price: a.price, what: a.what };
 }
 
+const { hiring } = PRICING;
+
 export const MORE: Record<MoreServiceKey, MoreService> = {
+  // The setup-back promise is the one results promise on the site. It belongs on this page only (CLAUDE.md, 2026-12-17).
+  hiring: {
+    key: "hiring",
+    title: "Hiring Videos and a 24/7 Job Line for Trade Shops | OJ Solutions",
+    description: "We cut job ads from clips of your own crew, run them in your Facebook account, and a 24/7 job line screens every applicant so the ones who fit land on your calendar.",
+    heading: "Your next tech isn't job hunting. They're already working.",
+    highlight: "already working.",
+    subhead: "We cut job ads from your own crew's clips and run them to techs near you. A job line picks up 24/7, asks your must-haves and books the ones who pass on your interview calendar. You make every hiring call.",
+    problemHeading: "The work is there. The hands aren't.",
+    problem: "Calls get pushed to next week or sent to someone else because you're a tech short. The job board post gets a few applicants, and the ones who apply don't always show up.",
+    included: [
+      { icon: "camera", title: "Hiring videos from your clips", body: "Phone clips of your real crew and trucks, cut into job ads. We don't film. You send the clips." },
+      { icon: "send", title: "Ads in your own Facebook account", body: "Run to techs around your shop under Facebook's rules for job ads. You pay Facebook directly, with no markup." },
+      { icon: "phone", title: "A job line that picks up 24/7", body: "It says it's AI, asks your must-haves one at a time and books the ones who pass." },
+      { icon: "calendar", title: "Interviews on your calendar", body: "You get each applicant's answers and the call recording before you meet." },
+      { icon: "chart", title: "A Monday report", body: "Applicants, interviews booked, who showed up and what each interview cost." },
+      { icon: "shield", title: "You make every hiring call", body: "It screens on your must-haves only. Who you hire is up to you." },
+    ],
+    steps: [
+      { title: "A 20-minute setup call", body: "The role, the pay, your must-haves and the times you can interview." },
+      { title: "Send us phone clips", body: "Your crew on a job, your trucks, your shop. We cut the hiring videos." },
+      { title: "Ads go live", body: "In your Facebook account, within 3 business days of getting your clips and ad access." },
+      { title: "Interviews land on your calendar", body: "Only applicants who pass your must-haves. You interview and decide." },
+    ],
+    prices: [
+      { name: "Setup", price: `${money(hiring.setup)} once`, what: `Your hiring videos, job ads and job line. Back in full if no qualified interviews land on your calendar within ${hiring.promiseDays} days of your ads going live.` },
+      { name: "While you're hiring", price: `${money(hiring.monthly)}/mo`, what: "Ads managed, every applicant screened, interviews booked and a Monday report." },
+    ],
+    priceNote: "Ads run in your own Facebook ad account and you pay Facebook directly. We set the budget with you and never mark it up. No fee per hire.",
+    faq: [
+      { q: "What counts as a qualified interview?", a: `An applicant who answered yes to every must-have you set and booked a time on your calendar. If none land within ${hiring.promiseDays} days of your ads going live, your setup fee comes back.` },
+      { q: "We already post on the job boards.", a: "Keep posting. Job boards reach people who are looking. These ads reach good techs who have a job and aren't looking." },
+      { q: "Do you text applicants?", a: "No. Applicants call the job line or fill out a short form. The line only calls back people who ask it to." },
+      { q: "Is the job line a real person?", a: "No. It's AI and it says so at the start of every call. The videos are your real crew, and you make every hiring decision." },
+      { q: "Is there a contract?", a: "It's month to month with 30 days' notice, so you stop once you're staffed." },
+    ],
+    ctaHeading: "Get your next tech on the calendar",
+    ctaLine: "Tell us the role and we'll show you the job line and an example hiring ad.",
+  },
   "google-profile": {
     key: "google-profile",
     title: "Google Business Profile Setup | OJ Solutions",

@@ -109,6 +109,17 @@ export const COMMERCIAL_EXAMPLES: string[] = [];
 // work in FAQ_ANSWERS.commercialsComeToUs below.
 export const SHOOT_AREA: string = "";
 
+/* ---------- Tech hiring page ---------- */
+
+// The demo job line on /hiring: our AI answering as an example shop. Leave empty to hide it. Example: "(262) 555-0100".
+export const HIRING_DEMO_LINE: string = "(262) 404-2664";
+
+// The same number as a tap-to-call link. Filled in for you.
+export const HIRING_DEMO_LINE_TEL: string = HIRING_DEMO_LINE.trim() ? "tel:+1" + HIRING_DEMO_LINE.replace(/\D/g, "").slice(-10) : "";
+
+// The sample hiring ad: an mp4 in public/media/ with a .jpg of the same name beside it. Leave empty to hide it.
+export const HIRING_VIDEO_SRC: string = "";
+
 /* ---------- Home page ---------- */
 
 // Optional photo for the "Why us" section. Put the image in

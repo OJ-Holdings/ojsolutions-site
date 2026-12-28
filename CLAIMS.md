@@ -33,6 +33,26 @@ The work-order redesign (pull requests 31 to 36, December 2026) added these clai
    - Where: /websites, the offer section, the hero line and the first question (src/pages/websites.astro)
    - Confirm: you will build a homepage for a prospect before any payment, for the six showcase trades, and charge nothing if they pass.
 
+## Added by /hiring (2026-12-28)
+
+Offer approved 2026-12-17. Confirm each one before the first client signs.
+
+1. **"Back in full if no qualified interviews land on your calendar within 14 days of your ads going live."** Qualified means the applicant said yes to every must-have and booked a time.
+   - Where: /hiring, prices and first question (src/data/more-services.ts, days in src/data/pricing.ts)
+   - Confirm: you will return the whole setup fee.
+2. **"Within 3 business days of getting your clips and ad access."**
+   - Where: /hiring, How it works
+   - Confirm: ads can be live that fast.
+3. **"You get each applicant's answers and the call recording before you meet." and "Interviews on your calendar."**
+   - Where: /hiring, Everything you get
+   - Confirm: someone sends these and books the time for every client.
+4. **"A Monday report": applicants, interviews booked, who showed up and what each interview cost.**
+   - Where: /hiring, Everything you get and prices
+   - Confirm: someone writes it every week.
+5. **"The line only calls back people who ask it to."**
+   - Where: /hiring, questions
+   - Confirm: no automatic calls or texts to applicants.
+
 ## October 2026 audit
 
 Every factual claim the site makes today, from the claims audit run in October 2026 on the redesign branch. Confirm each one is true before the redesign ships. Nothing here has been acted on yet.

@@ -5,13 +5,14 @@ import { GHL_CALENDAR_EMBED } from "../config";
 export type ServiceKey = "receptionist" | "website" | "commercial";
 
 /** Smaller services with their own pages. They sit under the three main ones. */
-export type MoreServiceKey = "google-profile" | "quote-calculator" | "website-chat" | "reviews" | "brand-kit" | "email-campaigns";
+export type MoreServiceKey = "hiring" | "google-profile" | "quote-calculator" | "website-chat" | "reviews" | "brand-kit" | "email-campaigns";
 
 /** Anything a Book a call button can be tagged with. */
 export type BookingKey = ServiceKey | MoreServiceKey;
 
 /** The smaller services. Header, footer and /services read from this; page content is in src/data/more-services.ts. */
 export const MORE_SERVICES: { key: MoreServiceKey; name: string; href: string; line: string }[] = [
+  { key: "hiring", name: "Tech hiring", href: "/hiring", line: "Job ads from your crew's clips and a 24/7 job line." },
   { key: "google-profile", name: "Google profile", href: "/google-business-profile", line: "A complete, active profile people trust." },
   { key: "reviews", name: "Reviews", href: "/reviews", line: "Ask every customer, the easy way." },
   { key: "quote-calculator", name: "Quote calculator", href: "/quote-calculator", line: "A price range on your site, then a booking." },

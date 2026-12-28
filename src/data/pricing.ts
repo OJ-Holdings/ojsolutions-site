@@ -80,6 +80,14 @@ export const PRICING = {
     },
     from: "From $197 per ad",
   },
+  /** /hiring only. Not an add-on, so it stays off /packages. */
+  hiring: {
+    name: "Tech hiring",
+    setup: 2000,
+    monthly: 1500,
+    /** The setup fee comes back if no qualified interviews are booked this many days after the ads go live. */
+    promiseDays: 14,
+  },
 } as const;
 
 const { receptionist: r, website: w, video: v } = PRICING;

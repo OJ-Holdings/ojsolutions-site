@@ -6,7 +6,7 @@
 import { trades } from "../data/industries";
 import { CELL, CELL_TEL, PHONE, PHONE_TEL } from "../config";
 import { REQUEST_SUBMIT_URL, SLOTS, shortTime } from "../scripts/request";
-import type { BookingKey } from "../lib/site";
+import { MORE_SERVICES, type BookingKey } from "../lib/site";
 
 interface Props {
   heading?: string;
@@ -19,13 +19,16 @@ interface Props {
   trade?: string;
 }
 const { heading, accent, line = "Pick a time for a 15-minute call.", service, trade: tradePreset } = Astro.props;
-const preset = service === "website" ? "Websites" : service === "commercial" ? "Commercials" : service && service !== "receptionist" ? "General consultation" : "AI receptionist";
+// A smaller service's page adds its own choice, so the request says what they came for (src/scripts/request.ts puts it in the notes).
+const own = MORE_SERVICES.find((m) => m.key === service)?.name;
+const preset = own ?? (service === "website" ? "Websites" : service === "commercial" ? "Commercials" : "AI receptionist");
 // The "hear the AI" line only fits where the AI receptionist is what we are selling.
 const offerDemo = PHONE_TEL && (!service || service === "receptionist");
 const services = [
   ["AI receptionist", "AI receptionist"],
   ["Websites", "Website"],
   ["Commercials", "Video ads"],
+  ...(own ? [[own, own]] : []),
   ["General consultation", "Not sure yet"],
 ];
 ---
