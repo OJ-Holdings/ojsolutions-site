@@ -71,7 +71,8 @@ const related = [
     {s.priceNote && <p class="mt-6 max-w-2xl text-muted">{s.priceNote}</p>}
     <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
       <BookButton service={s.key} size="lg" label="Request a 15-min call" />
-      <a href="/packages" class="link">See packages and every price</a>
+      {/* Tech hiring isn't an add-on, so /packages doesn't list it. */}
+      {s.key !== "hiring" && <a href="/packages" class="link">See packages and every price</a>}
     </div>
   </Section>
 

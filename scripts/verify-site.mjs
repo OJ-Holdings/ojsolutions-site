@@ -225,6 +225,31 @@ for (const file of readdirSync(join(root, "for")).filter((f) => f.endsWith(".htm
   assert.match(page, /<meta property="og:title"/, file + " client preview needs an og:title");
   assert.doesNotMatch(page, /<form[^>]*\saction=|fetch\(|sendBeacon|XMLHttpRequest/, file + " client preview must not send anything");
 }
+// /hiring carries the site's one results promise, and no other page may. Its demo job line and sample ad
+// show only when they are set in src/config.ts, and both of its forms say the request is about hiring.
+const configSource = readFileSync(new URL("../src/config.ts", import.meta.url), "utf8");
+const configValue = (name) => configSource.match(new RegExp("export const " + name + ': string = "([^"]*)"'))?.[1];
+const hiring = html("hiring");
+for (const [pattern, label] of [[/hiring:\s*\{[^}]*?setup:\s*(\d+)/, "the hiring setup price"], [/hiring:\s*\{[^}]*?monthly:\s*(\d+)/, "the hiring monthly price"]])
+  assert.ok(hiring.includes(price(pattern, label)), "/hiring is missing " + label);
+const promiseDays = pricingSource.match(/hiring:\s*\{[^}]*?promiseDays:\s*(\d+)/)?.[1];
+assert.ok(promiseDays && hiring.includes("within " + promiseDays + " days of your ads going live"), "/hiring must state the setup-back promise");
+assert.ok(hiring.split("if your ads run all " + promiseDays + " days at the budget we agreed").length > 2, "/hiring must give the promise's conditions under the price and in the questions");
+assert.match(hiring, /Example call, not a real applicant\./, "/hiring example call needs its label");
+const jobLine = configValue("HIRING_DEMO_LINE"), jobAd = configValue("HIRING_VIDEO_SRC");
+assert.ok(jobLine !== undefined && jobAd !== undefined, "The two /hiring settings are missing from src/config.ts");
+assert.equal(/demo line and play a tech/.test(hiring), Boolean(jobLine), "The demo job line must show only when it is set");
+if (jobLine) assert.ok(hiring.includes('href="tel:+1' + jobLine.replace(/\D/g, "") + '"'), "The demo job line is not a phone link");
+assert.equal(/<video\b/.test(hiring), Boolean(jobAd), "The sample hiring ad must show only when it is set");
+assert.equal(/example hiring ad/.test(hiring), Boolean(jobAd), "/hiring may offer an example ad only when there is one");
+assert.match(hiring, /Caller<\/p>\s*<p[^>]*>Thursday/, "The example caller must pick the time that gets booked");
+assert.doesNotMatch(hiring, /See packages and every price/, "Hiring is not on /packages, so /hiring must not send people there for its price");
+assert.match(hiring, /<option value="Tech hiring" selected/, "The form on /hiring must say the request is about hiring");
+assert.match(html("reviews"), /<option value="Reviews" selected/, "The form on a smaller service page must name that service");
+assert.match(book, /<option value="Tech hiring"/, "/book cannot be asked about hiring");
+assert.match(baseSource, /\bhiring: "Tech hiring"/, "/book?service=hiring does not pick Tech hiring");
+for (const file of ["llms.txt", "pricing.md", ...pages.filter((f) => f !== "hiring.html" && !/^for[\\/]/.test(f))])
+  assert.doesNotMatch(readFileSync(join(root, file), "utf8"), /qualified interview|setup fee comes back/i, file + " repeats the promise that belongs on /hiring only");
 const output = routes.map(p => html(p)).join("\n");
 assert.doesNotMatch(output, /SUPABASE_SERVICE_ROLE_KEY/, "Possible secret name accidentally exposed");
 assert.doesNotMatch(output, /PLACEHOLDER:/, "A placeholder has reached a built page");
