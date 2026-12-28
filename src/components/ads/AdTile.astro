@@ -1,0 +1,34 @@
+---
+// One sample ad: a sharp still that starts a short silent preview when it is on
+// screen. Tapping it opens the full ad with sound (AdDialog). Without JavaScript
+// the tile is a plain link to the video.
+import { adFile, adLoop, adPoster, adPosterSmall, type AdSample } from "../../data/ad-samples";
+interface Props { ad: AdSample; class?: string; sizes?: string; eager?: boolean; useLine?: boolean }
+const { ad, class: className, eager = false, useLine = false, sizes = "(min-width: 64rem) 11rem, (min-width: 40rem) 24vw, 46vw" } = Astro.props;
+---
+
+<a href={adFile(ad.id)} class:list={["ad-tile", className]} data-ad={ad.id} data-style={ad.style} data-use={ad.use} data-says={ad.says}>
+  <span class="ad-tile-screen">
+  <img src={adPoster(ad.id)} srcset={`${adPosterSmall(ad.id)} 340w, ${adPoster(ad.id)} 540w`} sizes={sizes} alt="" width="540" height="960" loading={eager ? "eager" : "lazy"} decoding="async" />
+  <video data-loop={adLoop(ad.id)} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+  <svg class="ad-tile-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"></path></svg>
+  </span>
+  <span class="ad-tile-label">
+    <span class="ad-tile-style"><span class="sr-only">Play sample ad: </span>{ad.style}</span>
+    {useLine && <span class="ad-tile-use">{ad.use}</span>}
+  </span>
+</a>
+
+<style>
+  .ad-tile { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-lg); background: var(--color-navy); color: var(--color-white); isolation: isolate; transition: transform 160ms var(--ease-out); }
+  .ad-tile:active { transform: scale(0.98); }
+  .ad-tile-screen { position: relative; display: block; flex: 1; aspect-ratio: 9 / 16; }
+  .ad-tile img, .ad-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
+  .ad-tile video { opacity: 0; transition: opacity 200ms linear; }
+  .ad-tile video[data-on] { opacity: 1; }
+  .ad-tile-label { display: block; padding: 0.6rem 0.7rem 0.65rem; }
+  .ad-tile-style { display: block; font-family: var(--font-heading); font-weight: 800; text-transform: uppercase; font-size: 1.1875rem; line-height: 1.05; letter-spacing: 0.01em; }
+  .ad-tile-use { display: block; margin-top: 0.2rem; font-size: 0.875rem; line-height: 1.35; color: color-mix(in srgb, var(--color-white) 78%, var(--color-navy)); }
+  .ad-tile-play { position: absolute; top: 0.6rem; right: 0.6rem; width: 2rem; height: 2rem; padding: 0.45rem; border-radius: var(--radius-sm); background: var(--color-gold); color: var(--color-navy); }
+  @media (hover: hover) { .ad-tile:hover .ad-tile-style { color: var(--color-gold); } }
+</style>

@@ -118,9 +118,13 @@ assert.match(services, /Video Ads/);
 
 // Video ads: the editing-suite page, and we don't film.
 const commercials = html("commercials");
-assert.match(commercials, /Watch your clips become an ad/, "Clips-to-ad timeline missing");
-assert.match(commercials, /data-suite\b/, "Clips-to-ad timeline markup missing");
-assert.match(commercials, /data-monitor\b/, "Editing-monitor players missing");
+assert.equal((commercials.match(/data-hook-pick/g) ?? []).length, 3, "The three ad openings are missing");
+const samples = [...commercials.matchAll(/href="(\/media\/ads\/[^"]+\.mp4)"[^>]*data-ad=/g)].map((m) => m[1]);
+assert.equal(samples.length, 9, "The nine sample ads are missing");
+for (const src of samples) for (const file of [src, src.replace(".mp4", "-loop.mp4"), src.replace(".mp4", ".webp")]) {
+  assert.ok(existsSync(join(root, file)), `Sample ad file missing: ${file}`);
+}
+assert.doesNotMatch(commercials, /OJ_Solutions_Commercial_v2/, "The full-size commercial files are too heavy for this page");
 assert.match(commercials, /Got clips\? (?:<span[^>]*>)?Let(?:'|&#39;|&apos;)s make an ad\./, "Video ads final call to action missing");
 assert.doesNotMatch(commercials, /\bwe film\b|plan, film|shot list|on camera/i, "Video ads copy implies we film on location");
 
