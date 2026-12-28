@@ -7,6 +7,7 @@ import type { IconName } from "../components/Icon.astro";
 import type { FaqItem } from "../components/FaqSection.astro";
 import type { MoreServiceKey } from "../lib/site";
 import { ADDONS, PRICING, money } from "./pricing";
+import { HIRING_VIDEO_SRC } from "../config";
 
 export interface MoreService {
   key: MoreServiceKey;
@@ -76,7 +77,7 @@ export const MORE: Record<MoreServiceKey, MoreService> = {
       { q: "Is there a contract?", a: "It's month to month with 30 days' notice, so you stop once you're staffed." },
     ],
     ctaHeading: "Get your next tech on the calendar",
-    ctaLine: "Tell us the role and we'll show you the job line and an example hiring ad.",
+    ctaLine: `Tell us the role and we'll show you the job line${HIRING_VIDEO_SRC ? " and an example hiring ad" : ""}.`,
   },
   "google-profile": {
     key: "google-profile",

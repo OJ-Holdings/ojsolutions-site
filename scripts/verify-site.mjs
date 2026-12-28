@@ -240,11 +240,14 @@ assert.ok(jobLine !== undefined && jobAd !== undefined, "The two /hiring setting
 assert.equal(/demo line and play a tech/.test(hiring), Boolean(jobLine), "The demo job line must show only when it is set");
 if (jobLine) assert.ok(hiring.includes('href="tel:+1' + jobLine.replace(/\D/g, "") + '"'), "The demo job line is not a phone link");
 assert.equal(/<video\b/.test(hiring), Boolean(jobAd), "The sample hiring ad must show only when it is set");
+assert.equal(/example hiring ad/.test(hiring), Boolean(jobAd), "/hiring may offer an example ad only when there is one");
+assert.match(hiring, /Caller<\/p>\s*<p[^>]*>Thursday/, "The example caller must pick the time that gets booked");
+assert.doesNotMatch(hiring, /See packages and every price/, "Hiring is not on /packages, so /hiring must not send people there for its price");
 assert.match(hiring, /<option value="Tech hiring" selected/, "The form on /hiring must say the request is about hiring");
 assert.match(html("reviews"), /<option value="Reviews" selected/, "The form on a smaller service page must name that service");
 assert.match(book, /<option value="Tech hiring"/, "/book cannot be asked about hiring");
 assert.match(baseSource, /\bhiring: "Tech hiring"/, "/book?service=hiring does not pick Tech hiring");
-for (const file of pages.filter((f) => f !== "hiring.html" && !/^for[\\/]/.test(f)))
+for (const file of ["llms.txt", "pricing.md", ...pages.filter((f) => f !== "hiring.html" && !/^for[\\/]/.test(f))])
   assert.doesNotMatch(readFileSync(join(root, file), "utf8"), /qualified interview|setup fee comes back/i, file + " repeats the promise that belongs on /hiring only");
 const output = routes.map(p => html(p)).join("\n");
 assert.doesNotMatch(output, /SUPABASE_SERVICE_ROLE_KEY/, "Possible secret name accidentally exposed");
