@@ -12,11 +12,11 @@ import thisSite from "../../assets/work/ojsolutions-desktop.jpg";
 
 const poster = mediaAvailable("/media/commercial-hero-poster.webp") ? "/media/commercial-hero-poster.webp" : "/media/commercial-30-poster.webp";
 
-type Job = { name: string; kind: string; tag: string; href: string; external?: boolean; image?: ImageMetadata; alt: string };
+type Job = { name: string; kind: string; tag: string; href: string; external?: boolean; image?: ImageMetadata; alt: string; quality?: number };
 const jobs: Job[] = [
   { name: "OJ Exterior Care", kind: "Website", tag: "Our company", href: "https://www.ojexteriorcare.com", external: true, image: extSite, alt: "The OJ Exterior Care website" },
   { name: "OJ Exterior Care", kind: "Video ad", tag: "Our company", href: "/commercials", alt: "Our OJ Exterior Care ad, shot on real jobs" },
-  { name: "OJ Essentials", kind: "Online store", tag: "Our store", href: "https://ojessentials.store", external: true, image: essSite, alt: "The OJ Essentials online store" },
+  { name: "OJ Essentials", kind: "Online store", tag: "Our store", href: "https://ojessentials.com", external: true, image: essSite, alt: "The OJ Essentials online store", quality: 65 },
   { name: "OJ Solutions", kind: "Website", tag: "This site", href: "/", image: thisSite, alt: "The OJ Solutions website" },
 ];
 ---
@@ -46,7 +46,7 @@ const jobs: Job[] = [
         <a href={job.href} class="wall-link" target={job.external ? "_blank" : undefined} rel={job.external ? "noopener noreferrer" : undefined}>
           <span class="wall-shot">
             {job.image ? (
-              <Image src={job.image} alt={job.alt} widths={[480, 720, 960]} sizes="(min-width: 64rem) 46rem, 80vw" class="wall-img" loading="lazy" decoding="async" />
+              <Image src={job.image} alt={job.alt} widths={[480, 720, 960]} quality={job.quality} sizes="(min-width: 64rem) 46rem, 80vw" class="wall-img" loading="lazy" decoding="async" />
             ) : (
               <img src={poster} alt={job.alt} width="720" height="1280" class="wall-poster" loading="lazy" decoding="async" />
             )}
