@@ -70,7 +70,7 @@ const services = [
           <label for="request-date" class="field-label">Day *</label>
           <input id="request-date" name="date" type="date" required aria-describedby="request-date-help" />
         </div>
-        <p id="request-date-help" class="request-help">Monday to Friday, from tomorrow to 30 days out.</p>
+        <p id="request-date-help" class="request-help" data-request-day-help aria-live="polite">Monday to Friday, from tomorrow to 30 days out.</p>
         <div class="request-row">
           <label for="request-time" class="field-label">Time *</label>
           <select id="request-time" name="time" required>
@@ -232,7 +232,7 @@ const services = [
 </style>
 
 <script>
-  import { centralDate, shift, weekday, submitRequest } from "../scripts/request";
+  import { centralDate, longDay, nextOpenDay, openTimes, shift, shortTime, slotsOn, weekday, submitRequest, type OpenTimes } from "../scripts/request";
 
   const form = document.querySelector<HTMLFormElement>("[data-request-form]");
   const day = form?.querySelector<HTMLInputElement>('[name="date"]');
@@ -240,10 +240,23 @@ const services = [
   const send = form?.querySelector<HTMLButtonElement>("[data-request-send]");
   const stamp = form?.querySelector<HTMLElement>("[data-stamp]");
   const fields = form?.querySelector<HTMLFieldSetElement>("[data-request-fields]");
-  if (form && day && alertBox && send && stamp && fields) {
+  const time = form?.querySelector<HTMLSelectElement>('[name="time"]');
+  const dayHelp = form?.querySelector<HTMLElement>("[data-request-day-help]");
+  if (form && day && time && dayHelp && alertBox && send && stamp && fields) {
     const today = centralDate();
     day.min = shift(today, 1);
     day.max = shift(today, 30);
+    // Only the times Jacob or Oscar can take, read once somebody starts on the form. Without an answer every weekday slot stays.
+    let times: OpenTimes | null = null;
+    const usual = dayHelp.textContent;
+    const drawTimes = () => {
+      if (!times || !day.value || !weekday(day.value)) { dayHelp.textContent = usual; return; }
+      const slots = slotsOn(times, day.value), kept = time.value, next = slots.length ? null : nextOpenDay(times, day.value);
+      time.replaceChildren(new Option(slots.length ? "Choose a time (Central)" : "No open times that day", ""), ...slots.map((s) => new Option(shortTime(s), s)));
+      time.value = slots.includes(kept) ? kept : "";
+      dayHelp.textContent = slots.length ? usual : "No open times that day." + (next ? " The next is " + longDay(next) + "." : "");
+    };
+    form.addEventListener("focusin", () => void openTimes().then((open) => { if (open) { times = open; drawTimes(); } }), { once: true });
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       const badDay = !day.value || day.value < day.min || day.value > day.max || !weekday(day.value);
@@ -282,8 +295,9 @@ const services = [
         alertBox.textContent = "Request received. We'll contact you to confirm the time.";
         return;
       }
+      if (result.times) { times = result.times; drawTimes(); }
       alertBox.textContent = result.preview ? result.error : result.error + (form.dataset.phone ? " Or call us at " + form.dataset.phone + "." : " Or email us at ojsolutionshq@gmail.com.");
     });
-    day.addEventListener("input", () => day.setCustomValidity(""));
+    day.addEventListener("input", () => { day.setCustomValidity(""); drawTimes(); });
   }
 </script>
