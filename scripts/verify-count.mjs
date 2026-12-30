@@ -33,6 +33,8 @@ async function visitor({ agent = DESKTOP, host = SITE, before, webdriver } = {})
   if (webdriver) await context.addInitScript(() => Object.defineProperty(navigator, "webdriver", { get: () => true }));
   await context.route("**/*", route => {
     const url = new URL(route.request().url());
+    // The booking forms ask for their open times (src/scripts/request.ts). That is not a visit.
+    if (url.pathname.endsWith("/oj-solutions-consultations")) return route.fulfill({ json: { times: null }, headers: { "access-control-allow-origin": SITE } });
     if (url.hostname.endsWith("supabase.co")) {
       calls.push(route.request());
       sent.push(JSON.parse(route.request().postData()));
