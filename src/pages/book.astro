@@ -27,7 +27,7 @@ const email = filled(EMAIL) ? EMAIL.trim() : "";
       <div class="time-panel">
         <p class="book-eyebrow">01 / SELECT A TIME</p>
         <h2 class="font-heading text-3xl font-bold" id="calendar-title">What works for you?</h2>
-        <p class="mt-3 text-muted">Weekdays, 9:00 AM to 4:45 PM Central. Choose a date from tomorrow through the next 30 days.</p>
+        <p class="mt-3 text-muted">Weekdays, Central time. Choose a date from tomorrow through the next 30 days.</p>
         <label for="booking-date" class="book-label">Preferred date</label>
         <input type="date" id="booking-date" class="book-input" aria-describedby="booking-date-help" required />
         <p id="booking-date-help" class="mt-2 text-sm text-muted">Monday to Friday only · Central time</p>
@@ -111,7 +111,7 @@ const email = filled(EMAIL) ? EMAIL.trim() : "";
   </section>
 
   <script>
-    import { centralDate, shift, weekday, shortTime, SLOTS, submitRequest } from "../scripts/request";
+    import { centralDate, longDay, nextOpenDay, openTimes, shift, slotsOn, weekday, shortTime, submitRequest, type OpenTimes } from "../scripts/request";
     const dateInput = document.querySelector<HTMLInputElement>("#booking-date");
     const slotsEl = document.querySelector<HTMLElement>("#time-slots");
     const form = document.querySelector<HTMLFormElement>("#consultation-form");
@@ -121,6 +121,8 @@ const email = filled(EMAIL) ? EMAIL.trim() : "";
     const sendButton = document.querySelector<HTMLButtonElement>("#submit-request");
     const receptionistOffer = document.querySelector<HTMLElement>("#receptionist-offer-summary");
     let time = "";
+    // When Jacob or Oscar can take a call. Null until it is here, or when it can't be read: then every weekday slot shows.
+    let times: OpenTimes | null = null;
     function setFeedback(message: string, isError = false) {
       if (!feedback) return;
       feedback.textContent = message;
@@ -135,19 +137,34 @@ const email = filled(EMAIL) ? EMAIL.trim() : "";
     }
     function drawSlots() {
       if (!dateInput || !slotsEl) return;
+      const kept = time, slots = slotsOn(times, dateInput.value);
       time = "";
       slotsEl.replaceChildren();
       if (!dateInput.value) {
         slotsEl.textContent = "Choose a date to see times.";
       } else if (!weekday(dateInput.value)) {
         slotsEl.textContent = "Please choose Monday through Friday.";
+      } else if (times && !slots.length) {
+        const next = nextOpenDay(times, dateInput.value), message = document.createElement("p");
+        message.textContent = next ? "No open times that day." : "No open times right now. Email us and we'll find one.";
+        slotsEl.append(message);
+        if (next) {
+          const jump = document.createElement("button");
+          jump.type = "button";
+          jump.className = "slot-button slot-next";
+          jump.textContent = "See " + longDay(next);
+          jump.addEventListener("click", () => { dateInput.value = next; time = ""; drawSlots(); slotsEl.querySelector<HTMLButtonElement>("button")?.focus(); });
+          slotsEl.append(jump);
+        }
       } else {
-        for (const value of SLOTS) {
+        for (const value of slots) {
           const button = document.createElement("button");
           button.type = "button";
           button.className = "slot-button";
           button.textContent = shortTime(value);
-          button.setAttribute("aria-pressed", "false");
+          button.setAttribute("aria-pressed", String(value === kept));
+          button.classList.toggle("selected", value === kept);
+          if (value === kept) time = value;
           button.addEventListener("click", () => {
             time = value;
             slotsEl.querySelectorAll<HTMLButtonElement>("button").forEach(b => {
@@ -166,7 +183,8 @@ const email = filled(EMAIL) ? EMAIL.trim() : "";
       const today = centralDate();
       dateInput.min = shift(today, 1);
       dateInput.max = shift(today, 30);
-      dateInput.addEventListener("change", () => { setFeedback(""); drawSlots(); });
+      dateInput.addEventListener("change", () => { setFeedback(""); time = ""; drawSlots(); });
+      void openTimes().then((open) => { if (open) { times = open; drawSlots(); } });
     }
     if (select) {
       const requested = new URLSearchParams(location.search).get("service");
@@ -216,6 +234,7 @@ const email = filled(EMAIL) ? EMAIL.trim() : "";
       }
       setFeedback(result.error, !result.preview);
       sendButton.disabled = false;
+      if (result.times) { times = result.times; drawSlots(); }
       sendButton.textContent = "Request this 15-minute call ↗";
     });
   </script>
@@ -226,12 +245,14 @@ const email = filled(EMAIL) ? EMAIL.trim() : "";
     .book-eyebrow { font-size:.75rem; letter-spacing:.13em; color:var(--color-muted); font-weight:800; margin:0 0 16px; }
     .book-label { display:block; margin:26px 0 8px; font-size:.95rem; font-weight:800; }
     .book-input { display:block; width:100%; border:1.5px solid var(--color-navy); background:#fff; color:var(--color-navy); padding:12px 14px; border-radius:4px; min-height:50px; font-size:1rem; }
-    .book-input:focus-visible,.slot-button:focus-visible,.submit-book:focus-visible { outline:3px solid var(--color-gold); outline-offset:3px; }
+    .book-input:focus-visible,.slot-grid :global(.slot-button:focus-visible),.submit-book:focus-visible { outline:3px solid var(--color-gold); outline-offset:3px; }
     textarea.book-input { resize:vertical; }
     .slot-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; padding-top:8px; }
-    .slot-grid > p { grid-column:1 / -1; }
-    .slot-button { border:1px solid var(--color-line); background:white; color:var(--color-navy); border-radius:6px; font-size:.82rem; padding:11px 6px; min-height:44px; text-align:center; cursor:pointer; }
-    .slot-button:hover,.slot-button.selected { border-color:var(--color-navy); background:var(--color-navy); color:#fff; }
+    /* The script makes the times, so they never get this page's own style mark: hence :global. */
+    .slot-grid > :global(p) { grid-column:1 / -1; }
+    .slot-grid :global(.slot-button) { border:1px solid var(--color-line); background:white; color:var(--color-navy); border-radius:6px; font-size:.82rem; padding:11px 6px; min-height:44px; text-align:center; cursor:pointer; }
+    .slot-grid :global(.slot-next) { grid-column:1 / -1; justify-self:start; padding-inline:18px; }
+    .slot-grid :global(.slot-button:hover),.slot-grid :global(.slot-button.selected) { border-color:var(--color-navy); background:var(--color-navy); color:#fff; }
     .submit-book { width:100%; border:0; border-radius:8px; min-height:54px; color:#fff; background:var(--color-navy); padding:13px 18px; font-size:1.05rem; font-weight:800; cursor:pointer; }
     .submit-book:disabled { cursor:not-allowed; opacity:.55; }
     .booking-feedback { border:1px solid #8eab91; color:#123f20; background:#ecf9ef; border-radius:6px; padding:14px; margin-top:18px; font-weight:600; }

@@ -18,7 +18,10 @@ export interface RequestPayload {
   smsConsent: boolean;
 }
 
-export type RequestResult = { ok: true } | { ok: false; preview?: boolean; error: string };
+/** `times`: that time was gone, and these are the ones left. */
+export type RequestResult = { ok: true } | { ok: false; preview?: boolean; error: string; times?: OpenTimes };
+/** The starts Jacob or Oscar can take, by day: { "2027-01-04": ["10:00", "10:15"] }. A day with none is left out. */
+export type OpenTimes = Record<string, string[]>;
 
 const ACCEPTED = ["AI receptionist", "Websites", "Commercials", "Automation", "General consultation"];
 
@@ -43,6 +46,25 @@ export const shortTime = (value: string) => {
 /** Every 15-minute start the function accepts, "09:00" to "16:45". */
 export const SLOTS = Array.from({ length: 32 }, (_, i) => String(9 + Math.floor(i / 4)).padStart(2, "0") + ":" + String((i % 4) * 15).padStart(2, "0"));
 
+const isTimes = (value: unknown): value is OpenTimes => !!value && typeof value === "object" && !Array.isArray(value);
+/** Null when there is no answer (a branch preview, no connection): then every weekday slot shows, and the founders sort it out when they confirm. */
+export async function openTimes(): Promise<OpenTimes | null> {
+  try {
+    const response = await fetch(REQUEST_SUBMIT_URL, { signal: AbortSignal.timeout(8000) });
+    const { times } = (response.ok ? await response.json() : {}) as { times?: unknown };
+    return isTimes(times) ? times : null;
+  } catch {
+    return null;
+  }
+}
+export const slotsOn = (times: OpenTimes | null, day: string) => !weekday(day) ? [] : times ? times[day] ?? [] : SLOTS;
+/** The first day with a time after this one, or else the first there is. */
+export const nextOpenDay = (times: OpenTimes, day: string) => {
+  const days = Object.keys(times).filter((d) => times[d].length).sort();
+  return days.find((d) => d > day) ?? days[0] ?? null;
+};
+export const longDay = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric" });
+
 export async function submitRequest(input: RequestPayload): Promise<RequestResult> {
   const payload = { ...input };
   // Any other choice (a package, the audit, the smaller services) goes in as a
@@ -64,8 +86,8 @@ export async function submitRequest(input: RequestPayload): Promise<RequestResul
       body: JSON.stringify(payload),
       signal: controller.signal,
     });
-    const result = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-    if (!response.ok || !result.ok) return { ok: false, error: result.error || "We couldn't save your request." };
+    const result = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string; times?: unknown };
+    if (!response.ok || !result.ok) return { ok: false, error: result.error || "We couldn't save your request.", ...(isTimes(result.times) && { times: result.times }) };
     return { ok: true };
   } catch {
     return { ok: false, error: "Could not send the request. Check your connection and try again." };
